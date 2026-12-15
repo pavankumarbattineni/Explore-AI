@@ -1,0 +1,80 @@
+# plain
+Every few weeks somebody announces the best AI model in the world. Each announcement comes with a chart, and on that chart the new model is ahead.
+
+All of these charts can be honest at once. Each company picks the tests, the rivals and the settings. It's like a sports day at which every school chooses the events.
+
+"The frontier" means the handful of most capable models at a given moment. At the end of 2026 it includes closed models, which you reach only through their makers, and open-weight models, which you can download. They have become alike in many ways: they read a million words or so at once, see pictures, use tools, and let you choose how long they think.
+
+This page ages quickly. What stays useful is knowing how to read the next announcement.
+# how
+### Recent flagships, as of 15 December 2026
+A list of releases, not a ranking.
+
+| Lab | Model | Released | Access |
+|---|---|---|---|
+| OpenAI | [GPT-6.3 Astra](model:gpt-6.3-astra) | 11 December | Closed |
+| Anthropic | [Claude Fable 5.2](model:claude-fable-5.2) | 9 November | Closed |
+| Google DeepMind | [Gemini 4 Carbon](model:gemini-4-carbon) | 10 November | Closed |
+| xAI | Grok 4.7 | 21 September | Closed |
+| Amazon | [Ergo](model:amazon-ergo) | 1 December | Open weights, restricted |
+| Meta | [Muse Spark Open](model:muse-spark-open) | 15 October | Open weights, restricted |
+| Mistral | [Mistral Large 4](model:mistral-large-4) | 6 October | Open weights, restricted |
+| Moonshot | [Kimi K3](model:kimi-k3), later K3.1 Pro | 16 July | Open weights, own licence[^2607.24653] |
+| DeepSeek | [V4.1-Flash](model:deepseek-v4.1-flash) | 9 September | Open weights, MIT[^2609.19969] |
+
+### What they have in common
+- **[Mixture of experts](topic:mixture-of-experts)**, wherever the design is published.
+- **Long context**, up to about a million tokens.
+- **Adjustable thinking**, from instant to several minutes.
+- **[Tools](topic:tool-calling)** and long independent work as [agents](topic:agents).
+- **Images as input**, and increasingly sound and video.
+- **[Cheaper memory](topic:cache-engineering)** through hybrid or sparse attention.
+- **Levels of access.** The same model may exist in a restricted version for vetted cyber or biology experts.
+
+### Reading a launch chart
+| Ask | Because |
+|---|---|
+| Which *version* of the test? | Two versions with the same name aren't comparable |
+| Which thinking setting? | Maximum effort may cost twenty times as much |
+| Which harness and tools? | The program around the model can decide the result |
+| How many attempts? | "Best of 32" isn't what you will get |
+| Who ran it? | Independent beats self-reported |
+| Cost per finished task? | Price per token misleads when models think at length |
+| What is missing? | The omitted tests tell you something too |
+
+### Where to look
+Public leaderboards with blind comparison, independent evaluators, and above all your own 50 tasks. See [choosing a model](topic:choosing-a-model) and [evaluating models](topic:llm-evaluation).
+# maths
+**What a lead in a blind comparison means.** Arena-style rankings use the Elo scale. A difference of $D$ points predicts that the higher one is preferred with probability
+
+$$
+P=\frac1{1+10^{-D/400}}
+$$
+
+| Lead | Preferred |
+|---|---|
+| 10 points | 51.4% |
+| 50 points | 57.1% |
+| 100 points | 64.0% |
+
+A lead of ten points is close to a coin toss.
+
+**Is a difference on a test real?** With $n$ questions and two independent scores near $p$, the standard error of the difference is about
+
+$$
+\sqrt{\frac{2p(1-p)}n}
+$$
+
+For $n=200$ and $p=0.7$ that is $0.046$. Two models at 70% and 74% can't be told apart by such a test.
+
+**Cost per finished task.** With price $c$ per token, $t$ tokens per attempt and success rate $s$, trying until it works costs on average
+
+$$
+\frac{c\,t}{s}
+$$
+
+A model at half the price per token that uses three times as many tokens costs 50% *more*, before you look at quality.
+# wrong
+> The model at the top of the chart is the best one for me.
+
+It is the best at that test, at those settings. Your task, your budget, the speed you need and where your data may go will often point to a different one, frequently a smaller and cheaper one.
