@@ -5,7 +5,7 @@ The difference is not a cleverer brain. It's a loop and some hands. The model de
 
 A recipe tells you each step in advance. A cook opens the fridge, sees there's no cream and changes the plan. Ordinary software follows recipes. Agents cook.
 
-That freedom has a price. An agent can take a wrong turn, repeat itself or do something you didn't want. So a good one has limits: what it may touch, how long it may run and when it must ask. In Abyss, that is what approvals are for.
+That freedom has a price. An agent can take a wrong turn, repeat itself or do something you didn't want. So a good one has limits: what it may touch, how long it may run and when it must ask.
 # how
 ```figure
 agent
