@@ -26,7 +26,7 @@ npm run dev        # http://localhost:3000/explore
 - `src/components/explore/`: the interface, with the interactive labs in `labs/`
 - `scripts/`: the content compiler and its checks
 
-The topic texts are drafted with AI. A topic keeps that note on its page until a person has reviewed it.
+The topic texts are drafted with AI and will be checked and updated page by page.
 
 ## Deploy on Vercel
 

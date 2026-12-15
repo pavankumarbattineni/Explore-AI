@@ -32,9 +32,6 @@ export function TopicPage({ topic, body }: { topic: Topic; body: TopicBody }) {
             {topic.prerequisites.map((id) => <TopicLink key={id} id={id} />)}
           </p>
         )}
-        <p className="mt-5 inline-block rounded-md bg-warning-soft px-3 py-2 text-sm">
-          Drafted with AI. A person has not reviewed it yet, so check the sources below before you rely on it.
-        </p>
       </header>
 
       <DepthView minutes={body.minutes} sections={sections} />
