@@ -92,6 +92,17 @@ for (const m of models) {
   need(`model ${m.id}`, "paper", m.papers);
   logo(`model ${m.id}`, m.logo);
 }
+const catalogue = json("catalogue.json");
+const inCatalogue = new Set();
+for (const [id, name, , , date, , , , , , , , , , link, file] of catalogue.rows) {
+  if (inCatalogue.has(id) || !/^[a-z0-9][a-z0-9.-]*$/.test(id)) errors.push(`catalogue ${id}: not a usable or unique id`);
+  inCatalogue.add(id);
+  if (!name) errors.push(`catalogue ${id}: no name`);
+  if (date && !/^\d{4}(-\d{2}){0,2}$/.test(date)) errors.push(`catalogue ${id}: date ${date}`);
+  if (link && !URL.canParse(link)) errors.push(`catalogue ${id}: link ${link}`);
+  logo(`catalogue ${id}`, file);
+}
+for (const m of models) if (!inCatalogue.has(m.id)) errors.push(`model ${m.id}: not in the catalogue (node docs/tools/publish-catalogue.mjs)`);
 const eraIds = new Set(eras.map((e) => e.id));
 for (const u of json("updates.json")) logo(`update ${u.title}`, u.logo);
 for (const m of milestones) {
@@ -187,4 +198,4 @@ if (errors.length) {
   console.error(`Explore content:\n  ${errors.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`Explore: ${written.length} of ${topics.length} topics written, ${tools.length} tools, ${models.length} models, ${milestones.length} milestones`);
+console.log(`Explore: ${written.length} of ${topics.length} topics written, ${tools.length} tools, ${catalogue.rows.length} models (${models.length} with a profile), ${milestones.length} milestones`);

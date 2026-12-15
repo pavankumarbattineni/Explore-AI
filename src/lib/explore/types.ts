@@ -139,3 +139,27 @@ export interface Update {
   tools: string[];
   logo: string | null;
 }
+/** One record of the full list of models: facts only, from Epoch AI's dataset. */
+export interface CatalogueModel {
+  /** The profile's id when the model has one. */
+  id: string;
+  name: string;
+  /** Empty when the source names nobody. */
+  developer: string;
+  country: string;
+  /** YYYY, YYYY-MM, YYYY-MM-DD or empty. */
+  date: string;
+  domains: string[];
+  tasks: string[];
+  params: number | null;
+  activeParams: number | null;
+  /** Training compute in floating-point operations. */
+  compute: number | null;
+  access: string;
+  /** The model it was made from, as the source writes it. */
+  base: string;
+  citations: number | null;
+  confidence: string;
+  link: string;
+  logo: string | null;
+}

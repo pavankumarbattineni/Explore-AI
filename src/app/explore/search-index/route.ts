@@ -1,4 +1,5 @@
-import { glossary, models, tools, topics } from "@/lib/explore/content";
+import { catalogue } from "@/lib/explore/catalogue";
+import { glossary, modelById, models, tools, topics } from "@/lib/explore/content";
 import type { SearchEntry } from "@/lib/explore/search";
 
 /** Everything Explore's search looks through; fetched when the search first opens. */
@@ -32,6 +33,14 @@ export function GET() {
       kind: "Model" as const,
       title: model.name,
       text: `${model.developer}. ${model.significance}`,
+      href: `/explore/models/${model.id}`,
+      logo: model.logo,
+    })),
+    // After the profiled ones, so those come first among equal matches.
+    ...catalogue.filter(({ id }) => !modelById.has(id)).map((model) => ({
+      kind: "Model" as const,
+      title: model.name,
+      text: [model.developer || "Maker not recorded", model.date.slice(0, 4)].filter(Boolean).join(", "),
       href: `/explore/models/${model.id}`,
       logo: model.logo,
     })),

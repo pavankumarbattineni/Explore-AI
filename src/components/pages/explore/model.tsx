@@ -17,7 +17,7 @@ export function ModelPage({ model }: { model: Model }) {
 
   return (
     <article className="px-4 pt-8 pb-16 @3xl:px-6 @3xl:pt-12">
-      <p className="text-sm text-muted-foreground"><TextLink href="/explore/models">Models</TextLink> from {model.date.slice(0, 4)}</p>
+      <p className="text-sm text-muted-foreground"><TextLink href="/explore/models">Models</TextLink> from <TextLink href={`/explore/models?year=${model.date.slice(0, 4)}`}>{model.date.slice(0, 4)}</TextLink></p>
       <header className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
         <Logo file={model.logo} name={model.developer} size={88} />
         <div className="min-w-0">

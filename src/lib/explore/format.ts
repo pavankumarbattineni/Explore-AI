@@ -18,6 +18,12 @@ export function formatCount(value: number): string {
   return String(value);
 }
 
+/** 5e26 -> "5 × 10²⁶". */
+export function formatPower(value: number): string {
+  const [digits, power] = value.toExponential(1).split("e");
+  return `${Number(digits)} × 10${[...String(Number(power))].map((digit) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(digit)]).join("")}`;
+}
+
 export const STATUS_LABELS: Record<ToolStatus, string> = {
   active: "Active",
   maintenance: "Maintenance only",
