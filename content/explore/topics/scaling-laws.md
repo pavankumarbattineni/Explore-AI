@@ -7,6 +7,10 @@ That turned a gamble into an investment, and it explains why companies build pow
 
 The curves also contain a sobering message. Each further step of improvement costs several times more than the one before. And they predict how well a model guesses text. What it will then be able to *do* is far harder to foresee.
 # how
+```lab
+scaling-laws
+```
+
 ### What was found
 | Year | Finding | Consequence |
 |---|---|---|

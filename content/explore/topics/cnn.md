@@ -7,6 +7,10 @@ That is a **convolutional network**. Its glasses are small grids of numbers call
 
 Because the same glass is used everywhere, a cat is recognised in any corner of the picture. And because each glass is tiny, the network needs far fewer weights than if every pixel were connected to everything.
 # how
+```lab
+convolution
+```
+
 A filter, often 3 by 3, moves across the image. At each position it multiplies the numbers it covers by its weights and adds them up. The result is a **feature map**: bright where the pattern was found.
 
 ### The building blocks

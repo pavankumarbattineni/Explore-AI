@@ -5,6 +5,10 @@ An AI agent works in just the same way. Think, act, look, think again. This circ
 
 The skill lies in two things you do without noticing. First, the *looking*: after reaching into the jacket you know for certain whether the key is there. An agent has to be made to check, otherwise it claims to have found it. Second, the *stopping*: you know when to give up. An agent without a limit searches for ever, and every round costs money.
 # how
+```lab
+agent-loop
+```
+
 ```steps
 Prepare: Put together the goal, rules, tools and what has happened so far.
 Think: The model decides: use a tool, or finished?

@@ -9,6 +9,10 @@ There is a catch. All the specialists have to be in the building, whether they a
 
 Most of the largest models are built this way today.
 # how
+```lab
+moe-router
+```
+
 The [feed-forward](topic:feed-forward) part of each layer is replaced by many smaller ones, the **experts**, and a **router** that scores them. Attention stays as it was.
 
 | Model | Total | Active per token |

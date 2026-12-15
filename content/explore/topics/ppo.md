@@ -7,6 +7,10 @@ This simple brake made reinforcement learning dependable. PPO has steered robot 
 
 For language models there are now simpler methods. But nearly all of them are descendants of PPO, and those who understand it understand them too.
 # how
+```lab
+ppo-clip
+```
+
 ```steps
 Try: Let the current model write answers to many prompts.
 Score: A reward model or a test gives points.

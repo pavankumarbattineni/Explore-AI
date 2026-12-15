@@ -7,6 +7,10 @@ The clever part is that this costs hardly more than making the guess. You might 
 
 Without that, deep learning would not exist.
 # how
+```lab
+backprop-graph
+```
+
 ```steps
 Forward: Run the input through and keep the result of every step.
 Compare: Compute the loss, one number that says how wrong it was.

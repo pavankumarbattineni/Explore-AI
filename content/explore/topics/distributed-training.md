@@ -7,6 +7,10 @@ The painting itself is the easy part. The hard part is talking to each other. Pa
 
 And with ten thousand machines, one is always broken. The plan must expect it.
 # how
+```lab
+parallelism
+```
+
 ### The ways to divide
 | Technique | What is divided | When |
 |---|---|---|

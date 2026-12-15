@@ -7,6 +7,10 @@ Those are the two great kinds of search. One matches **words**, the other matche
 
 For a long time people argued over which is better. The answer is dull and useful: take both, and combine the lists.
 # how
+```lab
+retrieval
+```
+
 ### The families
 | Family | How it works | Strong with |
 |---|---|---|

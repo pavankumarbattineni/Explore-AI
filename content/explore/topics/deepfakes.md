@@ -69,7 +69,7 @@ $$
 D^*(x)=\frac{p_{\text{real}}(x)}{p_{\text{real}}(x)+p_{\text{fake}}(x)}\to\frac12
 $$
 
-That is the result for GANs, the method behind the first deepfakes (see [image generation](topic:image-generation)). It explains why detection from the content alone has no lasting advantage.
+That is the result for [GANs](topic:gans-vaes), the method behind the first deepfakes. It explains why detection from the content alone has no lasting advantage.
 # wrong
 > I'd notice a deepfake.
 

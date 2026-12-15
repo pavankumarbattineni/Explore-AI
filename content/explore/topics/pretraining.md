@@ -7,6 +7,10 @@ This is **pretraining**. It swallows most of the money and electricity. What com
 
 Everything that follows, from politeness to reasoning, builds on this foundation.
 # how
+```lab
+loss-training
+```
+
 ```steps
 Plan: Choose the size, architecture, data mix and compute budget.
 Test small: Run the recipe on small models and predict the large one.

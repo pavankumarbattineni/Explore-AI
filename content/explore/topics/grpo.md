@@ -7,6 +7,10 @@ It works especially well where you can check the result: is the number right? Do
 
 In January 2025 this combination made headlines. DeepSeek-R1 had learned with it to think before answering, to doubt and to start again, without anyone showing it how. Since then nearly all reasoning models have been trained in this way.
 # how
+```lab
+grpo
+```
+
 ```steps
 Ask: Take one task whose result can be checked.
 Try: Let the model write a group of attempts, say 8 or 16.

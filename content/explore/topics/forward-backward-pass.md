@@ -7,6 +7,10 @@ It is worth following once with real numbers. The scale is hard to imagine, tril
 
 The surprise is only that this simple step, repeated long enough, leads to something that can explain a joke.
 # how
+```lab
+transformer-xray
+```
+
 ```steps
 Batch: Take many pieces of text and turn them into token numbers.
 Forward: Embeddings, then all the blocks, then a score for every possible next token.

@@ -7,6 +7,10 @@ Around 2013 this became easy and fast. A tiny network read billions of words and
 
 There was one flaw. Each word got exactly one place. The bank of a river and the bank with your money sat on the same spot.
 # how
+```lab
+embedding-map
+```
+
 All of these methods rest on the **distributional hypothesis**: you know a word by the company it keeps.
 
 | Method | How it learns |

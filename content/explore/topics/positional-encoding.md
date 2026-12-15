@@ -7,6 +7,10 @@ You could simply number them 1, 2, 3. But what usually matters isn't that a word
 
 It also decides how much text a model can handle. A model trained on short texts has never seen certain angles, and there it starts to stumble.
 # how
+```lab
+position
+```
+
 | Method | Idea | Used in |
 |---|---|---|
 | **Sinusoidal** | Add waves of different speeds to each word | The first Transformer |

@@ -7,6 +7,10 @@ That's quicker, because checking is quicker than composing.
 
 The remarkable thing: the result isn't "almost as good". It's mathematically the same as if the large model had written alone. You gain time and give up nothing.
 # how
+```lab
+speculative
+```
+
 ```steps
 Guess: The small model writes, say, 4 tokens.
 Check: The large model scores all 4 positions in one pass.

@@ -7,6 +7,10 @@ Learning means adjusting the weights. The network guesses, the error is measured
 
 A modern language model is the same thing at enormous size: up to trillions of weights, all of them found by nudging.
 # how
+```lab
+neuron-playground
+```
+
 Each layer computes a weighted sum and then bends the result with a non-linear **activation**. The bend is essential. Without it, any stack of layers would collapse into a single straight-line rule.
 
 ### Activations

@@ -7,6 +7,10 @@ Because of that, a job that once needed a data centre now runs on a single graph
 
 It became the most widely used way to adapt models, for text as well as for pictures.
 # how
+```lab
+lora
+```
+
 Beside a frozen matrix sit two thin ones, $A$ and $B$. Their product is the change. The width between them is called the **rank**.
 
 ### The family of sparing methods (PEFT)

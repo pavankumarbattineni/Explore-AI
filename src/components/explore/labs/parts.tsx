@@ -102,3 +102,26 @@ export const percent = (share: number) => (share > 0 && share < 0.005 ? "<1%" : 
 
 /** The fill of every measured bar: deep on light pages, light on dark ones. */
 export const BAR = "bg-[var(--depth-5)] dark:bg-[var(--depth-4)] motion-reduce:transition-none";
+
+/** The lab's result in two or three numbers. */
+export function Readings({ items }: { items: readonly { label: string; value: string }[] }) {
+  return (
+    <dl className="flex flex-wrap gap-x-8 gap-y-3" aria-live="polite">
+      {items.map(({ label, value }) => (
+        <div key={label}>
+          <dt className="text-[0.8125rem] text-muted-foreground">{label}</dt>
+          <dd className="text-lg font-semibold tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** A number as text with a real minus sign. */
+export const signed = (value: number, digits = 2) => (Math.abs(value) < 0.5 * 10 ** -digits ? (0).toFixed(digits) : value.toFixed(digits)).replace("-", "−");
+
+/** 70000000000 as "70 billion". */
+export function inWords(value: number): string {
+  const [size, name] = value >= 1e12 ? [1e12, " trillion"] : value >= 1e9 ? [1e9, " billion"] : value >= 1e6 ? [1e6, " million"] : [1, ""];
+  return (value / size).toLocaleString("en-GB", { maximumFractionDigits: size === 1 ? 0 : value / size < 100 ? 1 : 0 }) + name;
+}

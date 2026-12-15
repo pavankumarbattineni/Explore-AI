@@ -7,6 +7,10 @@ Now imagine you had filmed it and ran the film backwards. Grey water draws toget
 
 Once it can do that, the magic begins. You give it *pure* flickering that never was a picture. It removes a little of what it takes for noise. And again. After a few dozen steps there's a picture that nobody has ever seen.
 # how
+```lab
+diffusion
+```
+
 ### Training
 ```steps
 Take: A picture from the collection, with its description.

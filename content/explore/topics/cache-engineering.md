@@ -7,6 +7,10 @@ AI providers work like that typist. If a request starts exactly like an earlier 
 
 The catch is the word *exactly*. A date in the first line, a tool in a different order, and the saving is gone, often without anyone noticing. **Cache engineering** is the skill of arranging everything so that the beginning stays the same for as long as possible.
 # how
+```lab
+context-budget
+```
+
 What's kept is not the text but the calculated inner state, the [KV cache](topic:kv-cache). Each state depends on everything *before* it. So a change invalidates everything *after* it.
 
 ### The order

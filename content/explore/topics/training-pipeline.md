@@ -35,6 +35,11 @@ Rarely the first. Most teams begin with a finished open model and change little 
 
 ### The risk in late stages
 Each stage can damage what came before. Heavy safety training can cause needless refusals, and hard practice on maths can spoil writing. That is why teams test the full range of skills after every stage, not only the one they trained.
+### Four recipes side by side
+```lab
+training-recipes
+```
+
 # maths
 Each stage minimises or maximises something different.
 

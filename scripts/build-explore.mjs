@@ -33,7 +33,33 @@ const ids = {
   paper: new Set(json("papers.json").map((p) => p.id)),
   term: new Set(json("glossary.json").map((g) => g.term.toLowerCase())),
 };
-const LABS = new Set(["attention", "tokenizer", "kv-cache", "decoding", "preference"]);
+const LABS = new Set([
+  "agent-loop",
+  "attention",
+  "backprop-graph",
+  "context-budget",
+  "convolution",
+  "decoding",
+  "diffusion",
+  "embedding-map",
+  "grpo",
+  "kv-cache",
+  "lora",
+  "loss-training",
+  "moe-router",
+  "neuron-playground",
+  "parallelism",
+  "position",
+  "ppo-clip",
+  "preference",
+  "quantizer",
+  "retrieval",
+  "scaling-laws",
+  "speculative",
+  "tokenizer",
+  "training-recipes",
+  "transformer-xray",
+]);
 const FIGURES = new Set(["embedding", "transformer", "loss", "pipeline", "context", "agent", "eras"]);
 
 const need = (where, kind, list) => {

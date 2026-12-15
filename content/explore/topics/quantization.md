@@ -7,6 +7,10 @@ Why does that work? No single number matters much. Billions of them contribute a
 
 The benefit is enormous. A model that needed four graphics cards runs on one. A smaller one fits on your laptop. It even gets faster, because there's less to fetch from memory.
 # how
+```lab
+quantizer
+```
+
 ### How small does it get?
 ```bars
 title: Model with 70 billion parameters, in GB
