@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { ExploreLogo } from "./explore-logo";
 import { ExploreSearch } from "./explore-search";
+import { ThemeToggle } from "./theme-toggle";
 
 const SECTIONS = [
   { label: "Timeline", href: "/explore/timeline" },
@@ -58,6 +59,7 @@ export function ExploreBar() {
         })}
       </nav>
       <ExploreSearch />
+      <ThemeToggle />
     </div>
   );
 }
