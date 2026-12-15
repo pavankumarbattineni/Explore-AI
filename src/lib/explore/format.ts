@@ -1,4 +1,4 @@
-import type { Openness, ToolStatus } from "./types";
+import type { FeatureStatus, Openness, ToolStatus } from "./types";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -31,6 +31,15 @@ export const STATUS_LABELS: Record<ToolStatus, string> = {
   archived: "Archived",
   retired: "Shut down",
   historical: "Historical",
+};
+
+export const FEATURE_STATUS_LABELS: Record<FeatureStatus, string> = {
+  available: "Available",
+  rolling: "Arriving gradually",
+  beta: "Beta",
+  preview: "Preview",
+  ending: "Being retired",
+  ended: "Ended",
 };
 
 export const OPENNESS_LABELS: Record<Openness, string> = {
@@ -69,3 +78,6 @@ export const sentence = (id: string) => {
   const words = id.replaceAll("-", " ").replace(/\brl\b/, "RL");
   return words[0].toUpperCase() + words.slice(1);
 };
+
+/** "Pages and Space" -> "pages-and-space", the feature's place on its assistant's page. */
+export const featureAnchor = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");

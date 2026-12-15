@@ -1,5 +1,6 @@
 import { catalogue } from "@/lib/explore/catalogue";
-import { glossary, modelById, models, tools, topics } from "@/lib/explore/content";
+import { assistants, glossary, modelById, models, toolById, tools, topics } from "@/lib/explore/content";
+import { featureAnchor } from "@/lib/explore/format";
 import type { SearchEntry } from "@/lib/explore/search";
 
 /** Everything Explore's search looks through; fetched when the search first opens. */
@@ -29,6 +30,13 @@ export function GET() {
       href: topic.written ? `/explore/topics/${topic.id}` : `/explore/topics#${topic.id}`,
       aliases: ALIASES[topic.id] ?? topic.id.replaceAll("-", " "),
     })),
+    ...assistants.flatMap(({ id, name, about, tool, features }) => {
+      const entry = { kind: "Assistant" as const, href: `/explore/assistants/${id}`, logo: toolById.get(tool)!.logo };
+      return [
+        { ...entry, title: name, text: about },
+        ...features.map((feature) => ({ ...entry, title: feature.name, text: `${name}. ${feature.what}`, href: `${entry.href}#${featureAnchor(feature.name)}` })),
+      ];
+    }),
     ...models.map((model) => ({
       kind: "Model" as const,
       title: model.name,

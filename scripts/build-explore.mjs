@@ -92,6 +92,23 @@ for (const m of models) {
   need(`model ${m.id}`, "paper", m.papers);
   logo(`model ${m.id}`, m.logo);
 }
+const { capabilities, assistants } = json("assistants.json");
+const capabilityIds = new Set(capabilities.map((c) => c.id));
+for (const c of capabilities) if (c.topic) need(`capability ${c.id}`, "topic", [c.topic]);
+for (const a of assistants) {
+  need(`assistant ${a.id}`, "tool", [a.tool]);
+  const names = new Set();
+  for (const f of a.features) {
+    const where = `assistant ${a.id}, ${f.name}`;
+    if (names.has(f.name)) errors.push(`${where}: listed twice`);
+    names.add(f.name);
+    for (const id of f.does) if (!capabilityIds.has(id)) errors.push(`${where}: unknown capability "${id}"`);
+    if (f.topic) need(where, "topic", [f.topic]);
+    if (!f.what || !f.who || !f.source?.startsWith("https://")) errors.push(`${where}: needs what, who and a source`);
+    if (!["available", "rolling", "beta", "preview", "ending", "ended"].includes(f.status)) errors.push(`${where}: status ${f.status}`);
+    if (f.launched && !/^\d{4}-\d{2}(-\d{2})?$/.test(f.launched)) errors.push(`${where}: date ${f.launched}`);
+  }
+}
 const catalogue = json("catalogue.json");
 const inCatalogue = new Set();
 for (const [id, name, , , date, , , , , , , , , , link, file] of catalogue.rows) {
@@ -104,7 +121,12 @@ for (const [id, name, , , date, , , , , , , , , , link, file] of catalogue.rows)
 }
 for (const m of models) if (!inCatalogue.has(m.id)) errors.push(`model ${m.id}: not in the catalogue (node docs/tools/publish-catalogue.mjs)`);
 const eraIds = new Set(eras.map((e) => e.id));
-for (const u of json("updates.json")) logo(`update ${u.title}`, u.logo);
+for (const u of json("updates.json")) {
+  logo(`update ${u.title}`, u.logo);
+  need(`update ${u.title}`, "topic", u.topics);
+  need(`update ${u.title}`, "tool", u.tools);
+  if (!u.sources.length) errors.push(`update ${u.title}: no source`);
+}
 for (const m of milestones) {
   logo(`milestone ${m.id}`, m.logo?.file);
   if (!eraIds.has(m.era)) errors.push(`milestone ${m.id}: unknown era`);

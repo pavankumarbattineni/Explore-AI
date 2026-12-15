@@ -8,3 +8,5 @@ export * from "./models";
 export * from "./model";
 export * from "./catalogue-model";
 export * from "./glossary";
+export * from "./assistants";
+export * from "./assistant";

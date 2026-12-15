@@ -7,7 +7,7 @@ import { Logo } from "@/components/explore/logo";
 import { TextLink } from "@/components/explore/parts";
 import { pressure, stratum } from "@/components/explore/strata";
 import { TokenDescent } from "@/components/explore/token-descent";
-import { categoryById, eras, layers, toolById, tools, topicById, updates, writtenTopics } from "@/lib/explore/content";
+import { assistants, categoryById, eras, layers, toolById, tools, topicById, updates, writtenTopics } from "@/lib/explore/content";
 import { formatDay } from "@/lib/explore/format";
 
 /** Topics outside the seven steps of "Follow one token". */
@@ -22,7 +22,7 @@ const WALL: Record<string, string[]> = {
   models: ["hugging-face", "openai-platform", "claude-platform", "gemini-api", "amazon-bedrock", "ollama", "vllm", "llama-cpp", "groq", "together-ai", "replicate", "jupyter"],
   training: ["pytorch", "tensorflow", "jax", "transformers", "unsloth", "scikit-learn", "pandas", "numpy", "opencv", "spark", "xgboost", "ros2"],
   hardware: ["cuda", "google-tpu", "rocm", "mojo", "tinygrad", "coreweave", "lambda", "runpod"],
-  learning: ["generative-ai-for-beginners", "hf-agents-course", "langchain-academy", "d2l", "fastbook"],
+  learning: ["claude-academy", "deeplearning-ai", "coursera", "openai-academy", "hugging-face-learn", "google-ml-crash-course", "langchain-academy", "generative-ai-for-beginners", "d2l", "fastbook"],
 };
 const toolCount = (layer: string) => tools.filter((tool) => categoryById.get(tool.category)?.layer === layer).length;
 
@@ -114,6 +114,23 @@ export function ExploreHomePage() {
                   );
                 })}
               </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="assistants" className="px-4 pt-20 @3xl:px-6">
+        <h2 id="assistants" className={TITLE}>What the assistants can do now</h2>
+        <p className="mt-3 max-w-[60ch] text-[0.9375rem] text-muted-foreground">
+          Agents that stay on, whiteboards, control of your computer: <TextLink href="/explore/assistants">compare all {assistants.length} side by side</TextLink>.
+        </p>
+        <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
+          {assistants.map(({ id, name, tool }) => (
+            <li key={id}>
+              <Link href={`/explore/assistants/${id}`} className="flex min-h-11 items-center gap-3 rounded-md font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+                <Logo file={toolById.get(tool)!.logo} name={name} size={44} />
+                {name}
+              </Link>
             </li>
           ))}
         </ul>

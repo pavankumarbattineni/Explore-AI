@@ -1,4 +1,4 @@
-export type EntryKind = "Topic" | "Tool" | "Model" | "Term";
+export type EntryKind = "Topic" | "Assistant" | "Tool" | "Model" | "Term";
 
 export interface SearchEntry {
   kind: EntryKind;
@@ -10,7 +10,7 @@ export interface SearchEntry {
   aliases?: string;
 }
 
-export const KIND_ORDER: EntryKind[] = ["Topic", "Model", "Tool", "Term"];
+export const KIND_ORDER: EntryKind[] = ["Topic", "Assistant", "Model", "Tool", "Term"];
 
 /** Exact name, then names that start with it, then a word that does, then the description. */
 function score(entry: SearchEntry, query: string, words: string[]): number {
@@ -28,10 +28,16 @@ function score(entry: SearchEntry, query: string, words: string[]): number {
 export interface SearchGroup {
   kind: EntryKind;
   entries: SearchEntry[];
+  /** How many match, shown or not. */
+  total: number;
 }
 
-/** At most `limit` results of each kind, the kind with the best match first. */
-export function searchEntries(entries: SearchEntry[], text: string, limit = 5): SearchGroup[] {
+const FEW = 6;
+/** Enough to read through; past it, a longer query helps more. */
+export const MANY = 200;
+
+/** The best results of each kind, or nearly all for the kind in `open`; the kind with the best match first. */
+export function searchEntries(entries: SearchEntry[], text: string, open: EntryKind | null = null): SearchGroup[] {
   const query = text.trim().toLowerCase();
   if (!query) return [];
   const words = query.split(/\s+/);
@@ -39,5 +45,8 @@ export function searchEntries(entries: SearchEntry[], text: string, limit = 5): 
   return KIND_ORDER.map((kind) => scored.filter(({ entry }) => entry.kind === kind).sort((a, b) => b.points - a.points))
     .filter((group) => group.length > 0)
     .sort((a, b) => b[0].points - a[0].points)
-    .map((group) => ({ kind: group[0].entry.kind, entries: group.slice(0, limit).map(({ entry }) => entry) }));
+    .map((group) => {
+      const { kind } = group[0].entry;
+      return { kind, total: group.length, entries: group.slice(0, kind === open ? MANY : FEW).map(({ entry }) => entry) };
+    });
 }

@@ -3,13 +3,14 @@ import Link from "next/link";
 import { ToolLink, TopicLink } from "@/components/explore/links";
 import { Logo } from "@/components/explore/logo";
 import { Facts, TextLink } from "@/components/explore/parts";
-import { categoryById, tools, toolsCheckedAt } from "@/lib/explore/content";
+import { assistants, categoryById, tools, toolsCheckedAt } from "@/lib/explore/content";
 import { formatDay, OPENNESS_LABELS, OPENNESS_MEANING, STATUS_LABELS } from "@/lib/explore/format";
 import type { Tool } from "@/lib/explore/types";
 
 export function ToolPage({ tool }: { tool: Tool }) {
   const category = categoryById.get(tool.category)!;
   const others = tools.filter((other) => other.category === tool.category && other.id !== tool.id && other.status === "active");
+  const assistant = assistants.find((one) => one.tool === tool.id);
   const gone = tool.status !== "active";
 
   return (
@@ -25,6 +26,8 @@ export function ToolPage({ tool }: { tool: Tool }) {
         </div>
       </header>
       <p className="mt-7 max-w-[56ch] font-serif text-xl leading-relaxed">{tool.what}.</p>
+
+      {assistant && <p className="mt-3 text-[0.9375rem]"><TextLink href={`/explore/assistants/${assistant.id}`}>See what {assistant.name} can do now</TextLink></p>}
 
       {(gone || tool.statusNote) && (
         <div className={`mt-6 max-w-3xl rounded-md px-4 py-3 text-[0.9375rem] leading-relaxed ${gone ? "bg-warning-soft" : "bg-muted"}`}>

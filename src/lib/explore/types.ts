@@ -139,6 +139,38 @@ export interface Update {
   tools: string[];
   logo: string | null;
 }
+export type FeatureStatus = "available" | "rolling" | "beta" | "preview" | "ending" | "ended";
+/** Something people compare assistants on, such as "Works your computer". */
+export interface Capability {
+  id: string;
+  title: string;
+  topic: string | null;
+}
+export interface Feature {
+  name: string;
+  /** Capability ids; empty when it fits none of the compared ones. */
+  does: string[];
+  what: string;
+  who: string;
+  status: FeatureStatus;
+  /** First public version: YYYY-MM or YYYY-MM-DD, or empty when we found no date. */
+  launched: string;
+  source: string;
+  /** For a feature without a capability. */
+  topic?: string;
+}
+export interface Assistant {
+  id: string;
+  /** Its entry in the tools, which has the maker and the logo. */
+  tool: string;
+  name: string;
+  about: string;
+  plans: string;
+  /** The maker's own list of changes. */
+  notes: string;
+  features: Feature[];
+}
+
 /** One record of the full list of models: facts only, from Epoch AI's dataset. */
 export interface CatalogueModel {
   /** The profile's id when the model has one. */
