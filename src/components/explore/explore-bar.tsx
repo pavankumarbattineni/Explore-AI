@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { ExploreLogo } from "./explore-logo";
 import { ExploreSearch } from "./explore-search";
 
 const SECTIONS = [
@@ -39,8 +40,9 @@ export function ExploreBar() {
         <Link
           href="/explore"
           aria-current={pathname === "/explore" ? "page" : undefined}
-          className="font-strata mr-2 shrink-0 rounded-md px-1 py-1 text-[0.9375rem] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="font-strata mr-2 flex shrink-0 items-center gap-2 rounded-md px-1 py-1 text-[0.9375rem] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
+          <ExploreLogo className="size-6" />
           Explore AI
         </Link>
         {SECTIONS.map(({ label, href }) => {

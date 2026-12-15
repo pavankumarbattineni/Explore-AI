@@ -1,9 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <!-- Abyss mark on its Sage tile (see components/layout/abyss-logo.tsx). -->
-  <rect width="40" height="40" rx="10.8" fill="#9CAF88"/>
-  <g transform="translate(2.4 2.4) scale(0.88)">
-    <circle cx="20" cy="18.5" r="11.5" fill="none" stroke="#1D2719" stroke-width="3.6"/>
-    <circle cx="20" cy="22" r="6.4" fill="#1D2719"/>
-    <circle cx="20" cy="24.2" r="2.3" fill="#E8412C"/>
+  <!-- The same drawing as components/explore/explore-logo.tsx. -->
+  <rect width="40" height="40" rx="10" fill="#13302F" />
+  <clipPath id="lens">
+    <circle cx="17.5" cy="17.5" r="9" />
+  </clipPath>
+  <g clip-path="url(#lens)">
+    <path fill="#E3EBD9" d="M8 8h19v7H8z" />
+    <path fill="#8AA67F" d="M8 14.6h19v6H8z" />
+    <path fill="#43685A" d="M8 20.4h19v7H8z" />
   </g>
+  <circle cx="17.5" cy="17.5" r="10.2" fill="none" stroke="#E3EBD9" stroke-width="2.6" />
+  <path d="m25.4 25.4 6.6 6.6" stroke="#E3EBD9" stroke-width="4" stroke-linecap="round" />
 </svg>

@@ -76,12 +76,12 @@ export function ToolsView({ layers, categories, tools }: ToolsViewProps) {
         layers.map((layer, i) => (
           <section key={layer.id} id={layer.id} aria-labelledby={`${layer.id}-title`} style={stratum(i + 1)} className="stratum scroll-mt-12 px-4 py-10 @3xl:px-6 @4xl:grid @4xl:grid-cols-[13rem_minmax(0,1fr)] @4xl:gap-10">
             <h2 id={`${layer.id}-title`} className="font-strata mb-6 text-3xl leading-none @4xl:sticky @4xl:top-20 @4xl:mb-0 @4xl:self-start" style={pressure(i + 1)}>{layer.title}</h2>
-            <div className="space-y-8">
+            <div className="space-y-11">
               {categories.filter((category) => category.layer === layer.id).map((category) => (
                 <div key={category.id}>
-                  <h3 className="text-[0.9375rem] font-semibold">{category.title}</h3>
-                  <p className="text-[0.8125rem]">{category.summary}</p>
-                  <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                  <h3 className="font-strata text-xl leading-tight @3xl:text-[1.375rem]">{category.title}</h3>
+                  <p className="mt-1 text-sm">{category.summary}</p>
+                  <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
                     {tools.filter((tool) => tool.category === category.id).map((tool) => (
                       <li key={tool.id}>
                         <Link href={`/explore/tools/${tool.id}`} prefetch={false} title={tool.what} className="flex min-h-9 items-center gap-2 rounded-md text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
