@@ -29,6 +29,4 @@ The topic texts are drafted with AI. A topic keeps that note on its page until a
 
 ## Deploy on Vercel
 
-Import the repository and keep the default Next.js settings. `ABYSS_URL` is optional: the address that "Abyss" in the top bar leads to (default `https://abyss-fleet.vercel.app`).
-
-The site lives under `/explore`, and its scripts and styles under `/explore-static`, so that [Abyss](https://github.com/pavankumarbattineni/Abyss) can serve it at its own address. `/` leads to `/explore`.
+Import the repository and keep the default Next.js settings; no environment variables are needed. The site lives under `/explore`, and `/` leads there.
