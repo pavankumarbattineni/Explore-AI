@@ -20,10 +20,12 @@ export function ModelsPage({ params }: { params: Record<string, string> }) {
       <PageIntro title="Models">
         {number(catalogue.length)} models, from {catalogueYears.at(-1)} to {formatDay(catalogue[0].date)}. The {models.length} that changed the field most have a profile: what was new, and where each falls short.
       </PageIntro>
-      <nav aria-label="Which models" className="mb-5 flex gap-1 px-4 @3xl:px-6">
+      <nav aria-label="Which models" className="mb-5 flex flex-wrap gap-1 px-4 @3xl:px-6">
         {[
           { label: `All ${number(catalogue.length)}`, href: "/explore/models", current: !profiles },
           { label: `${models.length} with a profile`, href: "/explore/models?view=profiles", current: profiles },
+          { label: "Families", href: "/explore/models/families", current: false },
+          { label: "Compare", href: "/explore/models/compare", current: false },
         ].map(({ label, href, current }) => (
           <Link key={href} href={href} aria-current={current ? "page" : undefined} className={cn("rounded-md px-3 py-2 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", current && "bg-accent font-medium text-accent-foreground")}>
             {label}
@@ -99,7 +101,7 @@ function Catalogue({ params }: { params: Record<string, string> }) {
         </nav>
       )}
       <p className="max-w-[75ch] px-4 pt-8 pb-16 text-[0.8125rem] leading-relaxed text-muted-foreground @3xl:px-6">
-        Facts from Epoch AI, <TextLink external href={CATALOGUE_SOURCE}>Data on AI models</TextLink>, under <TextLink external href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</TextLink>, taken on {formatDay(catalogueImported)} and merged with our profiles. No list holds every model: people publish copies and fine-tuned versions every day, and <TextLink external href="https://huggingface.co/models">Hugging Face</TextLink> is the place to look for those.
+        Facts from Epoch AI, <TextLink external href={CATALOGUE_SOURCE}>Data on AI models</TextLink>, under <TextLink external href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</TextLink>, taken on {formatDay(catalogueImported)} and merged with our profiles. No list holds every model: people publish copies and fine-tuned versions every day, and <TextLink external href="https://huggingface.co/models">Hugging Face</TextLink> is the place to look for those. <a href="/explore/models/catalogue.csv" download className="rounded-sm underline decoration-current/35 underline-offset-[3px] outline-none hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring">Download this list as CSV</a>
       </p>
     </>
   );

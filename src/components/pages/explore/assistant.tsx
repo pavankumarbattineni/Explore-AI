@@ -4,7 +4,7 @@ import { TopicLink } from "@/components/explore/links";
 import { Logo } from "@/components/explore/logo";
 import { Facts, TextLink } from "@/components/explore/parts";
 import { assistants, assistantsCheckedAt, capabilities, toolById } from "@/lib/explore/content";
-import { FEATURE_STATUS_LABELS, featureAnchor, formatDay } from "@/lib/explore/format";
+import { FEATURE_STATUS_LABELS, anchorOf, formatDay } from "@/lib/explore/format";
 import type { Assistant, Feature } from "@/lib/explore/types";
 import { cn } from "@/lib/utils";
 
@@ -80,7 +80,7 @@ function Features({ title, features }: { title: string; features: Feature[] }) {
           return (
             <li
               key={feature.name}
-              id={featureAnchor(feature.name)}
+              id={anchorOf(feature.name)}
               className="-mx-4 scroll-mt-12 border-t border-border-soft px-4 py-6 target:bg-accent @3xl:-mx-6 @3xl:px-6 @4xl:grid @4xl:grid-cols-[15rem_minmax(0,1.5fr)_minmax(0,1fr)] @4xl:gap-10"
             >
               <div>

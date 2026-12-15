@@ -11,10 +11,14 @@ import { ExploreSearch } from "./explore-search";
 const SECTIONS = [
   { label: "Timeline", href: "/explore/timeline" },
   { label: "Topics", href: "/explore/topics" },
+  { label: "Paths", href: "/explore/paths" },
+  { label: "Labs", href: "/explore/labs" },
   { label: "Models", href: "/explore/models" },
   { label: "Assistants", href: "/explore/assistants" },
   { label: "Tools", href: "/explore/tools" },
+  { label: "Papers", href: "/explore/papers" },
   { label: "Glossary", href: "/explore/glossary" },
+  { label: "What's new", href: "/explore/new" },
 ];
 
 /** The one navigation bar shared by every Explore page. */

@@ -40,3 +40,10 @@ export function Facts({ rows }: { rows: { label: string; value: React.ReactNode 
     </dl>
   );
 }
+
+/** "Ashish Vaswani, Noam Shazeer and others". */
+export function authorsOf(authors: string[], most: number): string {
+  const names = authors.filter((name) => name !== "et al.");
+  const more = names.length > most || names.length < authors.length;
+  return names.slice(0, most).join(", ") + (more ? " and others" : "");
+}

@@ -2,8 +2,9 @@ import { DepthView } from "@/components/explore/depth-view";
 import { ExploreMarkdown } from "@/components/explore/explore-markdown";
 import { ModelLink, TopicLink } from "@/components/explore/links";
 import { Logo } from "@/components/explore/logo";
-import { TextLink } from "@/components/explore/parts";
-import { domainById, paperById, toolsForTopic, topics } from "@/lib/explore/content";
+import { authorsOf, TextLink } from "@/components/explore/parts";
+import { ReadToggle } from "@/components/explore/path-progress";
+import { domainById, paperById, paths, toolsForTopic, topics } from "@/lib/explore/content";
 import type { Depth, Topic, TopicBody } from "@/lib/explore/types";
 import Link from "next/link";
 
@@ -12,6 +13,7 @@ const prose = (text: string) => <div className="explore-prose"><ExploreMarkdown>
 export function TopicPage({ topic, body }: { topic: Topic; body: TopicBody }) {
   const leadsTo = topics.filter((other) => other.written && other.prerequisites.includes(topic.id));
   const tools = toolsForTopic(topic.id, 12);
+  const onPaths = paths.filter((path) => path.topics.includes(topic.id));
   const cited = new Set(body.cites);
   const further = topic.papers.filter((id) => !cited.has(id));
   const sections: Partial<Record<Depth, React.ReactNode>> = { plain: prose(body.plain), how: prose(body.how), ...(body.maths && { maths: prose(body.maths) }) };
@@ -36,6 +38,24 @@ export function TopicPage({ topic, body }: { topic: Topic; body: TopicBody }) {
       </header>
 
       <DepthView minutes={body.minutes} sections={sections} />
+
+      <section aria-label="Your progress" className="flex flex-wrap items-center gap-x-10 gap-y-4 border-b border-border px-4 py-6 @3xl:px-6">
+        <ReadToggle id={topic.id} />
+        {onPaths.length > 0 && (
+          <ul className="space-y-1.5 text-[0.9375rem]">
+            {onPaths.map((path) => {
+              const at = path.topics.indexOf(topic.id);
+              const next = path.topics[at + 1];
+              return (
+                <li key={path.id}>
+                  <TextLink href={`/explore/paths/${path.id}`}>{path.title}</TextLink>, {at + 1} of {path.topics.length}.{" "}
+                  {next ? <>Next: <TopicLink id={next} /></> : "The last one."}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
 
       <div className="grid grid-cols-1 gap-x-12 gap-y-14 px-4 py-16 @3xl:px-6 @4xl:grid-cols-2">
         <section aria-labelledby="wrong">
@@ -88,7 +108,7 @@ export function TopicPage({ topic, body }: { topic: Topic; body: TopicBody }) {
                   <li key={id} id={`source-${i + 1}`} className="scroll-mt-16 rounded-sm pl-1 marker:text-muted-foreground target:bg-accent">
                     <TextLink external href={paper.url}>{paper.title}</TextLink>
                     <span className="block text-[0.8125rem] text-muted-foreground">
-                      {paper.authors.slice(0, 2).join(", ")}{paper.authors.length > 2 && " and others"}, {paper.published.slice(0, 4)}
+                      {authorsOf(paper.authors, 2)}, {paper.published.slice(0, 4)}
                     </span>
                   </li>
                 );

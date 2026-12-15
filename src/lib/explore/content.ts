@@ -2,14 +2,17 @@ import "server-only";
 
 import assistantsJson from "../../../content/explore/data/assistants.json";
 import glossaryJson from "../../../content/explore/data/glossary.json";
+import labsJson from "../../../content/explore/data/labs.json";
 import milestonesJson from "../../../content/explore/data/milestones.json";
 import modelsJson from "../../../content/explore/data/models.json";
 import papersJson from "../../../content/explore/data/papers.json";
+import pathsJson from "../../../content/explore/data/paths.json";
 import toolsJson from "../../../content/explore/data/tools.json";
 import topicsJson from "../../../content/explore/data/topics.json";
 import updatesJson from "../../../content/explore/data/updates.json";
+import indexJson from "@/generated/explore/index.json";
 import type {
-  Assistant, Capability, Category, Domain, Era, Layer, Milestone, Model, Paper, Term, Tool, Topic, TopicBody, Update,
+  Assistant, Capability, Category, Depth, Domain, Era, Lab, LabGroup, Layer, LearningPath, Milestone, Model, Paper, Subject, Term, Tool, Topic, TopicBody, Update,
 } from "./types";
 
 /**
@@ -33,17 +36,31 @@ export const eras = milestonesJson.eras as Era[];
 export const milestones = milestonesJson.milestones as unknown as Milestone[];
 /** Newest first. */
 export const updates = updatesJson as unknown as Update[];
+/** Newest first. */
+export const papers = (papersJson.papers as Paper[]).toSorted((a, b) => b.published.localeCompare(a.published));
+export const subjects = papersJson.subjects as Subject[];
+export const labGroups = labsJson.groups as LabGroup[];
+export const labs: Lab[] = labGroups.flatMap((group) => group.labs);
+export const paths = pathsJson as LearningPath[];
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((item) => [item.id, item]));
 export const topicById = byId(topics);
 export const toolById = byId(tools);
 export const assistantById = byId(assistants);
 export const modelById = byId(models);
-export const paperById = byId(papersJson as unknown as Paper[]);
+export const paperById = byId(papers);
 export const categoryById = byId(categories);
 export const domainById = byId(domains);
+export const labById = byId(labs);
+export const pathById = byId(paths);
 
 export const writtenTopics = topics.filter((topic) => topic.written);
+
+const { minutes, usedBy } = indexJson as { minutes: Record<string, Record<Depth, number>>; usedBy: Record<string, string[]> };
+/** Minutes to read a topic in plain words and how it works, without the maths. */
+export const readingTime = (id: string) => minutes[id].plain + minutes[id].how;
+/** The topics that build on a paper. */
+export const topicsOfPaper = (id: string) => usedBy[id] ?? [];
 
 /** A topic's text at all three depths, or null when it isn't written yet. */
 export async function loadTopic(id: string): Promise<TopicBody | null> {

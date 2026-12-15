@@ -10,14 +10,14 @@ import { type EntryKind, MANY, searchEntries, type SearchEntry, type SearchGroup
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
-const PLURAL = { Topic: "Topics", Assistant: "Assistants and their features", Model: "Models", Tool: "Tools", Term: "Terms" } as const;
+const PLURAL = { Topic: "Topics", Path: "Learning paths", Lab: "Labs", Assistant: "Assistants and their features", Model: "Models", Tool: "Tools", News: "What changed", Term: "Terms", Paper: "Papers" } as const;
 const hasMore = (group: SearchGroup) => group.total > group.entries.length && group.entries.length < MANY;
 const OPEN_EVENT = "explore:search";
 
 /** Opens the search from anywhere on an Explore page, with text already typed. */
 export const openExploreSearch = (text = "") => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: text }));
 
-/** Search over topics, assistants, models, tools and terms: a button, Ctrl K or ⌘K. */
+/** Search over everything on the site: a button, Ctrl K or ⌘K. */
 export function ExploreSearch() {
   const router = useRouter();
   const listId = useId();
@@ -89,7 +89,7 @@ export function ExploreSearch() {
         className="top-[12dvh] flex max-h-[76dvh] translate-y-0 flex-col gap-0 overflow-hidden p-0 sm:max-w-xl"
       >
         <DialogTitle className="sr-only">Search Explore AI</DialogTitle>
-        <DialogDescription className="sr-only">Topics, assistants, models, tools and terms. Use the arrow keys and Enter.</DialogDescription>
+        <DialogDescription className="sr-only">Topics, paths, labs, assistants, models, tools, news, terms and papers. Use the arrow keys and Enter.</DialogDescription>
         <div className="flex items-center gap-2.5 border-b border-border px-4">
           <Search className="size-4 text-muted-foreground" aria-hidden="true" />
           <input
@@ -139,7 +139,7 @@ export function ExploreSearch() {
                     onClick={() => go(entry)}
                     className={cn("flex cursor-pointer items-center gap-3 rounded-md px-2 py-2", i === active && "bg-accent")}
                   >
-                    {(entry.kind === "Assistant" || entry.kind === "Tool" || entry.kind === "Model") && <Logo file={entry.logo} name={entry.title} size={26} />}
+                    {entry.logo !== undefined && <Logo file={entry.logo} name={entry.title} size={26} />}
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{entry.title}</span>
                       <span className="block truncate text-[0.8125rem] text-muted-foreground">{entry.text}</span>

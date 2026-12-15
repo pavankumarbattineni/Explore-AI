@@ -1,16 +1,17 @@
-export type EntryKind = "Topic" | "Assistant" | "Tool" | "Model" | "Term";
+export type EntryKind = "Topic" | "Path" | "Lab" | "Assistant" | "Model" | "Tool" | "News" | "Term" | "Paper";
 
 export interface SearchEntry {
   kind: EntryKind;
   title: string;
   text: string;
   href: string;
+  /** Left out for things that have no mark, such as topics. */
   logo?: string | null;
   /** Other names people type, in lower case. */
   aliases?: string;
 }
 
-export const KIND_ORDER: EntryKind[] = ["Topic", "Assistant", "Model", "Tool", "Term"];
+export const KIND_ORDER: EntryKind[] = ["Topic", "Path", "Lab", "Assistant", "Model", "Tool", "News", "Term", "Paper"];
 
 /** Exact name, then names that start with it, then a word that does, then the description. */
 function score(entry: SearchEntry, query: string, words: string[]): number {

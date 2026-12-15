@@ -10,6 +10,7 @@ export function TopicsPage() {
       <PageIntro title="Topics">
         {writtenTopics.length} topics in {domains.length} subjects. Each starts in plain words, goes on to how it works, and ends in maths where there is something to derive.
         {planned > 0 && ` Another ${planned} are planned and shown in grey.`}
+        {" "}Not sure where to start? Follow a <TextLink href="/explore/paths">learning path</TextLink>, or see <TextLink href="/explore/topics/map">what rests on what</TextLink>.
       </PageIntro>
       <nav aria-label="Subjects" className="px-4 pb-10 @3xl:px-6">
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem]">

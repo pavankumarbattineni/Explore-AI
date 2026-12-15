@@ -23,6 +23,10 @@ export function ModelPage({ model }: { model: Model }) {
         <div className="min-w-0">
           <h1 className="font-strata text-4xl leading-none [overflow-wrap:anywhere] @3xl:text-6xl" style={{ fontStretch: "112%" }}>{model.name}</h1>
           <p className="mt-2 text-[0.9375rem] text-muted-foreground">{model.developer}, {formatDay(model.date)}</p>
+          <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
+            <TextLink href={`/explore/models/compare?ids=${model.id}`}>Compare it</TextLink>
+            <TextLink href={`/explore/models/families?pick=${model.id}`}>See its family</TextLink>
+          </p>
         </div>
       </header>
 

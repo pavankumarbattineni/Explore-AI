@@ -79,5 +79,12 @@ export const sentence = (id: string) => {
   return words[0].toUpperCase() + words.slice(1);
 };
 
-/** "Pages and Space" -> "pages-and-space", the feature's place on its assistant's page. */
-export const featureAnchor = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+/** 95 -> "1 h 35 min". */
+export const formatMinutes = (minutes: number) =>
+  [minutes >= 60 && `${Math.floor(minutes / 60)} h`, minutes % 60 && `${minutes % 60} min`].filter(Boolean).join(" ");
+
+/** What a list of changes calls its kinds. */
+export const UPDATE_KINDS: Record<string, string> = { model: "Models", tool: "Tools and assistants", protocol: "Protocols", policy: "Policy and safety" };
+
+/** "Pages and Space" -> "pages-and-space", a heading's place on its page. */
+export const anchorOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");

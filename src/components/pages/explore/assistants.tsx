@@ -4,7 +4,7 @@ import { TopicLink } from "@/components/explore/links";
 import { Logo } from "@/components/explore/logo";
 import { PageIntro, TextLink } from "@/components/explore/parts";
 import { assistants, assistantsCheckedAt, capabilities, toolById } from "@/lib/explore/content";
-import { FEATURE_STATUS_LABELS, featureAnchor, formatDay } from "@/lib/explore/format";
+import { FEATURE_STATUS_LABELS, anchorOf, formatDay } from "@/lib/explore/format";
 import type { Assistant, FeatureStatus } from "@/lib/explore/types";
 import { cn } from "@/lib/utils";
 
@@ -100,7 +100,7 @@ export function AssistantsPage() {
                             {(alive.length ? alive : found).map((feature) => (
                               <li key={feature.name}>
                                 <Link
-                                  href={`/explore/assistants/${assistant.id}#${featureAnchor(feature.name)}`}
+                                  href={`/explore/assistants/${assistant.id}#${anchorOf(feature.name)}`}
                                   prefetch={false}
                                   title={feature.what}
                                   className={cn("block rounded-md px-2 py-1.5 leading-snug underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring", FILL[feature.status])}
@@ -130,7 +130,7 @@ export function AssistantsPage() {
               <Logo file={logoOf(assistant)} name={assistant.name} size={40} />
               <div>
                 <p className="text-[0.8125rem] text-muted-foreground">{formatDay(feature.launched)}, {assistant.name}</p>
-                <h3 className="text-[1.0625rem] font-semibold"><TextLink href={`/explore/assistants/${assistant.id}#${featureAnchor(feature.name)}`}>{feature.name}</TextLink></h3>
+                <h3 className="text-[1.0625rem] font-semibold"><TextLink href={`/explore/assistants/${assistant.id}#${anchorOf(feature.name)}`}>{feature.name}</TextLink></h3>
                 <p className="mt-1 max-w-[65ch] text-[0.9375rem] leading-relaxed">{feature.what}</p>
               </div>
             </li>

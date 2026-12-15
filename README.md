@@ -20,7 +20,7 @@ npm run dev        # http://localhost:3000/explore
 ## Where things are
 
 - `content/explore/topics/*.md`: the topics, each with the parts `# plain`, `# how`, `# maths` and `# wrong`
-- `content/explore/data/*.json`: tools, models, papers, timeline, glossary and news
+- `content/explore/data/*.json`: tools, models, assistants, papers, learning paths, labs, timeline, glossary and news
 - `content/explore/data/catalogue.json`: every model on record, generated from Epoch AI, "Data on AI models" ([epoch.ai/data/ai-models](https://epoch.ai/data/ai-models)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed to merge our profiles
 - `public/explore/logos/`: logos, which belong to their owners and appear only to identify them
 - `src/components/explore/`: the interface, with the interactive labs in `labs/`

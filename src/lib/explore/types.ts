@@ -96,6 +96,34 @@ export interface Paper {
   published: string;
   authors: string[];
   url: string;
+  /** A Subject's id. */
+  subject: string;
+}
+export interface Subject {
+  id: string;
+  title: string;
+}
+export interface Lab {
+  id: string;
+  title: string;
+  question: string;
+  /** What you do in it. */
+  what: string;
+  topic: string;
+}
+export interface LabGroup {
+  id: string;
+  title: string;
+  labs: Lab[];
+}
+/** Topics in the order to read them, for one kind of reader. */
+export interface LearningPath {
+  id: string;
+  title: string;
+  audience: string;
+  /** What you can do afterwards. */
+  outcome: string;
+  topics: string[];
 }
 export interface Term {
   term: string;

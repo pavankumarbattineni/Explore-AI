@@ -1,6 +1,7 @@
 /**
  * Compiles Explore's topics (content/explore/topics/*.md) to
- * src/generated/explore/topics/<id>.json, and checks the content: every
+ * src/generated/explore/topics/<id>.json (and what the index pages need of them
+ * to index.json), and checks the content: every
  * reference resolves, every formula compiles, every logo file exists.
  * Runs before dev and before every build: node scripts/build-explore.mjs
  *
@@ -30,36 +31,11 @@ const ids = {
   topic: new Set(topics.map((t) => t.id)),
   tool: new Set(tools.map((t) => t.id)),
   model: new Set(models.map((m) => m.id)),
-  paper: new Set(json("papers.json").map((p) => p.id)),
+  paper: new Set(json("papers.json").papers.map((p) => p.id)),
   term: new Set(json("glossary.json").map((g) => g.term.toLowerCase())),
 };
-const LABS = new Set([
-  "agent-loop",
-  "attention",
-  "backprop-graph",
-  "context-budget",
-  "convolution",
-  "decoding",
-  "diffusion",
-  "embedding-map",
-  "grpo",
-  "kv-cache",
-  "lora",
-  "loss-training",
-  "moe-router",
-  "neuron-playground",
-  "parallelism",
-  "position",
-  "ppo-clip",
-  "preference",
-  "quantizer",
-  "retrieval",
-  "scaling-laws",
-  "speculative",
-  "tokenizer",
-  "training-recipes",
-  "transformer-xray",
-]);
+const labs = json("labs.json").groups.flatMap((group) => group.labs);
+const LABS = new Set(labs.map((lab) => lab.id));
 const FIGURES = new Set(["embedding", "transformer", "loss", "pipeline", "context", "agent", "eras"]);
 
 const need = (where, kind, list) => {
@@ -120,6 +96,14 @@ for (const [id, name, , , date, , , , , , , , , , link, file] of catalogue.rows)
   logo(`catalogue ${id}`, file);
 }
 for (const m of models) if (!inCatalogue.has(m.id)) errors.push(`model ${m.id}: not in the catalogue (node docs/tools/publish-catalogue.mjs)`);
+for (const id of ["compare", "families"]) if (inCatalogue.has(id)) errors.push(`model ${id}: this id is a page of its own`);
+if (ids.topic.has("map")) errors.push("topic map: this id is a page of its own");
+for (const l of labs) need(`lab ${l.id}`, "topic", [l.topic]);
+const paths = json("paths.json");
+for (const p of paths) need(`path ${p.id}`, "topic", p.topics);
+const { subjects, papers } = json("papers.json");
+const subjectIds = new Set(subjects.map((s) => s.id));
+for (const p of papers) if (!subjectIds.has(p.subject)) errors.push(`paper ${p.id}: unknown subject "${p.subject}"`);
 const eraIds = new Set(eras.map((e) => e.id));
 for (const u of json("updates.json")) {
   logo(`update ${u.title}`, u.logo);
@@ -175,6 +159,9 @@ const minutes = (text) => Math.max(1, Math.round(text.replace(/```[\s\S]*?```|\$
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const written = [];
+/** What the index pages need of every topic: how long it takes to read, and the papers it uses. */
+const minutesOf = {};
+const usedBy = {};
 for (const file of readdirSync(join(content, "topics"))) {
   const id = file.replace(/\.md$/, "");
   need(file, "topic", [id]);
@@ -199,6 +186,8 @@ for (const file of readdirSync(join(content, "topics"))) {
   const cites = [];
   const compiled = Object.fromEntries(Object.entries(parts).map(([name, text]) => [name, compile(id, text.trim(), cites)]));
   const [claim, ...answer] = compiled.wrong.split("\n\n");
+  minutesOf[id] = { plain: minutes(parts.plain), how: minutes(parts.how), maths: parts.maths ? minutes(parts.maths) : 0 };
+  for (const paper of new Set([...cites, ...(topics.find((t) => t.id === id)?.papers ?? [])])) (usedBy[paper] ??= []).push(id);
   writeFileSync(
     join(out, `${id}.json`),
     JSON.stringify({
@@ -207,7 +196,7 @@ for (const file of readdirSync(join(content, "topics"))) {
       how: compiled.how,
       maths: compiled.maths ?? "",
       wrong: { claim: claim.replace(/^> /, ""), answer: answer.join("\n\n") },
-      minutes: { plain: minutes(parts.plain), how: minutes(parts.how), maths: parts.maths ? minutes(parts.maths) : 0 },
+      minutes: minutesOf[id],
       cites,
     }),
   );
@@ -216,8 +205,11 @@ for (const file of readdirSync(join(content, "topics"))) {
 // topics.json says which topics have a page (the app reads it without this script's output).
 for (const t of topics) if (Boolean(t.written) !== written.includes(t.id)) errors.push(`${t.id}: "written" in topics.json does not match its file`);
 
+for (const p of paths) for (const id of p.topics) if (!written.includes(id)) errors.push(`path ${p.id}: "${id}" has no page`);
+writeFileSync(join(out, "../index.json"), JSON.stringify({ minutes: minutesOf, usedBy }));
+
 if (errors.length) {
   console.error(`Explore content:\n  ${errors.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`Explore: ${written.length} of ${topics.length} topics written, ${tools.length} tools, ${catalogue.rows.length} models (${models.length} with a profile), ${milestones.length} milestones`);
+console.log(`Explore: ${written.length} of ${topics.length} topics written, ${tools.length} tools, ${catalogue.rows.length} models (${models.length} with a profile), ${milestones.length} milestones, ${paths.length} paths, ${labs.length} labs, ${papers.length} papers`);

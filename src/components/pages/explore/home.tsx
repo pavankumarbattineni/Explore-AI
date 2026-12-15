@@ -7,7 +7,7 @@ import { Logo } from "@/components/explore/logo";
 import { TextLink } from "@/components/explore/parts";
 import { pressure, stratum } from "@/components/explore/strata";
 import { TokenDescent } from "@/components/explore/token-descent";
-import { assistants, categoryById, eras, layers, toolById, tools, topicById, updates, writtenTopics } from "@/lib/explore/content";
+import { assistants, categoryById, eras, labs, layers, paths, toolById, tools, topicById, updates, writtenTopics } from "@/lib/explore/content";
 import { formatDay } from "@/lib/explore/format";
 
 /** Topics outside the seven steps of "Follow one token". */
@@ -61,8 +61,24 @@ export function ExploreHomePage() {
             What slipped, the cup or the fall? You know without thinking. Attention is how a model finds out, and you can run it here.
           </p>
           <p className="mt-4"><TextLink href="/explore/topics/attention">Read about attention</TextLink></p>
+          <p className="mt-2"><TextLink href="/explore/labs">Open all {labs.length} labs</TextLink></p>
         </div>
         <Interactive id="attention" />
+      </section>
+
+      <section aria-labelledby="paths" className="px-4 pb-20 @3xl:px-6">
+        <h2 id="paths" className={TITLE}>Start from what you want to do</h2>
+        <p className="mt-3 max-w-[60ch] text-[0.9375rem] text-muted-foreground">Each path puts the right topics in the right order, and remembers how far you got.</p>
+        <ul className="mt-8 grid gap-x-10 @2xl:grid-cols-2 @5xl:grid-cols-3">
+          {paths.map((path) => (
+            <li key={path.id} className="border-t border-border-soft">
+              <Link href={`/explore/paths/${path.id}`} prefetch={false} className="group block h-full rounded-sm py-3.5 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <span className="block text-[1.0625rem] font-semibold underline-offset-4 group-hover:underline">{path.title}</span>
+                <span className="block text-sm text-muted-foreground">{path.audience}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="further" className="bg-[var(--depth-8)] px-4 py-16 text-white @3xl:px-6">
@@ -137,7 +153,10 @@ export function ExploreHomePage() {
       </section>
 
       <section aria-labelledby="news" className="grid gap-8 px-4 py-20 @3xl:px-6 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] @5xl:gap-12">
-        <h2 id="news" className={TITLE}>What changed lately</h2>
+        <div>
+          <h2 id="news" className={TITLE}>What changed lately</h2>
+          <p className="mt-4"><TextLink href="/explore/new">See all {updates.length} changes</TextLink></p>
+        </div>
         <ol>
           {updates.slice(0, 5).map((update) => (
             <li key={update.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-border-soft py-5 first:pt-0 last:border-0">
