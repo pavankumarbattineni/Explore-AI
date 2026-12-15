@@ -1,0 +1,85 @@
+# plain
+Driving is easy for 99% of the time. Keep your lane, keep your distance, stop at red. A computer has been able to do that for a long time.
+
+The remaining 1% is the problem. A ball rolls into the road, and you know that a child will follow. A policeman waves you through on red. A mattress lies on the motorway. No one has practised that, and you still do the right thing, because you understand the *world* and not only the traffic rules.
+
+That's why self-driving has taken longer than announced in 2016. Yet it isn't a dream any more. In several cities in the USA and China taxis run without anyone at the wheel.
+
+One thing to remember: on many cars it says something like "autopilot". In most of them *you* are still the driver, and responsible, every second.
+# how
+### The levels
+| Level | Who drives? | Who is watching? |
+|---|---|---|
+| **0 to 1** | The person, with help | The person |
+| **2** | The car steers and brakes | **The person, all the time** |
+| **3** | The car, under certain conditions | The person must take over when asked |
+| **4** | The car, within a fixed area | Nobody. Robotaxis |
+| **5** | The car, everywhere | Nobody. Doesn't exist |
+
+Between 2 and 4 there isn't a small step but a different world. At level 2 a fault is annoying, because you're paying attention. At level 4 nobody's there.
+
+### How a car thinks
+```steps
+Perceive: What's there? Lanes, cars, people, traffic lights, from cameras, radar and laser.
+Locate: Where exactly am I, with or without a precise map?
+Predict: Where will the others be in 5 seconds? Several possibilities.
+Plan: A path that's safe, legal and comfortable.
+Control: Steering, accelerator and brake, many times a second.
+```
+
+### Two schools
+| | **Single parts** | **All in one** (end-to-end) |
+|---|---|---|
+| Structure | A separate program per step | A network from camera to path |
+| Advantage | Errors can be found | Information isn't lost on the way |
+| Disadvantage | Rigid, joints between the parts | Hard to explain |
+
+In the middle: *one* network with intermediate results that can be looked at. UniAD showed this way[^2212.10156], and a survey arranges the field[^2306.16927]. A safety layer with firm rules usually lies on top.
+
+### Seeing with what?
+| Sensor | Good | Bad |
+|---|---|---|
+| **Camera** | Colour, signs, cheap | Darkness, glare, distances |
+| **Laser (lidar)** | Exact distances | Expensive, heavy rain |
+| **Radar** | Speed, fog | Coarse |
+
+Some rely on all three, others almost entirely on cameras. A dispute that only accident statistics will settle.
+
+### New techniques
+[World models](topic:world-models) generate rare dangers for practice. Language models explain an unusual scene ("the road is closed for a marathon"). Maps are drawn while driving. And the fleet reports difficult moments automatically.
+
+### Trying it out
+[CARLA](tool:carla) is a free simulator with a whole city. [openpilot](tool:openpilot) is an open driver assistance system for many cars, level 2.
+
+### How is safety proved?
+Simulation, replaying real journeys with variations, test tracks, then real roads with supervision, then without. And a comparison with human drivers on the *same* roads. Operators' figures aren't always comparable: city or motorway? Which accidents count? How often did someone take over remotely?
+# maths
+**How far do you have to drive?** If a fatal accident happens once per 160 million km, then for 95% certainty that the car is *no worse*, it has to drive without one for
+
+$$
+\frac{3}{1/160\text{ million}}=480\text{ million km}
+$$
+
+(the [rule of three](topic:alignment-problem)). A fleet of 1,000 cars with 100,000 km a year would need almost 5 years. And after every major software update it would strictly speaking start again. This is why people also count lighter accidents and near misses, which happen far more often.
+
+**Stopping distance** at speed $v$, reaction time $t_r$ and deceleration $a$:
+
+$$
+s=v\,t_r+\frac{v^2}{2a}
+$$
+
+At 50 km/h ($13.9$ m/s) and $a=8$ m/s²: the braking distance is $12.1$ m. A person with $1.5$ s needs $32.9$ m in total, a system with $0.5$ s only $19.0$ m. That's 14 metres, three car lengths.
+
+**Planning as weighing up.** For every possible path $\tau$:
+
+$$
+J(\tau)=w_1\,P(\text{collision})+w_2\,\text{rule violation}+w_3\,\text{jerk}+w_4\,\text{delay}
+$$
+
+with $w_1$ far above the rest. With several possible futures $k$ of probability $p_k$, you take $\sum_kp_kJ_k(\tau)$, or look at the worst case. A 2% chance that a child runs out is enough to slow down.
+
+**Seeing twice.** If the camera overlooks a person with $10^{-3}$ and the laser with $10^{-3}$, *independently*, both miss with $10^{-6}$. In fog both see badly at the same time, and the calculation no longer holds.
+# wrong
+> It says "self-driving", so the car is responsible.
+
+Look at the level. At level 2 *you* are the driver and liable, whatever the advertising calls it.
