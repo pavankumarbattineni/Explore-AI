@@ -29,6 +29,20 @@ preference
 - **ORPO** joins fine-tuning and preferences in one stage and needs no reference model[^2403.07691].
 - **SimPO** also drops the reference and corrects for length[^2405.14734].
 
+- **CPO** pushes away from translations and answers that are good but not perfect.
+- **Step-DPO** compares single steps of a calculation, not whole answers.
+- **Online and iterative DPO** let the current model write new pairs, so that it can explore after all.
+- **Self-rewarding** models judge their own pairs.
+- **RRHF and listwise methods** learn from a ranking of several answers at once.
+
+### Where do the pairs come from?
+| Source | Strong at | Weak at |
+|---|---|---|
+| **People** | Real taste | Slow, expensive |
+| **A stronger model as judge** | Large quantities | Passes on its [preferences](topic:llm-as-judge) |
+| **Checked results** | Maths and code | Only where something can be checked |
+| **Edits** | The draft is rejected, the corrected version chosen | Needs people who edit |
+
 ### What to watch
 - Both answers can become *less* likely while the gap grows. Log both, not only the loss.
 - If chosen answers are usually longer, the model learns to be long.

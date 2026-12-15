@@ -26,6 +26,24 @@ The Transformer removed the reading-in-order bottleneck. [BERT](model:bert) and 
 ### Open weights, then reasoning
 [LLaMA](model:llama-1) (2023) gave researchers strong models to work with. [Hugging Face](tool:hugging-face) became the place to share them, and labs such as [Mistral AI](model:mistral-7b), [Alibaba](model:qwen3) and [DeepSeek](model:deepseek-v3) released their own. From 2024, models learned to think before answering, and [DeepSeek-R1](model:deepseek-r1) published a recipe.
 
+### Tools in hand
+From 2023 on, models learned to [call tools](topic:tool-calling), to search and to work through long tasks as [agents](topic:agents). [Coding](topic:coding-agents) became the first large use. At the same time pictures, sound and [video](topic:video-generation) grew together with text, and [robots](topic:robotics-vla) began to use the same methods.
+
+### The turning points
+| Year | What changed |
+|---|---|
+| 1943, 1958 | Artificial neuron, perceptron |
+| 1956 | The field gets its name at Dartmouth |
+| 1974, 1987 | Two "winters": promises not kept, money withdrawn |
+| 1986 | [Backpropagation](topic:backpropagation) becomes widely known |
+| 1997 | Deep Blue wins at chess, the [LSTM](topic:lstm-gru) is published |
+| 2012 | [Deep learning](topic:cnn) wins at recognising pictures |
+| 2017 | The [Transformer](topic:transformer) |
+| 2020 | GPT-3 and [scaling laws](topic:scaling-laws) |
+| 2022 | ChatGPT, and [pictures from text](topic:image-generation) for everyone |
+| 2024 | [Reasoning models](topic:reasoning-models), two Nobel Prizes for work on AI |
+| since 2025 | Agents that work for hours, strong [open models](topic:open-weight-movement) |
+
 ### The long lesson
 Rich Sutton called it the *bitter lesson*: methods that make use of growing computation have, in the long run, beaten methods that build in human knowledge[^sutton2019-bitter-lesson]. Many disagree about how far it reaches. Few disagree that it describes the last decade.
 # maths

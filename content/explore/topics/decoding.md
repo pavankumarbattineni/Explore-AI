@@ -19,6 +19,22 @@ decoding
 | **Top-k** | Keeps the $k$ best | Simple cut, the same size in every situation |
 | **Top-p** (nucleus) | Keeps the smallest set that reaches probability $p$ | Common default |
 | **Min-p** | Drops tokens far below the best one | Higher temperatures, local models |
+| **Typical, eta** | Cut by how surprising a token is, measured against the whole distribution | Long free text |
+| **Mirostat** | Adjusts the cut while writing so that the surprise stays constant | Local models |
+| **Contrastive** | Compares a strong with a weak model, or late with early layers | Fewer empty phrases, more facts |
+
+### Against repetition
+A **repetition penalty** lowers every token already used. A **frequency penalty** grows with each use, a **presence penalty** applies once. **DRY** punishes only repeated *sequences*, so that ordinary words stay free. Set too high, they all harm code and names, which have to repeat.
+
+### Beyond the single token
+| Technique | Idea |
+|---|---|
+| **Constrained decoding** | Forbid every token that breaks a [schema or grammar](topic:structured-outputs) |
+| **Logit bias** | Raise or ban particular tokens by hand |
+| **Best of n** | Write several answers, let a judge or a test choose |
+| **[Self-consistency](topic:chain-of-thought)** | Take the most frequent result |
+| **[Speculative decoding](topic:speculative-decoding)** | Same text, faster |
+| **Stop sequences** | End at an agreed sign or length |
 
 ### Why top-p came after top-k
 Sometimes one token is certain ("New York **City**") and sometimes fifty are reasonable. A fixed $k$ is too generous in the first case and too strict in the second. Top-p adapts: a confident prediction keeps few tokens, an open one keeps many[^1904.09751]. Min-p adapts too, by comparing each token with the best one[^2407.01082].

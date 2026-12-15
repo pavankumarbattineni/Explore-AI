@@ -19,6 +19,18 @@ During training the true text is known, so the model predicts the second token f
 ### What the number means
 **Perplexity** is the loss turned into a more intuitive form: a perplexity of 10 means the model is as unsure as if it chose among 10 equally likely tokens. It may only be compared between models that share a tokenizer and a test text.
 
+### The alternatives
+| Exercise | What's predicted | Used in |
+|---|---|---|
+| **Next token** | The next piece, from everything before it | Nearly all chat models |
+| **Masked** | Hidden pieces in the middle | [Encoders](topic:encoder-models) |
+| **Repairing a text** (span corruption) | Missing passages | [T5 and relatives](topic:encoder-decoder-models) |
+| **Fill in the middle** | The gap between beginning and end | [Coding models](topic:code-generation) |
+| **Several tokens at once** | The next two to four | Some large models, also for faster writing |
+| **Removing noise** | The whole text, from coarse to fine | [Diffusion language models](topic:diffusion-language-models) |
+
+**Label smoothing** asks for 90% certainty in place of 100%, which prevents overconfidence. **Loss masking** leaves out tokens that the model shouldn't learn, such as the question in [fine-tuning](topic:supervised-fine-tuning).
+
 ### From predictor to assistant
 A model trained only this way continues text; it does not answer. Asked a question, it may write three more questions, because lists of questions exist on the web. The rest of the [training pipeline](topic:training-pipeline) turns the predictor into something like [ChatGPT](tool:chatgpt) or [Claude](tool:claude-app).
 

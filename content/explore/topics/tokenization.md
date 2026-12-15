@@ -23,6 +23,17 @@ tokenizer
 ### Other methods
 **WordPiece**, used by [BERT](model:bert), picks the merge that raises the likelihood of the training text most. **Unigram** starts with far too many pieces and removes the least useful. [SentencePiece](tool:sentencepiece) treats the space as an ordinary character, so it also works for languages that do not separate words.
 
+| Method | Pieces | Good for |
+|---|---|---|
+| **Words** | Whole words | Simple, but unknown words are lost |
+| **Characters** | Single letters | Nothing is unknown, but texts get very long |
+| **BPE** | Frequent pairs | Most language models |
+| **WordPiece** | Pairs that raise the likelihood | BERT and relatives |
+| **Unigram** | The most likely split of all | Many multilingual models |
+| **Bytes, without a tokenizer** | Raw bytes | Research, robust against typing errors |
+
+**Special tokens** mark the beginning, the end and who's speaking. They must never be accepted from user text. **Chat templates** put them in the right place, and each model has its own. **BPE dropout** varies the split at random in training, which makes a model sturdier. **Extending a vocabulary** helps a new language, but the new rows have to be trained, see [continued pretraining](topic:continued-pretraining).
+
 ### What follows from it
 - **Cost is uneven.** A tokenizer trained mostly on English cuts other scripts into more pieces, so the same sentence costs more and fills the context sooner.
 - **Numbers are awkward.** "12345" may be split in a way that has nothing to do with place value. Several models therefore split digits singly or in threes.

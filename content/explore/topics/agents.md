@@ -27,6 +27,18 @@ In a **workflow** the steps are fixed in code, and a model fills in some of them
 2. A workflow, if you can draw the steps.
 3. An agent, if the steps depend on what it finds *and* you can check the result.
 
+### The patterns
+| Pattern | Idea | More |
+|---|---|---|
+| **ReAct** | Think, act, look, repeat | [The agent loop](topic:agent-loop) |
+| **Plan and execute** | Make a plan first, then work through it | [Planning](topic:planning-reasoning-agents) |
+| **Reflection** | Criticise your own result and improve it | [Planning](topic:planning-reasoning-agents) |
+| **Chain, route, parallel** | Fixed workflows with a model in each step | [Workflows](topic:agentic-workflows) |
+| **Orchestrator and workers** | One divides the work, several carry it out | [Multi-agent systems](topic:multi-agent-systems) |
+| **Code as action** | Write a small program in place of single calls | [Coding agents](topic:coding-agents) |
+| **Using a screen** | Click and type like a person | [Computer use](topic:computer-use) |
+| **A person in the loop** | Approval before risky steps | [Human in the loop](topic:human-in-the-loop) |
+
 ### Frameworks
 You can write the loop in fifty lines. Frameworks help with state, approval and recovery.
 

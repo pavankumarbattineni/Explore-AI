@@ -16,6 +16,20 @@ embedding
 ### From lookup to meaning in context
 The row for "bank" is the same in "river bank" and "bank loan". This is a **static** embedding. The layers that follow mix in information from the neighbours, through [attention](topic:attention), until the vector at that position stands for this particular bank. Those later vectors are called **contextual**.
 
+### Kinds of embedding
+| Kind | One vector for | More |
+|---|---|---|
+| **Token** | A piece of a word | This page |
+| **Static word** | A word, whatever the context: word2vec, GloVe, fastText | [Word embeddings](topic:word-embeddings) |
+| **Contextual** | A word in this sentence | [Contextual embeddings](topic:contextual-embeddings) |
+| **Position** | A place in the text | [Positional encoding](topic:positional-encoding) |
+| **Sentence or document** | A whole passage, for search | [Embedding models](topic:embedding-models) |
+| **Picture, sound, several media** | Content in a common space | [Vision and language](topic:vision-language-models) |
+| **User or product** | What somebody likes | [Recommender systems](topic:recommender-systems) |
+
+### Making them smaller
+**Matryoshka** training puts the most important information first, so that you can simply cut a vector off. **Quantization** stores each number in 8 bits or 1. **Factorisation** splits the big table into two thin ones. All three trade a little quality for much less memory.
+
 ### The other end of the model
 At the end, the model compares its final vector with every token's vector to score the next token. Some models use the same table for both jobs. This is **weight tying**, and it saves hundreds of millions of weights.
 

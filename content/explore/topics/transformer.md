@@ -19,6 +19,16 @@ A decoder-only Transformer, the kind behind chat models, does this:
 
 Order has to be supplied separately, because attention alone treats the text as a bag of words. Most current models rotate queries and keys by an angle that depends on position.
 
+### The parts, and what can be used for each
+| Part | Job | Choices |
+|---|---|---|
+| **[Attention](topic:multi-head-attention)** | Exchange between words | MHA, GQA, MLA, sparse, linear |
+| **[Feed-forward](topic:feed-forward)** | Work on each word | ReLU, GELU, SwiGLU, [mixture of experts](topic:mixture-of-experts) |
+| **[Position](topic:positional-encoding)** | Order | Fixed, learned, ALiBi, RoPE |
+| **[Normalisation](topic:layer-norm)** | Keep the numbers in range | LayerNorm, RMSNorm, before or after the step |
+| **[Residual connections](topic:residual-connections)** | Keep what was there | Simple addition, newer variants with several paths |
+| **[Embeddings](topic:embeddings)** | Into the model and out again | Shared or separate tables |
+
 ### Three shapes
 | Shape | Sees | Example | Good for |
 |---|---|---|---|

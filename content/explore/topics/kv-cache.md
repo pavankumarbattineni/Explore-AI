@@ -27,6 +27,17 @@ kv-cache
 ### Using it better
 [vLLM](tool:vllm) stores the cache in small pages, like an operating system, so little memory is wasted[^2309.06180]. [SGLang](tool:sglang) keeps a tree of shared beginnings and reuses them between requests. [LMCache](tool:lmcache) and [Mooncake](tool:mooncake) move older parts to cheaper memory.
 
+### The techniques at a glance
+| Aim | Techniques |
+|---|---|
+| **Fewer numbers per token** | MQA, GQA, MLA, fewer layers with a cache of their own |
+| **Fewer tokens** | Sliding window, dropping unimportant tokens (H2O, SnapKV), keeping the first ones (StreamingLLM) |
+| **Fewer bits** | Cache [quantization](topic:quantization) in 8, 4 or 2 bits |
+| **Less waste** | Pages instead of one large block |
+| **Reuse** | Shared beginnings, caches kept between requests |
+| **Another place** | Main memory, disk, other machines |
+| **Separate** | One machine reads the prompt, another writes the answer, see [serving at scale](topic:serving-systems) |
+
 ### For people who write prompts
 Reuse works only for an identical *beginning*. Put fixed instructions first and changing details last. A timestamp in the first line makes every request new.
 # maths

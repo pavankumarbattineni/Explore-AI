@@ -22,6 +22,18 @@ pipeline
 | **Reinforcement learning** | Tasks with a checker | Reasoning, code, using tools |
 | **Distillation** | Answers of a stronger model | Passes skill to a smaller one |
 
+### The techniques in each stage
+| Stage | Techniques |
+|---|---|
+| **[Data](topic:training-data)** | Filtering, deduplication, mixing, [synthetic data](topic:synthetic-data) |
+| **[Pretraining](topic:pretraining)** | [Next token](topic:next-token-prediction), [several machines](topic:distributed-training), [low precision](topic:low-precision-training) |
+| **Midway** | [Continued pretraining](topic:continued-pretraining) for a field, a language or longer texts |
+| **[Examples](topic:supervised-fine-tuning)** | All the weights, or [LoRA](topic:lora) and its relatives |
+| **Preferences** | [RLHF](topic:rlhf) with [PPO](topic:ppo), [DPO](topic:dpo), [AI feedback](topic:rlaif-constitutional-ai) |
+| **Checkable rewards** | [GRPO](topic:grpo) in [practice worlds](topic:rl-environments) |
+| **Passing on** | [Distillation](topic:distillation), also [on-policy](topic:on-policy-distillation), [merging](topic:model-merging) |
+| **Making smaller** | [Quantization](topic:quantization), [pruning](topic:pruning-sparsity) |
+
 ### It isn't a straight line
 Labs mix and repeat stages. [Tülu 3](paper:2411.15124) describes one complete open recipe, and the [Llama 3](model:llama-3) report covers one at very large scale. [InstructGPT](model:instructgpt) is the classic three-stage version that came before ChatGPT.
 
@@ -35,6 +47,7 @@ Rarely the first. Most teams begin with a finished open model and change little 
 
 ### The risk in late stages
 Each stage can damage what came before. Heavy safety training can cause needless refusals, and hard practice on maths can spoil writing. That is why teams test the full range of skills after every stage, not only the one they trained.
+
 ### Four recipes side by side
 ```lab
 training-recipes

@@ -19,6 +19,34 @@ context
 | **Compress** | Say it shorter | Summarise old turns, keep only the error from a long log |
 | **Isolate** | Give side work its own window | A sub-agent reads 40 files and returns 10 lines |
 
+### The techniques in full
+| Technique | What you do | Watch out for |
+|---|---|---|
+| **Pruning** (trimming) | Drop what's finished: old tool results, dead ends, duplicates | Leave a short note of what was removed |
+| **Summarisation** | Replace old turns by a short account | Exact numbers get lost |
+| **Compression** | Keep the important sentences or words, by rule or with a small model | Check that the meaning survives |
+| **Retrieval** | Fetch passages only when needed, see [RAG](topic:rag) | Too many hits are noise too |
+| **Just-in-time loading** | Keep names and links, open the file when its turn comes | Costs an extra step |
+| **[Skills](topic:agent-skills)** | Load instructions only for the task that needs them | The short description has to be good |
+| **Tool selection** | Show 10 fitting tools, not 200 | Changing the list loses the cache |
+| **Notes and plans** | Keep a list of goals and read it again | Has to stay up to date |
+| **[Memory](topic:agent-memory)** | Keep facts between conversations | Forget what's outdated |
+| **Isolation** | Sub-agents with a window of their own | They only know what you tell them |
+| **Ordering** | Stable first, important at the edges | See [cache engineering](topic:cache-engineering) |
+| **Structure** | Headings or tags separate rules, data and question | Mark foreign text as data |
+
+### Managing it over a long task
+```steps
+Measure: Count the tokens of each part, every turn.
+Set limits: A share for documents, tools, history and the answer.
+Prune: Remove old tool results first. It's cheap and loses little.
+Summarise: Only when pruning isn't enough, at about 70 to 80% full.
+Check: Does it still know the goal, the rules and the open points?
+```
+
+### How context goes wrong
+**Poisoning:** a mistake gets in and is repeated. **Distraction:** so much history that it copies old steps. **Confusion:** irrelevant material influences the answer. **Clash:** two parts contradict each other. The cure is usually to remove something, not to add it.
+
 ### Why not fill the window?
 Because attention is spread thin. Experiments found that models use information at the beginning and end of a long text better than in the middle[^2307.03172]. Newer models have improved, but length still costs money and time, and stale or contradictory material misleads.
 

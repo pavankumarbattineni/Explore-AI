@@ -32,6 +32,20 @@ attention
 ### Several heads
 One set of Q, K and V can follow one kind of relation. Real models run many **heads** side by side, each with its own matrices, and join the results. Heads are not told what to look for. Some turn out to follow grammar, some copy earlier patterns, and many have no tidy description.
 
+### The kinds of attention
+| Kind | Who looks at whom? | Where |
+|---|---|---|
+| **Self-attention** | A text at itself | Everywhere |
+| **Causal** | Only backwards | [Chat models](topic:gpt-lineage) |
+| **Bidirectional** | In both directions | [Encoders](topic:encoder-models) |
+| **Cross-attention** | One sequence at another, such as a picture at its description | [Translation](topic:encoder-decoder-models), [image generation](topic:image-generation) |
+| **[Multi-head, grouped, latent](topic:multi-head-attention)** (MHA, MQA, GQA, MLA) | The same, with shared or compressed keys and values | Nearly all large models |
+| **Sliding window** | Only at neighbours | Long texts |
+| **Sparse** | At selected tokens | Newer long-context models |
+| **Linear** | Through a fixed-size summary | [State space models](topic:state-space-models) |
+
+[FlashAttention](topic:efficient-attention-kernels) isn't a kind of its own: it calculates the same result with less traffic between memory and chip.
+
 ### Strengths and limits
 Attention connects distant words in one step, and all positions can be computed at once, which suits graphics cards. The price is that $n$ tokens need $n^2$ comparisons, so twice the text means four times the work. Much of the research on long context goes into avoiding part of that bill.
 
