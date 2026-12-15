@@ -36,7 +36,7 @@ Continue: Until the goal is visible on the screen.
 |---|---|
 | **Browser agents** | [Browser Use](tool:browser-use), [Stagehand](tool:stagehand), [Skyvern](tool:skyvern), [Playwright MCP](tool:playwright-mcp), [Chrome DevTools MCP](tool:chrome-devtools-mcp) |
 | **Browsers in the cloud** | [Browserbase](tool:browserbase), [Steel](tool:steel-browser), [Lightpanda](tool:lightpanda) |
-| **Desktop** | [Agent S](tool:agent-s), [UI-TARS](tool:ui-tars), [Cua](tool:cua), [Open Interpreter](tool:open-interpreter) |
+| **Desktop** | [Agent S](tool:agent-s), [Cua](tool:cua), [Open Interpreter](tool:open-interpreter) |
 
 ### How good are they?
 WebArena tests tasks in copied websites[^2307.13854], OSWorld in real operating systems[^2404.07972]. When OSWorld appeared, people solved about 72%, the best model 12%. Since [Claude 3.5 Sonnet](model:claude-3.5-sonnet), the first large model with public computer use in October 2024, the gap has narrowed a great deal. Long jobs across several programs remain difficult.

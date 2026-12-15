@@ -46,7 +46,7 @@ Many jobs need more: load, clean, calculate in Python, draw a chart, write two s
 A database user with read rights only, limited to permitted tables. Row-level security for each person. Limits on time and cost. No sensitive columns in the prompt. And never pass questions on unchecked as SQL.
 
 ### Tools
-[WrenAI](tool:wrenai) and [Vanna](tool:vanna) are open. [Snowflake Cortex](tool:snowflake-cortex) and [Databricks](tool:databricks) have it built in. [dbt](tool:dbt) is for definitions, and [DuckDB](tool:duckdb) for trying things out locally.
+[WrenAI](tool:wrenai) is open. [Snowflake Cortex](tool:snowflake-cortex) and [Databricks](tool:databricks) have it built in. [dbt](tool:dbt) is for definitions, and [DuckDB](tool:duckdb) for trying things out locally.
 # maths
 **Right or wrong?** People compare not the text but the result, *execution accuracy*:
 

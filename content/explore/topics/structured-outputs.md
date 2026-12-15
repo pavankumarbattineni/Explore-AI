@@ -23,7 +23,7 @@ Mask: At each step, all tokens that would break the form get probability zero.
 Choose: The model picks among those that remain.
 ```
 
-[Outlines](tool:outlines) made this efficient[^2307.09702], [XGrammar](tool:xgrammar) is built into many engines, and [Guidance](tool:guidance) and [LMQL](tool:lmql) mix fixed text with gaps[^2212.06094]. Large providers offer it as a switch in their interface.
+[Outlines](tool:outlines) made this efficient[^2307.09702], [XGrammar](tool:xgrammar) is built into many engines, and [Guidance](tool:guidance), like LMQL before it, mixes fixed text with gaps[^2212.06094]. Large providers offer it as a switch in their interface.
 
 ### Formats
 JSON for programs, a fixed choice for sorting, SQL or code with a grammar, Markdown tables for people, and XML-like tags when long text has to be separated. For many small records, CSV or a compact format saves tokens.

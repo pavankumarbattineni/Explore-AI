@@ -46,7 +46,7 @@ BrowseComp asks questions whose answer is hard to find and easy to check[^2504.1
 | Kind | Examples |
 |---|---|
 | **In chat programs** | [ChatGPT](tool:chatgpt), [Gemini](tool:gemini-app), [Claude](tool:claude-app), [Perplexity](tool:perplexity) |
-| **Open, to run yourself** | [GPT Researcher](tool:gpt-researcher), [Open Deep Research](tool:open-deep-research), [Local Deep Research](tool:local-deep-research), [STORM](tool:storm), [DeerFlow](tool:deer-flow) |
+| **Open, to run yourself** | [GPT Researcher](tool:gpt-researcher), [Local Deep Research](tool:local-deep-research), [STORM](tool:storm), [DeerFlow](tool:deer-flow) |
 | **Only your sources** | [NotebookLM](tool:notebooklm) |
 | **Scientific papers** | [PaperQA](tool:paper-qa) |
 | **Search for building your own** | [Tavily](tool:tavily), [Exa](tool:exa), see [web data](topic:web-data-for-ai) |

@@ -41,7 +41,7 @@ Take one away, and most attacks run into nothing.
 | **Test** | Attack yourself, for example with AgentDojo[^2406.13352] or [PyRIT](tool:pyrit) |
 
 ### Defences that only help
-Detection filters ([Lakera](tool:lakera), [LLM Guard](tool:llm-guard)), models trained to resist, marking foreign text. They stop many attacks, never all. Use them *in addition*. Newer work trains guards that watch an agent's entire course of action[^2611.41434].
+Detection filters ([Lakera](tool:lakera), [NeMo Guardrails](tool:nemo-guardrails)), models trained to resist, marking foreign text. They stop many attacks, never all. Use them *in addition*. Newer work trains guards that watch an agent's entire course of action[^2611.41434].
 
 ### Before going live
 ```steps
