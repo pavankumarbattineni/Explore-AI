@@ -60,7 +60,7 @@ $$
 \frac{3}{1/160\text{ million}}=480\text{ million km}
 $$
 
-(the [rule of three](topic:alignment-problem)). A fleet of 1,000 cars with 100,000 km a year would need almost 5 years. And after every major software update it would strictly speaking start again. This is why people also count lighter accidents and near misses, which happen far more often.
+(the rule of three: zero events in $n$ trials still allows a rate of up to $3/n$). A fleet of 1,000 cars with 100,000 km a year would need almost 5 years. And after every major software update it would strictly speaking start again. This is why people also count lighter accidents and near misses, which happen far more often.
 
 **Stopping distance** at speed $v$, reaction time $t_r$ and deceleration $a$:
 
