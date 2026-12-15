@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Abyss's design language (type, radii, component styles) in its
+   palette: Sage #9CAF88 (brand fills -- dark ink on top), Off-White #F7F5EF (light surfaces) and Tomato #E8412C
+   (sparing highlights: focus ring, active markers, brand mark, live states).
+   Every text pairing is WCAG-checked; raw sage is too light for text on
+   off-white, so sage-coloured text uses --sage-text. */
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-sage-text: var(--sage-text);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-message-user: var(--message-user);
+  --color-text-subtle: var(--text-subtle);
+  /* Older aliases still used in a couple of places. */
+  --color-bg1: var(--card);
+  --color-border2: var(--input);
+  --shadow-elevated: var(--shadow-elevated);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  --background: #f7f5ef; /* Off-White */
+  --foreground: #1d2719; /* ink: 14.2:1 on the background */
+  --card: #ffffff;
+  --card-foreground: #1d2719;
+  --popover: #ffffff;
+  --popover-foreground: #1d2719;
+  --surface: #ffffff;
+  --surface-raised: #efece3;
+  --surface-hover: #e9e6dc;
+  --bg-elevated: #ffffff;
+  /* The user's own messages in a conversation (their bubble). */
+  --message-user: #efece3;
+
+  --primary: #9caf88; /* Sage */
+  --primary-foreground: #1d2719; /* 6.6:1 on sage */
+  --secondary: #eceee4;
+  --secondary-foreground: #1d2719;
+  --muted: #efece3;
+  --muted-foreground: #5b6853; /* 5.4:1 on the background */
+  --accent: #e5ebdc; /* sage tint: hover and selected rows */
+  --accent-foreground: #1d2719;
+  --sage-text: #55704a; /* sage as text: 5.1:1 */
+
+  --highlight: #e8412c; /* Tomato: rings, markers, live states */
+  --highlight-soft: rgba(232, 65, 44, 0.1);
+  --destructive: #c2321f; /* deeper tomato: white text clears 4.5:1 */
+  --destructive-foreground: #ffffff;
+  --destructive-soft: rgba(194, 50, 31, 0.1);
+  --success: #3f7a4b;
+  --success-soft: rgba(63, 122, 75, 0.12);
+  --warning: #9a6a12;
+  --warning-soft: rgba(196, 140, 30, 0.14);
+
+  --border: rgba(29, 39, 25, 0.12);
+  --border-soft: rgba(29, 39, 25, 0.07);
+  --input: rgba(29, 39, 25, 0.16);
+  --ring: #e8412c;
+  --text-subtle: #7a8572;
+  --shadow-elevated: 0 12px 32px rgba(29, 39, 25, 0.1);
+  --radius: 0.75rem;
+
+}
+
+/* Dark: warm charcoal, in layers -- the page the deepest, the sidebar a
+   step lighter, the composer and menus raised a step above it, and the user's own
+   messages a quiet step lighter than the page. Neutral surfaces leave the colour to Abyss's own
+   accents: sage fills and text, Tomato highlights. Contrast on the page:
+   text 14.5:1, secondary text 7.5:1, subtle text 5.8:1. */
+.dark {
+  --background: #1f1e1d;
+  --foreground: #f0efea;
+  --card: #2c2b29;
+  --card-foreground: #f0efea;
+  --popover: #30302e;
+  --popover-foreground: #f0efea;
+  --surface: #262624; /* sidebar, the phone's top bar */
+  --surface-raised: #30302e; /* composer, raised panels */
+  --surface-hover: #3a3936;
+  --bg-elevated: #2c2b29;
+  --message-user: #32312e; /* a step lighter than the page (1.28:1 apart); 11.3:1 for its text */
+
+  --primary: #9caf88;
+  --primary-foreground: #141a12; /* 7.5:1 on sage */
+  --secondary: #30302e;
+  --secondary-foreground: #f0efea;
+  --muted: #353431; /* hover fills, chips, code: lighter than the page */
+  --muted-foreground: #b0aea6; /* 5.2:1 or more on every surface */
+  --accent: #30352b; /* selected rows: a hint of sage */
+  --accent-foreground: #f0efea;
+  --sage-text: #b5c6a3; /* 8.4:1 */
+
+  --highlight: #e8412c;
+  --highlight-soft: rgba(232, 65, 44, 0.16);
+  /* Lighter than the light theme's: mostly text here (5.6:1 on the page);
+     the odd solid fill carries dark ink (6.9:1). */
+  --destructive: #f47a63;
+  --destructive-foreground: #141413;
+  --destructive-soft: rgba(244, 122, 99, 0.16);
+  --success: #7fbf8b;
+  --success-soft: rgba(127, 191, 139, 0.14);
+  --warning: #e3b55a;
+  --warning-soft: rgba(227, 181, 90, 0.14);
+
+  --border: rgba(240, 239, 234, 0.12);
+  --border-soft: rgba(240, 239, 234, 0.07);
+  --input: rgba(240, 239, 234, 0.16);
+  --ring: #e8412c;
+  --text-subtle: #9a988f; /* 4.5:1 or more on page, sidebar, cards, composer */
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Syntax highlighting (lib/highlight.ts, highlight.js token classes) ───── */
+:root {
+  --code-keyword: #b3305e;
+  --code-string: #3b7a34;
+  --code-number: #a85a12;
+  --code-comment: #6f6b5f;
+  --code-function: #2d5fa6;
+  --code-type: #7646ad;
+  --code-attr: #94560d;
+  --code-tag: #23736e;
+  --code-builtin: #23736e;
+  --code-variable: #8a3b2c;
+  --code-addition-bg: rgba(59, 122, 52, 0.12);
+  --code-deletion-bg: rgba(194, 50, 31, 0.12);
+}
+
+.dark {
+  --code-keyword: #ff8db3;
+  --code-string: #a7d68e;
+  --code-number: #f5b97c;
+  --code-comment: #a6a398; /* 4.9:1 on code blocks (bg-muted) */
+  --code-function: #8fb8f7;
+  --code-type: #c9a6f5;
+  --code-attr: #e8c27e;
+  --code-tag: #79d1c7;
+  --code-builtin: #79d1c7;
+  --code-variable: #f0a58f;
+  --code-addition-bg: rgba(167, 214, 142, 0.14);
+  --code-deletion-bg: rgba(255, 141, 141, 0.14);
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-doctag,
+.hljs-meta .hljs-keyword {
+  color: var(--code-keyword);
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-meta .hljs-string,
+.hljs-char\.escape_ {
+  color: var(--code-string);
+}
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link {
+  color: var(--code-number);
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: var(--code-function);
+}
+.hljs-type,
+.hljs-title.class_,
+.hljs-title.class_.inherited__ {
+  color: var(--code-type);
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
+  color: var(--code-attr);
+}
+.hljs-name,
+.hljs-tag,
+.hljs-selector-id,
+.hljs-selector-class {
+  color: var(--code-tag);
+}
+.hljs-built_in,
+.hljs-meta {
+  color: var(--code-builtin);
+}
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params,
+.hljs-variable.language_ {
+  color: var(--code-variable);
+}
+.hljs-section,
+.hljs-strong {
+  font-weight: 600;
+}
+.hljs-emphasis {
+  font-style: italic;
+}
+.hljs-addition {
+  background: var(--code-addition-bg);
+}
+.hljs-deletion {
+  background: var(--code-deletion-bg);
+}
+
+/* One scrollbar style for the whole app (page, sidebar lists, chat, tables,
+   code blocks, equations): a slim, rounded thumb in the theme's muted color --
+   no arrows, no track -- that darkens on hover. Chromium ignores these
+   ::-webkit-scrollbar rules on any element that sets scrollbar-width or
+   scrollbar-color, so those are set only where ::-webkit-scrollbar is
+   unsupported (Firefox). An element can still hide its scrollbar with
+   [scrollbar-width:none]. */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+    background-color: color-mix(in oklch, var(--muted-foreground) 35%, transparent);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--muted-foreground) 60%, transparent);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklch, var(--muted-foreground) 35%, transparent) transparent;
+    }
+  }
+}
+
+/* A display equation wider than the message (common on phones) scrolls inside
+   its own box instead of pushing past the screen edge, like tables do. The
+   vertical padding keeps tall symbols from being clipped by overflow-y. */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25em;
+}

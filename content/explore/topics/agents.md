@@ -1,0 +1,71 @@
+# plain
+Ask a chatbot to book a table and it writes you a polite message to send. Ask an **agent** and it looks up the restaurant, checks your calendar, tries 7 o'clock, finds it full, tries 7:30 and tells you it's done.
+
+The difference is not a cleverer brain. It's a loop and some hands. The model decides on a step, a program carries it out, the model looks at the result and decides again, until the job is done or it has to ask.
+
+A recipe tells you each step in advance. A cook opens the fridge, sees there's no cream and changes the plan. Ordinary software follows recipes. Agents cook.
+
+That freedom has a price. An agent can take a wrong turn, repeat itself or do something you didn't want. So a good one has limits: what it may touch, how long it may run and when it must ask. In Abyss, that is what approvals are for.
+# how
+```figure
+agent
+```
+
+An agent has four parts:
+
+| Part | Role |
+|---|---|
+| **Model** | Decides the next step |
+| **Tools** | Do things: search, read, write, send |
+| **Loop** | Runs the tool, returns the result, asks again |
+| **State** | What it remembers within and between runs |
+
+### Workflow or agent?
+In a **workflow** the steps are fixed in code, and a model fills in some of them. In an **agent** the model picks the steps. Use the simplest that does the job:
+
+1. One model call with good context.
+2. A workflow, if you can draw the steps.
+3. An agent, if the steps depend on what it finds *and* you can check the result.
+
+### Frameworks
+You can write the loop in fifty lines. Frameworks help with state, approval and recovery.
+
+- [LangChain](tool:langchain) gives a ready agent, and [LangGraph](tool:langgraph) lets you draw the flow yourself.
+- [CrewAI](tool:crewai) describes a team of roles.
+- [OpenAI Agents SDK](tool:openai-agents-sdk), [Google ADK](tool:google-adk) and [Claude Agent SDK](tool:claude-agent-sdk) come from the model makers.
+- [Pydantic AI](tool:pydantic-ai) suits typed Python, and [Mastra](tool:mastra) and the [AI SDK](tool:vercel-ai-sdk) suit TypeScript.
+
+Tools are often connected through [MCP](tool:mcp), an open standard, so one connection works in many applications.
+
+### What goes wrong
+- **It declares success too early.** Make it check: run the test, read the page again.
+- **It goes in circles.** Set a limit on steps and cost.
+- **It obeys a stranger.** A web page or email may contain instructions meant for your agent. The model can't reliably tell them from yours, so limit what it can do after reading outside text.
+# maths
+**Errors add up.** If each step succeeds with probability $p$, independently, and nothing is repaired, then $n$ steps all succeed with probability
+
+$$
+P=p^n
+$$
+
+| $p$ | 5 steps | 20 steps | 50 steps |
+|---|---|---|---|
+| 0.99 | 0.95 | 0.82 | 0.61 |
+| 0.95 | 0.77 | 0.36 | 0.08 |
+| 0.90 | 0.59 | 0.12 | 0.01 |
+
+**What checking does.** Suppose a check catches a failed step with probability $d$ and the step is tried once more. Then a step succeeds with
+
+$$
+p'=p+(1-p)\,d\,p
+$$
+
+For $p=0.95$ and $d=0.9$: $p'=0.95+0.05\cdot0.9\cdot0.95=0.993$. Over 20 steps the chance rises from 0.36 to 0.86. This is the argument for tests and verification inside the loop: a modest check changes a hopeless task into a likely one.
+
+Real steps aren't independent. An early mistake makes later ones more likely, so treat these numbers as a picture, not a forecast.
+
+**Reliability over repeated runs.** An agent that solves a task 80% of the time solves it five times in a row only $0.8^5=33\%$ of the time.
+# wrong
+> An agent is an autonomous employee.
+
+It is a program with a model in its loop. It has no stake in the result, and the person who runs it stays responsible for what it does.

@@ -1,0 +1,1335 @@
+{
+  "eras": [
+    {
+      "id": "computation-and-logic",
+      "title": "Computation and logic",
+      "from": null,
+      "to": 1955,
+      "models": 5
+    },
+    {
+      "id": "symbols",
+      "title": "Symbols and first neurons",
+      "from": 1956,
+      "to": 1979,
+      "models": 25
+    },
+    {
+      "id": "statistics",
+      "title": "Statistics takes over",
+      "from": 1980,
+      "to": 2011,
+      "models": 221
+    },
+    {
+      "id": "deep-learning",
+      "title": "Deep learning",
+      "from": 2012,
+      "to": 2016,
+      "models": 232
+    },
+    {
+      "id": "transformers",
+      "title": "Transformers",
+      "from": 2017,
+      "to": 2019,
+      "models": 357
+    },
+    {
+      "id": "scale",
+      "title": "Scale",
+      "from": 2020,
+      "to": 2022,
+      "models": 569
+    },
+    {
+      "id": "open-weights",
+      "title": "Open weights and multimodality",
+      "from": 2023,
+      "to": 2024,
+      "models": 1465
+    },
+    {
+      "id": "reasoning-and-agents",
+      "title": "Reasoning and agents",
+      "from": 2025,
+      "to": null,
+      "models": 851
+    }
+  ],
+  "milestones": [
+    {
+      "id": "logical-neuron",
+      "date": "1943",
+      "datePrecision": "year",
+      "era": "computation-and-logic",
+      "kind": "idea",
+      "title": "Neurons as logic",
+      "what": "McCulloch and Pitts show that networks of simple on-off neurons can compute logical functions.",
+      "why": "It joins the brain, logic and computation in one model.",
+      "enabled": "Every artificial neural network",
+      "threads": [],
+      "links": {
+        "paper": "10.1007/BF02478259",
+        "topic": "neural-networks"
+      }
+    },
+    {
+      "id": "information-theory",
+      "date": "1948",
+      "datePrecision": "year",
+      "era": "computation-and-logic",
+      "kind": "idea",
+      "title": "Information becomes a quantity",
+      "what": "Shannon defines entropy and predicts English letter by letter from statistics.",
+      "why": "Text can be measured, compressed and predicted.",
+      "enabled": "Cross-entropy, the loss that still trains language models",
+      "threads": [],
+      "links": {
+        "paper": "10.1002/j.1538-7305.1948.tb01338.x",
+        "topic": "statistical-language-models"
+      }
+    },
+    {
+      "id": "turing-test",
+      "date": "1950",
+      "datePrecision": "year",
+      "era": "computation-and-logic",
+      "kind": "idea",
+      "title": "Can machines think?",
+      "what": "Turing replaces the question with a conversation game.",
+      "why": "It gives the field a goal that can be argued about.",
+      "enabled": "Decades of debate about what counts as intelligence",
+      "threads": [],
+      "links": {
+        "paper": "10.1093/mind/LIX.236.433",
+        "topic": "what-is-ai"
+      }
+    },
+    {
+      "id": "dartmouth",
+      "date": "1956",
+      "datePrecision": "year",
+      "era": "symbols",
+      "kind": "society",
+      "title": "The field gets a name",
+      "what": "A summer workshop at Dartmouth College uses the term \"artificial intelligence\".",
+      "why": "Scattered work becomes a research field.",
+      "enabled": "Laboratories, funding and large promises",
+      "threads": [],
+      "links": {
+        "topic": "history-of-ai",
+        "url": "http://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+      }
+    },
+    {
+      "id": "perceptron",
+      "date": "1958",
+      "datePrecision": "year",
+      "era": "symbols",
+      "kind": "model",
+      "title": "The perceptron",
+      "what": "Rosenblatt describes a machine that learns its weights from examples.",
+      "why": "Learning replaces hand-set rules for the first time in a neural model.",
+      "enabled": "Neural networks, and the first wave of excitement",
+      "threads": [],
+      "links": {
+        "paper": "10.1037/h0042519",
+        "topic": "neural-networks",
+        "model": "perceptron"
+      }
+    },
+    {
+      "id": "samuel-checkers",
+      "date": "1959",
+      "datePrecision": "year",
+      "era": "symbols",
+      "kind": "system",
+      "title": "A program learns checkers",
+      "what": "Samuel's program improves by playing and comes to beat its author.",
+      "why": "It popularises the term \"machine learning\".",
+      "enabled": "Learning from self-play",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "paper": "10.1147/rd.33.0210",
+        "topic": "game-playing-ai"
+      }
+    },
+    {
+      "id": "eliza",
+      "date": "1966",
+      "datePrecision": "year",
+      "era": "symbols",
+      "kind": "system",
+      "title": "ELIZA",
+      "what": "Weizenbaum's script imitates a therapist by rephrasing what people type.",
+      "why": "People attribute understanding to a very simple program.",
+      "enabled": "Chatbots, and a warning that still holds",
+      "threads": [],
+      "links": {
+        "paper": "10.1145/365153.365168",
+        "topic": "symbolic-ai",
+        "model": "eliza"
+      }
+    },
+    {
+      "id": "first-winter",
+      "date": "1973",
+      "datePrecision": "year",
+      "era": "symbols",
+      "kind": "society",
+      "title": "The Lighthill report and the first winter",
+      "what": "A British government review judges that AI has not met its promises, and a televised debate follows. Funding falls in the following years, in the United States too.",
+      "why": "The field learns what overpromising costs.",
+      "enabled": "A turn towards narrow, useful systems",
+      "threads": [],
+      "links": {
+        "topic": "history-of-ai",
+        "url": "https://www.aiai.ed.ac.uk/events/lighthill1973/"
+      }
+    },
+    {
+      "id": "neocognitron",
+      "date": "1980",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "model",
+      "title": "Neocognitron",
+      "what": "Fukushima builds a layered network that recognises patterns wherever they appear.",
+      "why": "It introduces the structure later called a convolutional network.",
+      "enabled": "LeNet and modern computer vision",
+      "threads": [],
+      "links": {
+        "paper": "10.1007/BF00344251",
+        "topic": "cnn",
+        "model": "neocognitron"
+      }
+    },
+    {
+      "id": "hopfield",
+      "date": "1982",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "idea",
+      "title": "Memory as energy",
+      "what": "Hopfield shows that a network can settle into stored patterns.",
+      "why": "Physics ideas bring researchers back to neural networks.",
+      "enabled": "Boltzmann machines; a share of the 2024 Nobel Prize in Physics",
+      "threads": [],
+      "links": {
+        "paper": "10.1073/pnas.79.8.2554",
+        "topic": "energy-based-models"
+      }
+    },
+    {
+      "id": "backprop",
+      "date": "1986",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "idea",
+      "title": "Backpropagation becomes practical",
+      "what": "Rumelhart, Hinton and Williams train hidden layers by passing errors backwards.",
+      "why": "Multi-layer networks can learn useful internal features.",
+      "enabled": "All of deep learning",
+      "threads": [],
+      "links": {
+        "paper": "10.1038/323533a0",
+        "topic": "backpropagation"
+      }
+    },
+    {
+      "id": "mixture-1991",
+      "date": "1991",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "idea",
+      "title": "Mixture of experts",
+      "what": "Jacobs and colleagues let a gate choose among small specialist networks.",
+      "why": "Not every part of a network has to work on every input.",
+      "enabled": "The sparse trillion-parameter models of the 2020s",
+      "threads": [
+        "experts"
+      ],
+      "links": {
+        "paper": "10.1162/neco.1991.3.1.79",
+        "topic": "mixture-of-experts"
+      }
+    },
+    {
+      "id": "reinforce",
+      "date": "1992",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "idea",
+      "title": "Learning a policy directly",
+      "what": "Williams's REINFORCE algorithm adjusts actions by the reward they bring.",
+      "why": "Behaviour can be trained without knowing the right answer in advance.",
+      "enabled": "PPO and GRPO, which tune language models today",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "paper": "10.1007/BF00992696",
+        "topic": "reinforcement-learning"
+      }
+    },
+    {
+      "id": "svm",
+      "date": "1995",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "idea",
+      "title": "Support vector machines",
+      "what": "Cortes and Vapnik publish the soft-margin classifier.",
+      "why": "Strong theory and good results on small data make it the default.",
+      "enabled": "A decade in which neural networks were the exception",
+      "threads": [],
+      "links": {
+        "paper": "10.1007/BF00994018",
+        "topic": "supervised-learning"
+      }
+    },
+    {
+      "id": "lstm",
+      "date": "1997",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "idea",
+      "title": "Long short-term memory",
+      "what": "Hochreiter and Schmidhuber add gates that keep information over many steps.",
+      "why": "Recurrent networks can learn long dependencies.",
+      "enabled": "Speech recognition and translation until 2017",
+      "threads": [],
+      "links": {
+        "paper": "10.1162/neco.1997.9.8.1735",
+        "topic": "lstm-gru",
+        "model": "lstm"
+      }
+    },
+    {
+      "id": "deep-blue",
+      "date": "1997-05",
+      "datePrecision": "month",
+      "era": "statistics",
+      "kind": "system",
+      "title": "Deep Blue beats Kasparov",
+      "what": "IBM's chess computer wins a six-game match against the world champion.",
+      "why": "Search and special hardware beat the best human.",
+      "enabled": "Wide public attention; the next goal becomes Go",
+      "threads": [],
+      "links": {
+        "paper": "10.1016/S0004-3702(01)00129-1",
+        "topic": "game-playing-ai"
+      },
+      "logo": {
+        "file": "ibm.svg",
+        "name": "IBM"
+      }
+    },
+    {
+      "id": "lenet",
+      "date": "1998",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "model",
+      "title": "LeNet-5",
+      "what": "LeCun and colleagues train a convolutional network that reads handwritten digits.",
+      "why": "Neural networks do paid work, reading cheques.",
+      "enabled": "The blueprint for AlexNet",
+      "threads": [],
+      "links": {
+        "paper": "10.1109/5.726791",
+        "topic": "cnn",
+        "model": "lenet-5"
+      }
+    },
+    {
+      "id": "random-forest",
+      "date": "2001",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "idea",
+      "title": "Random forests",
+      "what": "Breiman averages many varied decision trees.",
+      "why": "A strong result with almost no tuning.",
+      "enabled": "The methods that still win on business tables",
+      "threads": [],
+      "links": {
+        "paper": "10.1023/A:1010933404324",
+        "topic": "tree-ensembles"
+      }
+    },
+    {
+      "id": "neural-language-model",
+      "date": "2003",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "model",
+      "title": "A neural language model",
+      "what": "Bengio and colleagues learn word vectors while predicting the next word.",
+      "why": "Similar words begin to share evidence.",
+      "enabled": "Word embeddings, and in the end GPT",
+      "threads": [],
+      "links": {
+        "paper": "bengio2003-nplm",
+        "topic": "statistical-language-models",
+        "model": "nplm"
+      }
+    },
+    {
+      "id": "imagenet",
+      "date": "2009",
+      "datePrecision": "year",
+      "era": "statistics",
+      "kind": "system",
+      "title": "ImageNet",
+      "what": "A labelled collection of millions of pictures is published.",
+      "why": "Progress in vision becomes measurable on a common test.",
+      "enabled": "AlexNet three years later",
+      "threads": [
+        "scaling"
+      ],
+      "links": {
+        "paper": "10.1109/CVPR.2009.5206848",
+        "topic": "computer-vision-tasks"
+      }
+    },
+    {
+      "id": "alexnet",
+      "date": "2012",
+      "datePrecision": "year",
+      "era": "deep-learning",
+      "kind": "model",
+      "title": "AlexNet",
+      "what": "A deep convolutional network trained on two graphics cards wins ImageNet by a wide margin.",
+      "why": "Data, graphics cards and depth together beat hand-made features.",
+      "enabled": "The deep learning boom",
+      "threads": [
+        "scaling"
+      ],
+      "links": {
+        "paper": "10.1145/3065386",
+        "topic": "cnn",
+        "model": "alexnet"
+      }
+    },
+    {
+      "id": "word2vec",
+      "date": "2013-01",
+      "datePrecision": "month",
+      "era": "deep-learning",
+      "kind": "model",
+      "title": "Word2Vec",
+      "what": "Mikolov and colleagues train word vectors quickly on billions of words.",
+      "why": "Directions in the space carry meaning.",
+      "enabled": "Embeddings as a standard building block",
+      "threads": [],
+      "links": {
+        "paper": "1301.3781",
+        "topic": "word-embeddings",
+        "model": "word2vec"
+      }
+    },
+    {
+      "id": "dqn",
+      "date": "2013-12",
+      "datePrecision": "month",
+      "era": "deep-learning",
+      "kind": "system",
+      "title": "Atari from pixels",
+      "what": "One network learns several video games from the screen and the score.",
+      "why": "Deep learning and reinforcement learning work together.",
+      "enabled": "AlphaGo and robot learning",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "paper": "1312.5602",
+        "topic": "reinforcement-learning",
+        "model": "dqn"
+      }
+    },
+    {
+      "id": "gan",
+      "date": "2014-06",
+      "datePrecision": "month",
+      "era": "deep-learning",
+      "kind": "idea",
+      "title": "Generative adversarial networks",
+      "what": "A generator and a critic train against each other.",
+      "why": "Generated images become sharp.",
+      "enabled": "A decade of image synthesis, and deepfakes",
+      "threads": [],
+      "links": {
+        "paper": "1406.2661",
+        "topic": "gans-vaes",
+        "model": "gan"
+      }
+    },
+    {
+      "id": "attention-translation",
+      "date": "2014-09",
+      "datePrecision": "month",
+      "era": "deep-learning",
+      "kind": "idea",
+      "title": "Attention for translation",
+      "what": "A translation model learns where to look in the source sentence.",
+      "why": "The whole sentence no longer has to fit in one vector.",
+      "enabled": "The Transformer",
+      "threads": [
+        "attention"
+      ],
+      "links": {
+        "paper": "1409.0473",
+        "topic": "seq2seq-attention",
+        "model": "bahdanau-attention"
+      }
+    },
+    {
+      "id": "resnet",
+      "date": "2015-12",
+      "datePrecision": "month",
+      "era": "deep-learning",
+      "kind": "idea",
+      "title": "Residual connections",
+      "what": "ResNet lets each layer add a correction to its input and trains 152 layers.",
+      "why": "Very deep networks become trainable.",
+      "enabled": "Every Transformer uses the same shortcut",
+      "threads": [],
+      "links": {
+        "paper": "1512.03385",
+        "topic": "residual-connections",
+        "model": "resnet-152"
+      }
+    },
+    {
+      "id": "alphago",
+      "date": "2016-03",
+      "datePrecision": "month",
+      "era": "deep-learning",
+      "kind": "system",
+      "title": "AlphaGo beats Lee Sedol",
+      "what": "DeepMind's program wins four of five games of Go against a top player.",
+      "why": "Learned intuition and search solve a game thought to be a decade away.",
+      "enabled": "AlphaZero, MuZero and AlphaFold's ambitions",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "paper": "10.1038/nature16961",
+        "topic": "game-playing-ai",
+        "model": "alphago"
+      }
+    },
+    {
+      "id": "transformer",
+      "date": "2017-06",
+      "datePrecision": "month",
+      "era": "transformers",
+      "kind": "idea",
+      "title": "Attention is all you need",
+      "what": "A translation model drops recurrence and uses only attention and simple layers.",
+      "why": "Training runs in parallel, so models can grow.",
+      "enabled": "Nearly every large model since",
+      "threads": [
+        "attention",
+        "scaling"
+      ],
+      "links": {
+        "paper": "1706.03762",
+        "topic": "transformer",
+        "model": "transformer"
+      }
+    },
+    {
+      "id": "ppo",
+      "date": "2017-07",
+      "datePrecision": "month",
+      "era": "transformers",
+      "kind": "idea",
+      "title": "Proximal policy optimization",
+      "what": "Schulman and colleagues limit how far one update may move a policy.",
+      "why": "Reinforcement learning becomes dependable and simple to run.",
+      "enabled": "Training from human feedback",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "paper": "1707.06347",
+        "topic": "ppo"
+      },
+      "logo": {
+        "file": "openai.svg",
+        "name": "OpenAI"
+      }
+    },
+    {
+      "id": "gpt-1",
+      "date": "2018-06",
+      "datePrecision": "month",
+      "era": "transformers",
+      "kind": "model",
+      "title": "GPT-1",
+      "what": "A decoder is pretrained on books and then fine-tuned for each task.",
+      "why": "One pretrained model serves many tasks.",
+      "enabled": "The GPT family",
+      "threads": [
+        "scaling"
+      ],
+      "links": {
+        "paper": "radford2018-gpt1",
+        "topic": "gpt-lineage",
+        "model": "gpt-1"
+      }
+    },
+    {
+      "id": "bert",
+      "date": "2018-10",
+      "datePrecision": "month",
+      "era": "transformers",
+      "kind": "model",
+      "title": "BERT",
+      "what": "An encoder learns by filling in hidden words from both sides.",
+      "why": "It sets new results on many language tests at once and is released openly.",
+      "enabled": "Better search, and a wave of variants",
+      "threads": [
+        "attention"
+      ],
+      "links": {
+        "paper": "1810.04805",
+        "topic": "encoder-models",
+        "model": "bert"
+      }
+    },
+    {
+      "id": "gpt-2",
+      "date": "2019-02",
+      "datePrecision": "month",
+      "era": "transformers",
+      "kind": "model",
+      "title": "GPT-2",
+      "what": "A larger model writes fluent text and tries tasks it was never trained for. The full version is held back at first.",
+      "why": "Scale alone brings new abilities, and the release opens a debate about risk.",
+      "enabled": "GPT-3",
+      "threads": [
+        "scaling"
+      ],
+      "links": {
+        "paper": "radford2019-gpt2",
+        "topic": "gpt-lineage",
+        "model": "gpt-2"
+      }
+    },
+    {
+      "id": "scaling-laws",
+      "date": "2020-01",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "idea",
+      "title": "Scaling laws",
+      "what": "Kaplan and colleagues show that loss falls predictably with size, data and compute.",
+      "why": "Labs can forecast the result before paying for the run.",
+      "enabled": "GPT-3 and the race for compute",
+      "threads": [
+        "scaling"
+      ],
+      "links": {
+        "paper": "2001.08361",
+        "topic": "scaling-laws"
+      },
+      "logo": {
+        "file": "openai.svg",
+        "name": "OpenAI"
+      }
+    },
+    {
+      "id": "rag",
+      "date": "2020-05",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "idea",
+      "title": "Retrieval-augmented generation",
+      "what": "Lewis and colleagues connect a generator to a searchable index.",
+      "why": "A model can use facts it was not trained on.",
+      "enabled": "Most company assistants",
+      "threads": [],
+      "links": {
+        "paper": "2005.11401",
+        "topic": "rag"
+      },
+      "logo": {
+        "file": "meta.svg",
+        "name": "Meta"
+      }
+    },
+    {
+      "id": "gpt-3",
+      "date": "2020-05",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "model",
+      "title": "GPT-3",
+      "what": "A 175-billion-parameter model does new tasks from a few examples in the prompt.",
+      "why": "Prompting replaces training for many uses.",
+      "enabled": "Commercial language model APIs",
+      "threads": [
+        "scaling"
+      ],
+      "links": {
+        "paper": "2005.14165",
+        "topic": "in-context-learning",
+        "model": "gpt-3"
+      }
+    },
+    {
+      "id": "ddpm",
+      "date": "2020-06",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "idea",
+      "title": "Diffusion models work",
+      "what": "Ho and colleagues generate high-quality images by removing noise step by step.",
+      "why": "Training is stable, where rival methods were fragile.",
+      "enabled": "DALL-E 2, Stable Diffusion, video models",
+      "threads": [],
+      "links": {
+        "paper": "2006.11239",
+        "topic": "diffusion",
+        "model": "ddpm"
+      }
+    },
+    {
+      "id": "clip",
+      "date": "2021-02",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "model",
+      "title": "CLIP",
+      "what": "A model learns to match pictures with captions from the web.",
+      "why": "Images and words share one space.",
+      "enabled": "Text-to-image systems and vision-language models",
+      "threads": [],
+      "links": {
+        "paper": "2103.00020",
+        "topic": "vision-language-models",
+        "model": "clip"
+      }
+    },
+    {
+      "id": "lora",
+      "date": "2021-06",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "idea",
+      "title": "LoRA",
+      "what": "Fine-tuning changes only small added matrices.",
+      "why": "Adapting a large model fits on modest hardware.",
+      "enabled": "Thousands of community adapters",
+      "threads": [],
+      "links": {
+        "paper": "2106.09685",
+        "topic": "lora"
+      },
+      "logo": {
+        "file": "microsoft.svg",
+        "name": "Microsoft"
+      }
+    },
+    {
+      "id": "alphafold-2",
+      "date": "2021-07",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "system",
+      "title": "AlphaFold 2",
+      "what": "DeepMind publishes a method that predicts many protein structures close to experimental accuracy.",
+      "why": "A fifty-year-old problem in biology gives way.",
+      "enabled": "A share of the 2024 Nobel Prize in Chemistry",
+      "threads": [
+        "attention"
+      ],
+      "links": {
+        "paper": "10.1038/s41586-021-03819-2",
+        "topic": "ai-for-science",
+        "model": "alphafold-2"
+      }
+    },
+    {
+      "id": "chain-of-thought",
+      "date": "2022-01",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "idea",
+      "title": "Chain of thought",
+      "what": "Examples with worked steps make large models better at reasoning.",
+      "why": "Thinking before answering pays off.",
+      "enabled": "Reasoning models",
+      "threads": [],
+      "links": {
+        "paper": "2201.11903",
+        "topic": "chain-of-thought"
+      },
+      "logo": {
+        "file": "google.svg",
+        "name": "Google"
+      }
+    },
+    {
+      "id": "instructgpt",
+      "date": "2022-03",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "model",
+      "title": "InstructGPT",
+      "what": "OpenAI tunes GPT-3 with human preferences.",
+      "why": "Labellers prefer a 1.3-billion model that listens over a 175-billion one that does not.",
+      "enabled": "ChatGPT",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "paper": "2203.02155",
+        "topic": "rlhf",
+        "model": "instructgpt"
+      }
+    },
+    {
+      "id": "chinchilla",
+      "date": "2022-03",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "idea",
+      "title": "Chinchilla",
+      "what": "DeepMind shows that most large models were trained on too little data.",
+      "why": "Budgets shift from size to data.",
+      "enabled": "Smaller, stronger models such as LLaMA",
+      "threads": [
+        "scaling"
+      ],
+      "links": {
+        "paper": "2203.15556",
+        "topic": "scaling-laws",
+        "model": "chinchilla"
+      }
+    },
+    {
+      "id": "flash-attention",
+      "date": "2022-05",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "system",
+      "title": "FlashAttention",
+      "what": "Attention is reorganised around the memory of the graphics card.",
+      "why": "The same result arrives much faster.",
+      "enabled": "Long context windows",
+      "threads": [
+        "attention"
+      ],
+      "links": {
+        "paper": "2205.14135",
+        "topic": "efficient-attention-kernels"
+      }
+    },
+    {
+      "id": "stable-diffusion",
+      "date": "2022-08",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "model",
+      "title": "Stable Diffusion",
+      "what": "An open image model runs on a home graphics card.",
+      "why": "Anyone can build on image generation.",
+      "enabled": "ControlNet, LoRA styles, and lawsuits over training data",
+      "threads": [],
+      "links": {
+        "paper": "2112.10752",
+        "topic": "image-generation",
+        "model": "stable-diffusion"
+      }
+    },
+    {
+      "id": "react",
+      "date": "2022-10",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "idea",
+      "title": "ReAct",
+      "what": "A model alternates between thinking and using a tool.",
+      "why": "Language models begin to act.",
+      "enabled": "The agent loop",
+      "threads": [],
+      "links": {
+        "paper": "2210.03629",
+        "topic": "agent-loop"
+      }
+    },
+    {
+      "id": "chatgpt",
+      "date": "2022-11",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "society",
+      "title": "ChatGPT",
+      "what": "OpenAI opens a free chat service to the public.",
+      "why": "AI becomes an everyday topic within weeks.",
+      "enabled": "The present industry",
+      "threads": [],
+      "links": {
+        "topic": "gpt-lineage",
+        "url": "https://openai.com/index/chatgpt/"
+      },
+      "logo": {
+        "file": "openai.svg",
+        "name": "ChatGPT"
+      }
+    },
+    {
+      "id": "constitutional-ai",
+      "date": "2022-12",
+      "datePrecision": "month",
+      "era": "scale",
+      "kind": "idea",
+      "title": "Constitutional AI",
+      "what": "Anthropic lets a model judge answers against written principles.",
+      "why": "Feedback no longer has to come only from people.",
+      "enabled": "Training from AI feedback",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "paper": "2212.08073",
+        "topic": "rlaif-constitutional-ai"
+      },
+      "logo": {
+        "file": "anthropic.svg",
+        "name": "Anthropic"
+      }
+    },
+    {
+      "id": "llama",
+      "date": "2023-02",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "model",
+      "title": "LLaMA",
+      "what": "Meta gives researchers strong models from 7 to 65 billion parameters.",
+      "why": "Good language models can run outside the large labs.",
+      "enabled": "The open-weight movement",
+      "threads": [],
+      "links": {
+        "paper": "2302.13971",
+        "topic": "open-weight-movement",
+        "model": "llama-1"
+      }
+    },
+    {
+      "id": "gpt-4",
+      "date": "2023-03",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "model",
+      "title": "GPT-4",
+      "what": "OpenAI's model accepts images and passes many professional exams. Its size is not disclosed.",
+      "why": "A clear jump in ability, and an end to openness at the frontier.",
+      "enabled": "Products built on one general model",
+      "threads": [
+        "scaling"
+      ],
+      "links": {
+        "paper": "2303.08774",
+        "topic": "gpt-lineage",
+        "model": "gpt-4"
+      }
+    },
+    {
+      "id": "dpo",
+      "date": "2023-05",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "idea",
+      "title": "Direct preference optimization",
+      "what": "Preferences are trained with one simple loss, without a separate reward model.",
+      "why": "Alignment becomes cheap enough for small teams.",
+      "enabled": "Many openly tuned models",
+      "threads": [],
+      "links": {
+        "paper": "2305.18290",
+        "topic": "dpo"
+      }
+    },
+    {
+      "id": "vllm",
+      "date": "2023-09",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "system",
+      "title": "Paged attention",
+      "what": "vLLM manages the KV cache in pages, like an operating system.",
+      "why": "Far less memory is wasted.",
+      "enabled": "Cheap serving of open models",
+      "threads": [],
+      "links": {
+        "paper": "2309.06180",
+        "topic": "serving-systems"
+      },
+      "logo": {
+        "file": "vllm.svg",
+        "name": "vLLM"
+      }
+    },
+    {
+      "id": "mamba",
+      "date": "2023-12",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "idea",
+      "title": "Mamba",
+      "what": "A state-space model processes text in linear time with selective memory.",
+      "why": "The Transformer has a serious alternative.",
+      "enabled": "Hybrid models in 2025 and 2026",
+      "threads": [],
+      "links": {
+        "paper": "2312.00752",
+        "topic": "state-space-models",
+        "model": "mamba"
+      }
+    },
+    {
+      "id": "mixtral",
+      "date": "2024-01",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "model",
+      "title": "Mixtral",
+      "what": "Mistral describes an open mixture-of-experts model.",
+      "why": "Sparse models reach the open community.",
+      "enabled": "The standard design of large open models",
+      "threads": [
+        "experts"
+      ],
+      "links": {
+        "paper": "2401.04088",
+        "topic": "mixture-of-experts",
+        "model": "mixtral"
+      }
+    },
+    {
+      "id": "sora",
+      "date": "2024-02",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "model",
+      "title": "Sora is shown",
+      "what": "OpenAI presents minute-long videos generated from text.",
+      "why": "Consistency over time improves sharply.",
+      "enabled": "A race in video, and talk of world simulators",
+      "threads": [],
+      "links": {
+        "topic": "video-generation",
+        "model": "sora",
+        "url": "https://openai.com/index/video-generation-models-as-world-simulators/"
+      }
+    },
+    {
+      "id": "gemini-15",
+      "date": "2024-03",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "model",
+      "title": "A million tokens of context",
+      "what": "Google's Gemini 1.5 report shows recall across whole books, films and codebases.",
+      "why": "Documents can be read and not only searched.",
+      "enabled": "The question \"RAG or long context?\"",
+      "threads": [
+        "attention",
+        "experts"
+      ],
+      "links": {
+        "paper": "2403.05530",
+        "topic": "long-context",
+        "model": "gemini-1.5"
+      }
+    },
+    {
+      "id": "deepseek-v2",
+      "date": "2024-05",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "model",
+      "title": "DeepSeek-V2",
+      "what": "Multi-head latent attention compresses the KV cache.",
+      "why": "Serving cost falls steeply.",
+      "enabled": "DeepSeek-V3 and R1",
+      "threads": [
+        "attention",
+        "experts"
+      ],
+      "links": {
+        "paper": "2405.04434",
+        "topic": "multi-head-attention",
+        "model": "deepseek-v2"
+      }
+    },
+    {
+      "id": "o1",
+      "date": "2024-09",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "model",
+      "title": "OpenAI o1",
+      "what": "A model trained with reinforcement learning thinks at length before it answers.",
+      "why": "More thinking time gives better answers on hard problems.",
+      "enabled": "A whole class of reasoning models",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "paper": "2412.16720",
+        "topic": "reasoning-models",
+        "model": "o1"
+      }
+    },
+    {
+      "id": "nobel-2024",
+      "date": "2024-10",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "society",
+      "title": "Two Nobel Prizes",
+      "what": "Physics goes to Hopfield and Hinton; half of Chemistry goes to Hassabis and Jumper for protein structure prediction.",
+      "why": "Neural networks are recognised as a contribution to science.",
+      "enabled": "More AI in laboratories",
+      "threads": [],
+      "links": {
+        "topic": "ai-for-science",
+        "url": "https://www.nobelprize.org/prizes/physics/2024/summary/"
+      }
+    },
+    {
+      "id": "mcp",
+      "date": "2024-11",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "system",
+      "title": "Model Context Protocol",
+      "what": "Anthropic publishes an open standard for connecting assistants to tools.",
+      "why": "One connection works in many applications.",
+      "enabled": "A shared ecosystem of servers",
+      "threads": [],
+      "links": {
+        "topic": "mcp",
+        "url": "https://www.anthropic.com/news/model-context-protocol"
+      },
+      "logo": {
+        "file": "mcp.svg",
+        "name": "MCP"
+      }
+    },
+    {
+      "id": "deepseek-v3",
+      "date": "2024-12",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "model",
+      "title": "DeepSeek-V3",
+      "what": "An open mixture-of-experts model with 671 billion parameters is documented in detail.",
+      "why": "Frontier-level training becomes visible to everyone.",
+      "enabled": "DeepSeek-R1",
+      "threads": [
+        "experts",
+        "scaling"
+      ],
+      "links": {
+        "paper": "2412.19437",
+        "topic": "chinese-labs",
+        "model": "deepseek-v3"
+      }
+    },
+    {
+      "id": "deepseek-r1",
+      "date": "2025-01",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "model",
+      "title": "DeepSeek-R1",
+      "what": "An open model learns to reason mainly from checkable rewards.",
+      "why": "The recipe for reasoning is public.",
+      "enabled": "A wave of open reasoning models",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "paper": "2501.12948",
+        "topic": "reasoning-models",
+        "model": "deepseek-r1"
+      }
+    },
+    {
+      "id": "vibe-coding",
+      "date": "2025-02",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "society",
+      "title": "\"Vibe coding\"",
+      "what": "Andrej Karpathy names the habit of prompting for code without reading it closely.",
+      "why": "A joke describes how many people now begin to build.",
+      "enabled": "App builders, and a search for discipline",
+      "threads": [],
+      "links": {
+        "topic": "spec-driven-development",
+        "url": "https://x.com/karpathy/status/1886192184808149383"
+      }
+    },
+    {
+      "id": "gpt-oss",
+      "date": "2025-08",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "model",
+      "title": "OpenAI releases open weights",
+      "what": "gpt-oss comes in 120- and 20-billion-parameter sizes.",
+      "why": "The company's first open-weight language models since GPT-2.",
+      "enabled": "Capable reasoning on one machine",
+      "threads": [
+        "experts"
+      ],
+      "links": {
+        "paper": "2508.10925",
+        "topic": "open-weight-movement",
+        "model": "gpt-oss"
+      }
+    },
+    {
+      "id": "eu-gpai",
+      "date": "2025-08",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "society",
+      "title": "European rules begin for general-purpose models",
+      "what": "Transparency and copyright duties under the EU AI Act start to apply.",
+      "why": "Model makers have legal duties in a large market.",
+      "enabled": "Published training summaries; later deadlines were moved in 2026",
+      "threads": [],
+      "links": {
+        "topic": "ai-policy",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+      }
+    },
+    {
+      "id": "olmo-3",
+      "date": "2025-12",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "model",
+      "title": "Olmo 3",
+      "what": "Ai2 publishes a model with its data, code and checkpoints.",
+      "why": "The whole path from text to assistant can be inspected.",
+      "enabled": "Research that closed models do not allow",
+      "threads": [],
+      "links": {
+        "paper": "2512.13961",
+        "topic": "fully-open-models",
+        "model": "olmo-3"
+      }
+    },
+    {
+      "id": "safety-report-2026",
+      "date": "2026-02",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "society",
+      "title": "International AI Safety Report 2026",
+      "what": "More than 100 experts summarise the evidence on risks.",
+      "why": "Governments share one set of facts.",
+      "enabled": "Common ground for rules",
+      "threads": [],
+      "links": {
+        "topic": "ai-safety",
+        "url": "https://internationalaisafetyreport.org/"
+      }
+    },
+    {
+      "id": "kimi-k3",
+      "date": "2026-07",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "model",
+      "title": "Kimi K3",
+      "what": "Moonshot reports a model with 2.8 trillion parameters, 104 billion of them active.",
+      "why": "Linear attention and sparse experts reach the largest open-weight scale.",
+      "enabled": "Cheaper long agent runs",
+      "threads": [
+        "attention",
+        "experts",
+        "scaling"
+      ],
+      "links": {
+        "paper": "2607.24653",
+        "topic": "chinese-labs",
+        "model": "kimi-k3"
+      }
+    },
+    {
+      "id": "mcp-stateless",
+      "date": "2026-07",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "system",
+      "title": "MCP becomes stateless",
+      "what": "The 28 July revision removes the session from the protocol.",
+      "why": "Servers can be run like ordinary web services.",
+      "enabled": "Simpler, larger deployments",
+      "threads": [],
+      "links": {
+        "topic": "mcp",
+        "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+      },
+      "logo": {
+        "file": "mcp.svg",
+        "name": "MCP"
+      }
+    },
+    {
+      "id": "deepseek-v41",
+      "date": "2026-09",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "model",
+      "title": "DeepSeek-V4.1-Flash",
+      "what": "A causal encoder-decoder uses half as many active parameters to read as to write.",
+      "why": "The cost of cached context shapes the architecture.",
+      "enabled": "Models designed around agent workloads",
+      "threads": [
+        "attention",
+        "experts"
+      ],
+      "links": {
+        "paper": "2609.19969",
+        "topic": "cache-engineering",
+        "model": "deepseek-v4.1-flash"
+      }
+    },
+    {
+      "id": "harness-debate",
+      "date": "2026-12",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "idea",
+      "title": "The bitter lesson reaches harnesses",
+      "what": "The Freehand paper reports that a harness that decides little beats fuller ones with frontier models, though not with weaker models.",
+      "why": "How much to build around a model is an open question again.",
+      "enabled": "Thinner harnesses, if others confirm it",
+      "threads": [],
+      "links": {
+        "paper": "2612.02442",
+        "topic": "harness-engineering"
+      },
+      "logo": {
+        "file": "g-microsoft.webp",
+        "name": "Freehand"
+      }
+    }
+  ]
+}

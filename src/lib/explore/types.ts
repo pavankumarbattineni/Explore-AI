@@ -1,0 +1,140 @@
+export type Maturity = "historical" | "established" | "active" | "emerging";
+export type Depth = "plain" | "how" | "maths";
+
+export interface Domain {
+  id: string;
+  title: string;
+  summary: string;
+}
+export interface Topic {
+  id: string;
+  title: string;
+  summary: string;
+  domain: string;
+  maturity: Maturity;
+  prerequisites: string[];
+  papers: string[];
+  models: string[];
+  /** Has a page. Other topics are listed as coming later. */
+  written?: boolean;
+}
+/** A compiled topic (scripts/build-explore.mjs). */
+export interface TopicBody {
+  id: string;
+  plain: string;
+  how: string;
+  maths: string;
+  wrong: { claim: string; answer: string };
+  minutes: Record<Depth, number>;
+  /** Paper ids, in the order the text cites them. */
+  cites: string[];
+}
+
+export interface Layer {
+  id: string;
+  title: string;
+}
+export interface Category {
+  id: string;
+  title: string;
+  layer: string;
+  summary: string;
+}
+export type ToolStatus = "active" | "maintenance" | "superseded" | "archived" | "retired" | "historical";
+export type Openness =
+  | "open-source"
+  | "open-core"
+  | "source-available"
+  | "proprietary"
+  | "open-standard"
+  | "open-data"
+  | "unclear";
+export interface Tool {
+  id: string;
+  name: string;
+  maker: string;
+  category: string;
+  openness: Openness;
+  license?: string;
+  what: string;
+  topics: string[];
+  website?: string;
+  repo?: string;
+  status: ToolStatus;
+  statusNote?: string;
+  statusSource?: string;
+  successor?: string;
+  /** A file in public/explore/logos. */
+  logo?: string | null;
+}
+
+export interface Model {
+  id: string;
+  name: string;
+  developer: string;
+  country?: string;
+  /** YYYY, YYYY-MM or YYYY-MM-DD. */
+  date: string;
+  family: string;
+  category: string;
+  architecture: string;
+  significance: string;
+  limitations: string;
+  params?: number;
+  activeParams?: number;
+  access: string;
+  influencedBy: string[];
+  papers: string[];
+  link?: string;
+  logo?: string;
+}
+
+export interface Paper {
+  id: string;
+  title: string;
+  published: string;
+  authors: string[];
+  url: string;
+}
+export interface Term {
+  term: string;
+  definition: string;
+  topic: string | null;
+}
+
+export interface Era {
+  id: string;
+  title: string;
+  /** null: no start, or no end yet. */
+  from: number | null;
+  to: number | null;
+  /** Models the catalogue records for these years. */
+  models: number;
+}
+export type Thread = "attention" | "experts" | "reinforcement" | "scaling";
+export interface Milestone {
+  id: string;
+  date: string;
+  era: string;
+  kind: "idea" | "model" | "system" | "society";
+  title: string;
+  what: string;
+  why: string;
+  enabled: string;
+  threads: Thread[];
+  links: { topic?: string; model?: string; paper?: string; url?: string };
+  /** Whose work it was, when no model in `links` says so. */
+  logo?: { file: string; name: string };
+}
+export interface Update {
+  date: string;
+  kind: string;
+  title: string;
+  summary: string;
+  why: string;
+  status: "announced" | "independent";
+  sources: string[];
+  topics: string[];
+  tools: string[];
+  logo: string | null;
+}

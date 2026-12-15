@@ -1,0 +1,159 @@
+/**
+ * Compiles Explore's topics (content/explore/topics/*.md) to
+ * src/generated/explore/topics/<id>.json, and checks the content: every
+ * reference resolves, every formula compiles, every logo file exists.
+ * Runs before dev and before every build: node scripts/build-explore.mjs
+ *
+ * A topic file has four parts: "# plain", "# how", "# maths" and "# wrong".
+ * Inline links use ids: [LangGraph](tool:langgraph), also topic:, model:,
+ * paper: and term:. "[^2307.03172]" cites a paper by its id in papers.json.
+ */
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import katex from "katex";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const content = join(root, "content/explore");
+const out = join(root, "src/generated/explore/topics");
+const json = (file) => JSON.parse(readFileSync(join(content, "data", file), "utf8"));
+
+const errors = [];
+const { domains, topics } = json("topics.json");
+const { layers, categories, tools } = json("tools.json");
+const { eras, milestones } = json("milestones.json");
+const models = json("models.json");
+const ids = {
+  topic: new Set(topics.map((t) => t.id)),
+  tool: new Set(tools.map((t) => t.id)),
+  model: new Set(models.map((m) => m.id)),
+  paper: new Set(json("papers.json").map((p) => p.id)),
+  term: new Set(json("glossary.json").map((g) => g.term.toLowerCase())),
+};
+const LABS = new Set(["attention", "tokenizer", "kv-cache", "decoding", "preference"]);
+const FIGURES = new Set(["embedding", "transformer", "loss", "pipeline", "context", "agent", "eras"]);
+
+const need = (where, kind, list) => {
+  for (const id of list) if (!ids[kind].has(id)) errors.push(`${where}: unknown ${kind} "${id}"`);
+};
+const logo = (where, file) => {
+  if (file && !existsSync(join(root, "public/explore/logos", file))) errors.push(`${where}: missing logo ${file}`);
+};
+
+const domainIds = new Set(domains.map((d) => d.id));
+for (const t of topics) {
+  if (!domainIds.has(t.domain)) errors.push(`${t.id}: unknown domain ${t.domain}`);
+  if (!t.summary) errors.push(`${t.id}: no summary`);
+  need(t.id, "topic", t.prerequisites);
+  need(t.id, "paper", t.papers);
+  need(t.id, "model", t.models);
+}
+const layerIds = new Set(layers.map((l) => l.id));
+const categoryIds = new Set(categories.map((c) => c.id));
+for (const c of categories) if (!layerIds.has(c.layer)) errors.push(`category ${c.id}: unknown layer`);
+for (const t of tools) {
+  if (!categoryIds.has(t.category)) errors.push(`tool ${t.id}: unknown category`);
+  if (t.statusNote && !t.statusSource) errors.push(`tool ${t.id}: status note without a source`);
+  if (t.successor) need(`tool ${t.id}`, "tool", [t.successor]);
+  need(`tool ${t.id}`, "topic", t.topics);
+  logo(`tool ${t.id}`, t.logo);
+}
+for (const m of models) {
+  need(`model ${m.id}`, "model", m.influencedBy);
+  need(`model ${m.id}`, "paper", m.papers);
+  logo(`model ${m.id}`, m.logo);
+}
+const eraIds = new Set(eras.map((e) => e.id));
+for (const u of json("updates.json")) logo(`update ${u.title}`, u.logo);
+for (const m of milestones) {
+  logo(`milestone ${m.id}`, m.logo?.file);
+  if (!eraIds.has(m.era)) errors.push(`milestone ${m.id}: unknown era`);
+  for (const kind of ["topic", "model", "paper"]) if (m.links[kind]) need(`milestone ${m.id}`, kind, [m.links[kind]]);
+}
+
+/** Calls `fn` on the text between fenced and inline code, leaving the code as it is. */
+const outsideCode = (text, fn) =>
+  text.split(/(```[\s\S]*?```|`[^`\n]*`)/).map((part, i) => (i % 2 ? part : fn(part))).join("");
+
+function compile(id, source, cites) {
+  return outsideCode(source, (text) => {
+    // A display block first, so its $$ are never read as two inline formulas.
+    const done = text.split(/(\$\$[\s\S]*?\$\$)/).map((part, i) => {
+      if (i % 2) {
+        check(id, part.slice(2, -2), true);
+        return part;
+      }
+      return part
+        .replace(/(?<!\\)\$([^$\n]+?)(?<!\\)\$/g, (_, tex) => {
+          check(id, tex, false);
+          // The app's Markdown reads only $$...$$ as maths (lib/math-delimiters.ts).
+          return `$$$$${tex}$$$$`;
+        })
+        .replace(/\[\^([^\]]+)\]/g, (_, paper) => {
+          need(id, "paper", [paper]);
+          if (!cites.includes(paper)) cites.push(paper);
+          return `[${cites.indexOf(paper) + 1}](cite:${paper})`;
+        });
+    });
+    const joined = done.join("");
+    for (const [, kind, target] of joined.matchAll(/\]\((topic|tool|model|paper|term):([^)]+)\)/g)) need(id, kind, [target]);
+    return joined;
+  });
+}
+function check(id, tex, displayMode) {
+  try {
+    katex.renderToString(tex, { displayMode, throwOnError: true, strict: "error" });
+  } catch (error) {
+    errors.push(`${id}: ${error.message}`);
+  }
+}
+/** Reading time at 220 words a minute; a formula or table row counts for little. */
+const minutes = (text) => Math.max(1, Math.round(text.replace(/```[\s\S]*?```|\$\$[\s\S]*?\$\$/g, " x ".repeat(30)).split(/\s+/).length / 220));
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+const written = [];
+for (const file of readdirSync(join(content, "topics"))) {
+  const id = file.replace(/\.md$/, "");
+  need(file, "topic", [id]);
+  const source = readFileSync(join(content, "topics", file), "utf8").replace(/\r\n/g, "\n");
+  const parts = {};
+  let part = null;
+  let fenced = false;
+  for (const line of source.split("\n")) {
+    if (line.startsWith("```")) fenced = !fenced;
+    const heading = fenced ? null : line.match(/^# (\w+)$/);
+    if (heading) parts[(part = heading[1])] = "";
+    else if (part) parts[part] += line + "\n";
+  }
+  for (const name of ["plain", "how", "maths", "wrong"]) if (!parts[name]?.trim()) errors.push(`${id}: no "# ${name}"`);
+  for (const [, kind, name] of source.matchAll(/```(lab|figure)\n([\w-]+)\n```/g)) {
+    if (!(kind === "lab" ? LABS : FIGURES).has(name)) errors.push(`${id}: unknown ${kind} "${name}"`);
+  }
+  if (!/```(lab|figure)\n/.test(parts.how ?? "")) errors.push(`${id}: needs a lab or a figure`);
+  if (/\$/.test((parts.plain ?? "").replace(/\\\$/g, ""))) errors.push(`${id}: formula in plain words`);
+  const cites = [];
+  const compiled = Object.fromEntries(Object.entries(parts).map(([name, text]) => [name, compile(id, text.trim(), cites)]));
+  const [claim, ...answer] = compiled.wrong.split("\n\n");
+  writeFileSync(
+    join(out, `${id}.json`),
+    JSON.stringify({
+      id,
+      plain: compiled.plain,
+      how: compiled.how,
+      maths: compiled.maths,
+      wrong: { claim: claim.replace(/^> /, ""), answer: answer.join("\n\n") },
+      minutes: { plain: minutes(parts.plain), how: minutes(parts.how), maths: minutes(parts.maths) },
+      cites,
+    }),
+  );
+  written.push(id);
+}
+// topics.json says which topics have a page (the app reads it without this script's output).
+for (const t of topics) if (Boolean(t.written) !== written.includes(t.id)) errors.push(`${t.id}: "written" in topics.json does not match its file`);
+
+if (errors.length) {
+  console.error(`Explore content:\n  ${errors.join("\n  ")}`);
+  process.exit(1);
+}
+console.log(`Explore: ${written.length} of ${topics.length} topics written, ${tools.length} tools, ${models.length} models, ${milestones.length} milestones`);

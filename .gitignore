@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.vercel/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+
+# Compiled from content/ by scripts/build-explore.mjs, before dev and build
+/src/generated/
+
+# Research and planning notes: kept on this computer only
+/docs/

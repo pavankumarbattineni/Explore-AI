@@ -1,0 +1,152 @@
+/* Explore AI: one idea, the descent. --depth-1 is the surface (today, plain
+   words, what people touch) and --depth-8 the floor (1943, silicon). The ramp
+   always means depth, never a category, and is the same in both themes. Text on
+   1-4 is --depth-ink, on 5-8 white; every pairing clears 4.5:1. */
+:root {
+  --depth-1: #e3ebd9;
+  --depth-2: #cbd9bd;
+  --depth-3: #adc19c;
+  --depth-4: #8aa67f;
+  --depth-5: #56755b;
+  --depth-6: #43685a;
+  --depth-7: #284b45;
+  --depth-8: #13302f;
+  --depth-ink: #1d2719;
+}
+
+/* Headlines and era names. The width axis carries the idea: names narrow as
+   they go deeper, as if under pressure (set with font-stretch). */
+.font-strata {
+  font-family: "Archivo", "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* A layer of the ramp: its colour, and the ink that reads on it. */
+.stratum {
+  background: var(--stratum);
+  color: var(--stratum-ink);
+}
+
+/* The maths of a topic is the bottom of the page: deep green in both themes.
+   Used with the `dark` class, whose other tokens it keeps. */
+.explore-deep {
+  --background: #13302f;
+  --card: #1a3b39;
+  --muted: #21453f;
+  --muted-foreground: #b9cbbd;
+  --text-subtle: #a5baab;
+  --sage-text: #c3d6b1;
+  --border: rgba(240, 239, 234, 0.18);
+  --border-soft: rgba(240, 239, 234, 0.1);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Long text: the reading face, at most 68 characters wide. */
+.explore-prose {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.explore-prose > * {
+  max-width: 68ch;
+  margin-block: 0 1.1em;
+}
+/* Formulas may use the whole column, and scroll when that isn't enough. */
+.explore-prose > :has(> .katex-display),
+.explore-prose > .katex-display {
+  max-width: none;
+}
+.explore-prose > .explore-wide {
+  max-width: none;
+  font-family: var(--font-sans);
+  margin-block: 2rem;
+}
+.explore-prose > h3 {
+  margin-block: 2.2em 0.5em;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.explore-prose > :is(ul, ol) {
+  padding-left: 1.35rem;
+}
+.explore-prose > ul {
+  list-style: disc;
+}
+.explore-prose > ol {
+  list-style: decimal;
+}
+.explore-prose > :is(ul, ol) li {
+  margin-block: 0.35em;
+}
+.explore-prose > :is(ul, ol) li::marker {
+  color: var(--muted-foreground);
+}
+.explore-prose strong {
+  font-weight: 600;
+}
+.explore-prose :not(pre) > code {
+  border-radius: 0.3em;
+  background: var(--muted);
+  padding: 0.1em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.explore-prose .explore-table {
+  max-width: 48rem;
+  overflow-x: auto;
+}
+.explore-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.explore-table th {
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 1rem 0.5rem 0;
+  text-align: left;
+  font-weight: 600;
+}
+.explore-table td {
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.6rem 1rem 0.6rem 0;
+  vertical-align: top;
+}
+.explore-prose .katex-display {
+  margin-block: 1.4em;
+  text-align: left;
+  overflow: auto hidden;
+  padding-block: 0.15em;
+}
+.explore-prose .katex-display > .katex {
+  text-align: left;
+}
+
+/* The surface settles first, the floor last: once, on the home page's core. */
+@keyframes stratum-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+.stratum-settle {
+  animation: stratum-settle 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stratum-settle {
+    animation: none;
+  }
+}
+
+/* Sliders in labs: a sage track, a tomato thumb only while in use. */
+.explore-range {
+  width: 100%;
+  accent-color: var(--sage-text);
+}

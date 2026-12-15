@@ -1,0 +1,651 @@
+[
+  {
+    "date": "2026-12-11",
+    "kind": "model",
+    "title": "OpenAI releases GPT-6.3 Astra",
+    "summary": "A new flagship that also perceives motion and sound. Its architecture is not disclosed.",
+    "why": "Flagship models now take in live media as well as text.",
+    "status": "announced",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-6-3-astra/"
+    ],
+    "topics": [
+      "frontier-models-2026",
+      "omni-models"
+    ],
+    "tools": [],
+    "logo": "openai.svg"
+  },
+  {
+    "date": "2026-12-08",
+    "kind": "model",
+    "title": "Meta releases Muse Ember 1.1",
+    "summary": "A small model in the Muse family.",
+    "why": "Small models keep taking over routine work.",
+    "status": "announced",
+    "sources": [
+      "https://research.meta.ai/blog/muse-ember-1-1"
+    ],
+    "topics": [
+      "small-models"
+    ],
+    "tools": [],
+    "logo": "meta.svg"
+  },
+  {
+    "date": "2026-12-07",
+    "kind": "tool",
+    "title": "Chroma Cloud stops accepting writes",
+    "summary": "The hosted service is closing, and reads stop on 22 December. The open-source database continues.",
+    "why": "Anyone using the hosted version must move their data.",
+    "status": "announced",
+    "sources": [
+      "https://www.trychroma.com/pricing"
+    ],
+    "topics": [
+      "vector-databases"
+    ],
+    "tools": [
+      "chroma"
+    ],
+    "logo": "g-chroma-core.webp"
+  },
+  {
+    "date": "2026-12-04",
+    "kind": "model",
+    "title": "Alibaba releases Qwen4-35B-A3B with open weights",
+    "summary": "It combines linear and sparse attention with n-gram embeddings.",
+    "why": "New attention designs reach a size that small teams can run.",
+    "status": "announced",
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    ],
+    "topics": [
+      "chinese-labs",
+      "state-space-models"
+    ],
+    "tools": [],
+    "logo": "qwen.svg"
+  },
+  {
+    "date": "2026-12-01",
+    "kind": "model",
+    "title": "Amazon releases Ergo",
+    "summary": "Open weights with restrictions on use.",
+    "why": "Another large company joins the open-weight field.",
+    "status": "announced",
+    "sources": [
+      "https://www.aboutamazon.com/amazon-ergo"
+    ],
+    "topics": [
+      "open-weight-movement"
+    ],
+    "tools": [],
+    "logo": "aws.svg"
+  },
+  {
+    "date": "2026-11-30",
+    "kind": "tool",
+    "title": "Shutdown date for OpenAI Agent Builder and hosted Evals",
+    "summary": "OpenAI listed this date and points to the Agents SDK, Workspace Agents and Promptfoo.",
+    "why": "Flows built there have to be moved.",
+    "status": "announced",
+    "sources": [
+      "https://developers.openai.com/api/docs/deprecations"
+    ],
+    "topics": [
+      "visual-agent-builders",
+      "llmops"
+    ],
+    "tools": [
+      "openai-agent-builder",
+      "openai-evals"
+    ],
+    "logo": "openai.svg"
+  },
+  {
+    "date": "2026-11-26",
+    "kind": "tool",
+    "title": "Marqo ends its open-source search engine",
+    "summary": "The repository is archived, and the company now sells product search.",
+    "why": "Users of the open version need a replacement.",
+    "status": "announced",
+    "sources": [
+      "https://github.com/marqo-ai/marqo"
+    ],
+    "topics": [
+      "vector-databases"
+    ],
+    "tools": [
+      "marqo"
+    ],
+    "logo": "g-marqo-ai.webp"
+  },
+  {
+    "date": "2026-11-23",
+    "kind": "model",
+    "title": "Z.ai releases GLM-5.4",
+    "summary": "Available through the API. GLM-5.3 has open weights.",
+    "why": "Another agent-focused model from China.",
+    "status": "announced",
+    "sources": [
+      "https://z.ai/blog/glm-5.4"
+    ],
+    "topics": [
+      "chinese-labs"
+    ],
+    "tools": [],
+    "logo": "zai.svg"
+  },
+  {
+    "date": "2026-11-09",
+    "kind": "model",
+    "title": "Anthropic releases Claude Fable 5.2 and Mythos 5.2",
+    "summary": "One underlying model in two versions. Mythos is only for vetted organisations.",
+    "why": "Tiered access is becoming a normal way to release strong models.",
+    "status": "announced",
+    "sources": [
+      "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    ],
+    "topics": [
+      "frontier-models-2026",
+      "ai-safety"
+    ],
+    "tools": [],
+    "logo": "anthropic.svg"
+  },
+  {
+    "date": "2026-11-05",
+    "kind": "model",
+    "title": "Thinking Machines releases Inkling 2 Small",
+    "summary": "Open weights: 594 billion parameters in total, 17 billion active.",
+    "why": "Very sparse models lower the cost of use.",
+    "status": "announced",
+    "sources": [
+      "https://thinkingmachines.ai/news/inkling-2-small/"
+    ],
+    "topics": [
+      "mixture-of-experts"
+    ],
+    "tools": [],
+    "logo": "g-thinking-machines-lab.webp"
+  },
+  {
+    "date": "2026-10-23",
+    "kind": "model",
+    "title": "Moonshot releases Kimi K3.1 Pro",
+    "summary": "Open weights under a custom licence: 2.8 trillion parameters, 104 billion active.",
+    "why": "The largest open-weight family receives an update.",
+    "status": "announced",
+    "sources": [
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+    ],
+    "topics": [
+      "chinese-labs",
+      "mixture-of-experts"
+    ],
+    "tools": [],
+    "logo": "moonshot.svg"
+  },
+  {
+    "date": "2026-10-17",
+    "kind": "model",
+    "title": "DeepSeek updates V4.1 Flash",
+    "summary": "Open weights under the MIT licence.",
+    "why": "A permissive licence on a strong model.",
+    "status": "announced",
+    "sources": [
+      "https://api-docs.deepseek.com/news/news261017"
+    ],
+    "topics": [
+      "chinese-labs"
+    ],
+    "tools": [],
+    "logo": "deepseek.svg"
+  },
+  {
+    "date": "2026-10-15",
+    "kind": "model",
+    "title": "Meta releases Muse Spark Open",
+    "summary": "Open weights: 816 billion parameters, 42 billion active, with a million tokens of context.",
+    "why": "Meta returns to open weights under a new name.",
+    "status": "announced",
+    "sources": [
+      "https://research.meta.ai/blog/muse-spark-open"
+    ],
+    "topics": [
+      "open-weight-movement"
+    ],
+    "tools": [],
+    "logo": "meta.svg"
+  },
+  {
+    "date": "2026-10-15",
+    "kind": "tool",
+    "title": "Chainlit is archived",
+    "summary": "The repository of the chat interface toolkit is now read-only.",
+    "why": "Choose a maintained interface kit for new work.",
+    "status": "independent",
+    "sources": [
+      "https://github.com/Chainlit/chainlit"
+    ],
+    "topics": [
+      "chat-interfaces"
+    ],
+    "tools": [
+      "chainlit"
+    ],
+    "logo": "g-chainlit.webp"
+  },
+  {
+    "date": "2026-10-13",
+    "kind": "model",
+    "title": "Google releases Gemini 4 Argon",
+    "summary": "The model card confirms a sparse mixture-of-experts Transformer but gives no size.",
+    "why": "A rare architectural detail from a closed lab.",
+    "status": "announced",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-4-argon/"
+    ],
+    "topics": [
+      "frontier-models-2026",
+      "mixture-of-experts"
+    ],
+    "tools": [],
+    "logo": "google.svg"
+  },
+  {
+    "date": "2026-10-06",
+    "kind": "model",
+    "title": "Mistral releases Mistral Large 4",
+    "summary": "Open weights with restrictions: about 1 trillion parameters, 52 billion active.",
+    "why": "Europe's largest open-weight model so far.",
+    "status": "announced",
+    "sources": [
+      "https://mistral.ai/news/mistral-large-4/"
+    ],
+    "topics": [
+      "open-weight-movement"
+    ],
+    "tools": [],
+    "logo": "mistral.svg"
+  },
+  {
+    "date": "2026-09-30",
+    "kind": "tool",
+    "title": "Weights & Biases moves into CoreWeave Forge",
+    "summary": "The tracking product becomes part of a larger training platform.",
+    "why": "Tools for experiments and the machines behind them are merging.",
+    "status": "announced",
+    "sources": [
+      "https://coreweave.com/news/coreweave-forge-launches-turning-the-ai-loop-production-run-into-a-better-model-and-agent"
+    ],
+    "topics": [
+      "mlops"
+    ],
+    "tools": [
+      "weights-and-biases"
+    ],
+    "logo": "wandb.svg"
+  },
+  {
+    "date": "2026-09-21",
+    "kind": "model",
+    "title": "xAI releases Grok 4.7",
+    "summary": "Available through the API.",
+    "why": "Another update in the race among closed models.",
+    "status": "announced",
+    "sources": [
+      "https://x.ai/news/grok-4-7"
+    ],
+    "topics": [
+      "frontier-models-2026"
+    ],
+    "tools": [],
+    "logo": "xai.svg"
+  },
+  {
+    "date": "2026-09-03",
+    "kind": "tool",
+    "title": "NVIDIA agrees to acquire Hugging Face",
+    "summary": "We found no confirmation that the deal has closed.",
+    "why": "The main library of open models would belong to the main maker of AI chips.",
+    "status": "announced",
+    "sources": [
+      "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"
+    ],
+    "topics": [
+      "ai-landscape",
+      "model-hubs-formats"
+    ],
+    "tools": [
+      "hugging-face"
+    ],
+    "logo": "huggingface.svg"
+  },
+  {
+    "date": "2026-08-26",
+    "kind": "protocol",
+    "title": "OpenAI's Assistants API shuts down",
+    "summary": "The Responses API takes its place.",
+    "why": "Older tutorials and libraries stop working.",
+    "status": "announced",
+    "sources": [
+      "https://developers.openai.com/api/docs/deprecations"
+    ],
+    "topics": [
+      "using-an-llm-api"
+    ],
+    "tools": [
+      "openai-responses"
+    ],
+    "logo": "openai.svg"
+  },
+  {
+    "date": "2026-08-19",
+    "kind": "tool",
+    "title": "Stripe agrees to acquire OpenRouter",
+    "summary": "We found no confirmation that the deal has closed.",
+    "why": "Payments and access to models move closer together.",
+    "status": "announced",
+    "sources": [
+      "https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter"
+    ],
+    "topics": [
+      "model-gateways"
+    ],
+    "tools": [
+      "openrouter"
+    ],
+    "logo": "openrouter.svg"
+  },
+  {
+    "date": "2026-08-14",
+    "kind": "tool",
+    "title": "SpaceX completes its purchase of Cursor",
+    "summary": "The coding editor has a new owner.",
+    "why": "Independent coding tools are becoming rarer.",
+    "status": "independent",
+    "sources": [
+      "https://www.verdict.co.uk/spacex-closes-acquisition-cursor/"
+    ],
+    "topics": [
+      "coding-agents",
+      "ai-landscape"
+    ],
+    "tools": [
+      "cursor"
+    ],
+    "logo": "cursor.svg"
+  },
+  {
+    "date": "2026-08",
+    "kind": "tool",
+    "title": "Flowise is archived",
+    "summary": "Its owner, Workday, wound the project down.",
+    "why": "A popular visual builder is no longer maintained.",
+    "status": "announced",
+    "sources": [
+      "https://github.com/FlowiseAI/Flowise/discussions/6727"
+    ],
+    "topics": [
+      "visual-agent-builders"
+    ],
+    "tools": [
+      "flowise"
+    ],
+    "logo": "g-flowiseai.webp"
+  },
+  {
+    "date": "2026-07-30",
+    "kind": "tool",
+    "title": "Tricentis acquires Tabnine",
+    "summary": "The testing company will use its code understanding for testing agents.",
+    "why": "Another independent coding assistant joins a larger company.",
+    "status": "announced",
+    "sources": [
+      "https://www.tricentis.com/news/tricentis-acquires-tabnine"
+    ],
+    "topics": [
+      "coding-agents"
+    ],
+    "tools": [
+      "tabnine"
+    ],
+    "logo": "w-tabnine-com.webp"
+  },
+  {
+    "date": "2026-07-30",
+    "kind": "tool",
+    "title": "GitHub Models is retired",
+    "summary": "The free service for trying models has ended.",
+    "why": "Prototypes need another provider.",
+    "status": "announced",
+    "sources": [
+      "https://docs.github.com/en/github-models"
+    ],
+    "topics": [
+      "model-hubs-formats"
+    ],
+    "tools": [
+      "github-models"
+    ],
+    "logo": "github.svg"
+  },
+  {
+    "date": "2026-07-28",
+    "kind": "protocol",
+    "title": "MCP becomes stateless",
+    "summary": "The new revision removes the start-up handshake and the session id, and adds a way to ask a server what it offers.",
+    "why": "Servers are easier to run at scale, and older clients need an update.",
+    "status": "announced",
+    "sources": [
+      "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+    ],
+    "topics": [
+      "mcp"
+    ],
+    "tools": [
+      "mcp"
+    ],
+    "logo": "mcp.svg"
+  },
+  {
+    "date": "2026-07-27",
+    "kind": "policy",
+    "title": "The EU postpones duties for high-risk AI",
+    "summary": "Regulation (EU) 2026/1744 moves them to 2027 and 2028. These sources are law-firm summaries.",
+    "why": "Companies gain time, but rules for general-purpose models still apply.",
+    "status": "independent",
+    "sources": [
+      "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act",
+      "https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published"
+    ],
+    "topics": [
+      "ai-policy"
+    ],
+    "tools": [],
+    "logo": null
+  },
+  {
+    "date": "2026-07",
+    "kind": "tool",
+    "title": "xAI becomes SpaceXAI",
+    "summary": "The name follows its merger into SpaceX in February.",
+    "why": "Older articles and documentation use the former name.",
+    "status": "independent",
+    "sources": [
+      "https://www.engadget.com/2209300/xai-now-officially-spacexai/"
+    ],
+    "topics": [
+      "ai-landscape"
+    ],
+    "tools": [
+      "grok",
+      "xai-api"
+    ],
+    "logo": "grok.svg"
+  },
+  {
+    "date": "2026-06-18",
+    "kind": "tool",
+    "title": "Free access moves from Gemini CLI to Antigravity CLI",
+    "summary": "The change covers free and Google AI plan users.",
+    "why": "Scripts that call the older tool need a change.",
+    "status": "announced",
+    "sources": [
+      "https://github.com/google-gemini/gemini-cli"
+    ],
+    "topics": [
+      "coding-agents"
+    ],
+    "tools": [
+      "gemini-cli",
+      "antigravity"
+    ],
+    "logo": "geminicli.svg"
+  },
+  {
+    "date": "2026-06",
+    "kind": "tool",
+    "title": "Daytona closes its core",
+    "summary": "Development moved to a private codebase. The last open version stays available.",
+    "why": "Open-source status can change after you adopt a tool.",
+    "status": "announced",
+    "sources": [
+      "https://github.com/daytonaio/daytona"
+    ],
+    "topics": [
+      "agent-sandboxes"
+    ],
+    "tools": [
+      "daytona"
+    ],
+    "logo": "g-daytonaio.webp"
+  },
+  {
+    "date": "2026-05-15",
+    "kind": "tool",
+    "title": "Roo Code shuts down",
+    "summary": "The extension ended and its repository was archived. It points to Cline and a community fork.",
+    "why": "A popular open coding agent needs a replacement.",
+    "status": "announced",
+    "sources": [
+      "https://github.com/RooCodeInc/Roo-Code"
+    ],
+    "topics": [
+      "coding-agents"
+    ],
+    "tools": [
+      "roo-code"
+    ],
+    "logo": "roocode.svg"
+  },
+  {
+    "date": "2026-05",
+    "kind": "tool",
+    "title": "Palo Alto Networks completes its purchase of Portkey",
+    "summary": "The model gateway joins a security company.",
+    "why": "Gateways are now seen as a security product.",
+    "status": "independent",
+    "sources": [
+      "https://thenewstack.io/palo-alto-portkey-ai-gateway/"
+    ],
+    "topics": [
+      "model-gateways"
+    ],
+    "tools": [
+      "portkey"
+    ],
+    "logo": "g-portkey-ai.webp"
+  },
+  {
+    "date": "2026-03-29",
+    "kind": "tool",
+    "title": "Vanna is archived",
+    "summary": "The text-to-SQL library's repository is read-only.",
+    "why": "New projects should pick a maintained option.",
+    "status": "independent",
+    "sources": [
+      "https://github.com/vanna-ai/vanna"
+    ],
+    "topics": [
+      "text-to-sql"
+    ],
+    "tools": [
+      "vanna"
+    ],
+    "logo": "g-vanna-ai.webp"
+  },
+  {
+    "date": "2026-03-24",
+    "kind": "tool",
+    "title": "Malicious LiteLLM versions reach PyPI",
+    "summary": "Versions 1.82.7 and 1.82.8 contained harmful code. The maintainers published an account.",
+    "why": "A gateway holds every key, so pin versions and verify packages.",
+    "status": "announced",
+    "sources": [
+      "https://docs.litellm.ai/blog/security-update-march-2026"
+    ],
+    "topics": [
+      "model-gateways",
+      "agent-security"
+    ],
+    "tools": [
+      "litellm"
+    ],
+    "logo": "g-berriai.webp"
+  },
+  {
+    "date": "2026-03",
+    "kind": "tool",
+    "title": "neptune.ai shuts down its hosted service",
+    "summary": "It follows the agreement with OpenAI announced in December 2025.",
+    "why": "Teams had to export their experiment records.",
+    "status": "announced",
+    "sources": [
+      "https://docs.neptune.ai/transition_hub"
+    ],
+    "topics": [
+      "mlops"
+    ],
+    "tools": [
+      "neptune-ai"
+    ],
+    "logo": null
+  },
+  {
+    "date": "2026-02-03",
+    "kind": "policy",
+    "title": "International AI Safety Report 2026",
+    "summary": "Over 100 experts, backed by more than 30 countries, review the evidence on risks.",
+    "why": "The most neutral starting point for the subject.",
+    "status": "independent",
+    "sources": [
+      "https://internationalaisafetyreport.org/"
+    ],
+    "topics": [
+      "ai-safety"
+    ],
+    "tools": [],
+    "logo": null
+  },
+  {
+    "date": "2026-01",
+    "kind": "tool",
+    "title": "ClickHouse acquires Langfuse",
+    "summary": "The tracing tool stays open source.",
+    "why": "Observability moves closer to the database.",
+    "status": "announced",
+    "sources": [
+      "https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability"
+    ],
+    "topics": [
+      "llm-observability"
+    ],
+    "tools": [
+      "langfuse"
+    ],
+    "logo": "langfuse.svg"
+  }
+]
