@@ -23,6 +23,7 @@ export interface TopicBody {
   id: string;
   plain: string;
   how: string;
+  /** Empty when there is nothing to derive. */
   maths: string;
   wrong: { claim: string; answer: string };
   minutes: Record<Depth, number>;

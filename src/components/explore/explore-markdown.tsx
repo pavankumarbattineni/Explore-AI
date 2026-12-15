@@ -8,6 +8,7 @@ import { CodeBlock } from "@/components/shared/code-block";
 import { eras, paperById } from "@/lib/explore/content";
 import { Core } from "./core";
 import { Interactive } from "./interactive";
+import { Bars, Steps } from "./simple-figures";
 import { ModelLink, ToolLink, TopicLink } from "./links";
 
 const OWN_LINK = /^(topic|tool|model|paper|cite):(.+)$/;
@@ -51,6 +52,8 @@ const components: Components = {
     const text = code.children.map((child) => ("value" in child ? child.value : "")).join("").trim();
     if (language === "figure" && text === "eras") return <div className="explore-wide max-w-3xl"><Core eras={eras} /></div>;
     if (language === "lab" || language === "figure") return <div className="explore-wide"><Interactive id={text} /></div>;
+    if (language === "steps") return <div className="explore-wide"><Steps text={text} /></div>;
+    if (language === "bars") return <div className="explore-wide"><Bars text={text} /></div>;
     return <div className="not-prose"><CodeBlock language={language} code={text} /></div>;
   },
 };

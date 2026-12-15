@@ -14,7 +14,7 @@ export function TopicPage({ topic, body }: { topic: Topic; body: TopicBody }) {
   const tools = toolsForTopic(topic.id, 12);
   const cited = new Set(body.cites);
   const further = topic.papers.filter((id) => !cited.has(id));
-  const sections: Record<Depth, React.ReactNode> = { plain: prose(body.plain), how: prose(body.how), maths: prose(body.maths) };
+  const sections: Partial<Record<Depth, React.ReactNode>> = { plain: prose(body.plain), how: prose(body.how), ...(body.maths && { maths: prose(body.maths) }) };
 
   return (
     <article>

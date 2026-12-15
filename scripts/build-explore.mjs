@@ -4,7 +4,10 @@
  * reference resolves, every formula compiles, every logo file exists.
  * Runs before dev and before every build: node scripts/build-explore.mjs
  *
- * A topic file has four parts: "# plain", "# how", "# maths" and "# wrong".
+ * A topic file has the parts "# plain", "# how", "# wrong" and, where there is
+ * something to derive, "# maths". Two fenced blocks draw simple figures from
+ * text: "steps" (one "Name: what happens" per line) and "bars" ("Name: number
+ * unit", after an optional "title:" line).
  * Inline links use ids: [LangGraph](tool:langgraph), also topic:, model:,
  * paper: and term:. "[^2307.03172]" cites a paper by its id in papers.json.
  */
@@ -126,11 +129,13 @@ for (const file of readdirSync(join(content, "topics"))) {
     if (heading) parts[(part = heading[1])] = "";
     else if (part) parts[part] += line + "\n";
   }
-  for (const name of ["plain", "how", "maths", "wrong"]) if (!parts[name]?.trim()) errors.push(`${id}: no "# ${name}"`);
+  for (const name of ["plain", "how", "wrong"]) if (!parts[name]?.trim()) errors.push(`${id}: no "# ${name}"`);
   for (const [, kind, name] of source.matchAll(/```(lab|figure)\n([\w-]+)\n```/g)) {
     if (!(kind === "lab" ? LABS : FIGURES).has(name)) errors.push(`${id}: unknown ${kind} "${name}"`);
   }
-  if (!/```(lab|figure)\n/.test(parts.how ?? "")) errors.push(`${id}: needs a lab or a figure`);
+  if (!/```(lab|figure|steps|bars)\n|^\|/m.test(parts.how ?? "")) errors.push(`${id}: needs a lab, a figure or a table`);
+  for (const [, kind, text] of source.matchAll(/```(steps|bars)\n([\s\S]*?)\n```/g))
+    for (const line of text.split("\n")) if (!(kind === "steps" ? /^[^:]+: \S/ : /^title: \S|^[^:]+: [\d.,]+( \S|%|$)/).test(line)) errors.push(`${id}: cannot read "${line}" in ${kind}`);
   if (/\$/.test((parts.plain ?? "").replace(/\\\$/g, ""))) errors.push(`${id}: formula in plain words`);
   const cites = [];
   const compiled = Object.fromEntries(Object.entries(parts).map(([name, text]) => [name, compile(id, text.trim(), cites)]));
@@ -141,9 +146,9 @@ for (const file of readdirSync(join(content, "topics"))) {
       id,
       plain: compiled.plain,
       how: compiled.how,
-      maths: compiled.maths,
+      maths: compiled.maths ?? "",
       wrong: { claim: claim.replace(/^> /, ""), answer: answer.join("\n\n") },
-      minutes: { plain: minutes(parts.plain), how: minutes(parts.how), maths: minutes(parts.maths) },
+      minutes: { plain: minutes(parts.plain), how: minutes(parts.how), maths: parts.maths ? minutes(parts.maths) : 0 },
       cites,
     }),
   );

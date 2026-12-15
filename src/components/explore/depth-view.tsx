@@ -8,7 +8,8 @@ import type { Depth } from "@/lib/explore/types";
 import { cn } from "@/lib/utils";
 import { pressure, stratum } from "./strata";
 
-const DEPTHS = ["plain", "how", "maths"] as const satisfies readonly Depth[];
+const ALL_DEPTHS = ["plain", "how", "maths"] as const satisfies readonly Depth[];
+const WITHOUT_MATHS: readonly Depth[] = ["plain", "how"];
 const INFO: Record<Depth, { label: string; layer: number; ground: string }> = {
   plain: { label: "Plain words", layer: 1, ground: "" },
   how: { label: "How it works", layer: 4, ground: "bg-surface-raised/45" },
@@ -18,22 +19,24 @@ const INFO: Record<Depth, { label: string; layer: number; ground: string }> = {
 interface DepthViewProps {
   minutes: Record<Depth, number>;
   /** Each depth's text, already rendered on the server. */
-  sections: Record<Depth, React.ReactNode>;
+  sections: Partial<Record<Depth, React.ReactNode>>;
 }
 
 /**
- * A topic as a descent: three sections, each deeper than the last. The gauge
+ * A topic as a descent: up to three sections, each deeper than the last. The gauge
  * shows how far down you are; whatever lies below the depth you chose stays
  * folded, and opens by itself when the browser finds text in it.
  */
 export function DepthView({ minutes, sections }: DepthViewProps) {
-  const [depth, setDepth] = useQueryState("depth", parseAsStringLiteral(DEPTHS).withDefault("how"));
-  const reached = DEPTHS.indexOf(depth);
+  const [depth, setDepth] = useQueryState("depth", parseAsStringLiteral(ALL_DEPTHS).withDefault("how"));
+  // Not every topic has maths: an address that asks for it opens what there is.
+  const depths: readonly Depth[] = sections.maths ? ALL_DEPTHS : WITHOUT_MATHS;
+  const reached = Math.min(ALL_DEPTHS.indexOf(depth), depths.length - 1);
   const refs = useRef<Partial<Record<Depth, HTMLElement | null>>>({});
   const marker = useRef<HTMLSpanElement>(null);
 
   const goTo = (target: Depth) => {
-    if (DEPTHS.indexOf(target) > reached) void setDepth(target);
+    if (depths.indexOf(target) > reached) void setDepth(target);
     // After React has unfolded the section.
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
@@ -46,7 +49,7 @@ export function DepthView({ minutes, sections }: DepthViewProps) {
 
   // A folded section can still be found with the browser's own search.
   useEffect(() => {
-    const cleanups = DEPTHS.slice(reached + 1).map((id) => {
+    const cleanups = depths.slice(reached + 1).map((id) => {
       const body = refs.current[id]?.querySelector<HTMLElement>("[data-body]");
       if (!body) return () => {};
       body.setAttribute("hidden", "until-found");
@@ -55,7 +58,7 @@ export function DepthView({ minutes, sections }: DepthViewProps) {
       return () => body.removeEventListener("beforematch", open);
     });
     return () => cleanups.forEach((cleanup) => cleanup());
-  }, [reached, setDepth]);
+  }, [depths, reached, setDepth]);
 
   // The marker moves with the page; no render needed.
   useEffect(() => {
@@ -64,11 +67,11 @@ export function DepthView({ minutes, sections }: DepthViewProps) {
     const update = () => {
       const line = scroller.getBoundingClientRect().top + scroller.clientHeight * 0.4;
       let at = 0;
-      DEPTHS.forEach((id, i) => {
+      depths.forEach((id, i) => {
         const box = refs.current[id]?.getBoundingClientRect();
         if (box && box.top <= line) at = i + Math.min(1, (line - box.top) / box.height);
       });
-      marker.current?.style.setProperty("top", `${Math.min(at / DEPTHS.length, 1) * 100}%`);
+      marker.current?.style.setProperty("top", `${Math.min(at / depths.length, 1) * 100}%`);
     };
     update();
     scroller.addEventListener("scroll", update, { passive: true });
@@ -78,7 +81,7 @@ export function DepthView({ minutes, sections }: DepthViewProps) {
       scroller.removeEventListener("scroll", update);
       resize.disconnect();
     };
-  }, [reached]);
+  }, [depths, reached]);
 
   return (
     <div className="relative">
@@ -86,7 +89,7 @@ export function DepthView({ minutes, sections }: DepthViewProps) {
         <div className="@4xl:sticky @4xl:top-24 @4xl:pt-12">
           <div className="relative">
             <ol className="flex overflow-hidden @4xl:flex-col @4xl:rounded-lg @4xl:ring-1 @4xl:ring-white/20">
-              {DEPTHS.map((id) => (
+              {depths.map((id) => (
                 <li key={id} className="flex-1">
                   <button
                     type="button"
@@ -104,9 +107,9 @@ export function DepthView({ minutes, sections }: DepthViewProps) {
           </div>
         </div>
       </nav>
-      {DEPTHS.map((id, i) => {
+      {depths.map((id, i) => {
         const open = i <= reached;
-        const next = i === reached ? DEPTHS[i + 1] : undefined;
+        const next = i === reached ? depths[i + 1] : undefined;
         return (
           <section key={id} ref={(node) => { refs.current[id] = node; }} aria-labelledby={`depth-${id}`} className={cn("@container/depth scroll-mt-28 @4xl:scroll-mt-12", open && INFO[id].ground)}>
             <div data-body hidden={!open} className="px-4 py-12 @4xl:pr-6 @4xl:pl-62 @5xl:pl-70">

@@ -7,7 +7,7 @@ import { Logo } from "@/components/explore/logo";
 import { TextLink } from "@/components/explore/parts";
 import { pressure, stratum } from "@/components/explore/strata";
 import { TokenDescent } from "@/components/explore/token-descent";
-import { categoryById, eras, layers, toolById, tools, topicById, topics, updates, writtenTopics } from "@/lib/explore/content";
+import { categoryById, eras, layers, toolById, tools, topicById, updates, writtenTopics } from "@/lib/explore/content";
 import { formatDay } from "@/lib/explore/format";
 
 /** Topics outside the seven steps of "Follow one token". */
@@ -84,7 +84,7 @@ export function ExploreHomePage() {
           })}
         </ul>
         <p className="mt-4 text-[0.9375rem] text-white/85">
-          {writtenTopics.length} topics are written so far. <TextLink href="/explore/topics">See all {topics.length} we plan to cover</TextLink>
+          <TextLink href="/explore/topics">See all {writtenTopics.length} topics</TextLink>
         </p>
       </section>
 
