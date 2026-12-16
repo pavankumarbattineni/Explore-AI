@@ -28,8 +28,8 @@ the techniques and tools people use now, and what is coming next. Open to everyo
 - **Learning paths**: 15 ordered routes through the topics; progress stays on the reader's own device.
 - **Models**: 3,800 on record, 146 of them with a profile; compare up to four, see what each was built on, or download the list as CSV.
 - **Assistants**: what ChatGPT, Claude, Gemini and five others can do, side by side, with sources.
-- **Tools**: 727, from applications down to chips.
-- **Papers, timeline, glossary and what's new**: 535 papers, 70 milestones, 266 terms and the latest changes.
+- **Tools**: 764, from applications down to chips.
+- **Papers, timeline, glossary and what's new**: 721 papers, 75 milestones, 292 terms and the latest changes.
 - **Search**: everything above from one box (Ctrl K).
 
 ## Run it

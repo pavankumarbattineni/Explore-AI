@@ -45,7 +45,7 @@ A typical strong system around 2016 joined word vectors, an [LSTM](topic:lstm-gr
 A good compromise: let a large model label a few thousand examples, check them, and train a small model on those. That is a form of [distillation](topic:distillation).
 
 ### Tools
-[spaCy](tool:spacy) is fast and made for real use. [NLTK](tool:nltk) is good for learning. [Stanza](tool:stanza) covers many languages, [Flair](tool:flair) labels sequences and [Gensim](tool:gensim) does topics.
+[spaCy](tool:spacy) is fast and made for real use. [NLTK](tool:nltk) is good for learning. [Stanza](tool:stanza) covers many languages, [Flair](tool:flair) labels sequences and [Gensim](tool:gensim) does topics, though it now gets only bug fixes.
 # maths
 **TF-IDF.** For term $t$ in document $d$, with $N$ documents of which $\text{df}(t)$ contain the term:
 

@@ -22,7 +22,7 @@ Present: A change with an explanation, for review.
 |---|---|---|
 | **Completing** | [GitHub Copilot](tool:github-copilot), [Tabnine](tool:tabnine) | While typing |
 | **In the editor** | [Grok Build](tool:cursor) (called Cursor until November 2026), [Cline](tool:cline), [Devin Desktop](tool:windsurf) (formerly Windsurf), [Antigravity](tool:antigravity), [Continue](tool:continue) | Working together |
-| **In the terminal** | [Claude Code](tool:claude-code), [Codex](tool:codex), [OpenCode](tool:opencode), [Gemini CLI](tool:gemini-cli) (for companies; private users get Antigravity CLI), [Aider](tool:aider) | Larger jobs, automation |
+| **In the terminal** | [Claude Code](tool:claude-code), [Codex](tool:codex), [OpenCode](tool:opencode), [Gemini CLI](tool:gemini-cli) (for companies; private users get Antigravity CLI), [Aider](tool:aider), [Pi](tool:pi) | Larger jobs, automation |
 | **In the cloud** | [Devin](tool:devin), [OpenHands](tool:openhands), and others | Several at once, returns a change |
 | **App from a description** | [Lovable](tool:lovable), [Bolt](tool:bolt), [v0](tool:v0), [Replit](tool:replit) | Prototypes |
 | **Reviewing** | [CodeRabbit](tool:coderabbit), [Greptile](tool:greptile) | A second pair of eyes |

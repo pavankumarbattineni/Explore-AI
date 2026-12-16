@@ -56,7 +56,7 @@ Model cards were proposed in 2018 as a short package leaflet for models[^1810.03
 | **What's missing?** | Often the most important information |
 
 ### Where to begin?
-Read a *survey* or a good explanation first, then the original. Annotated papers with code, such as [these](tool:annotated-papers), show every formula next to its line. Keep a list: claim, evidence, my doubt. And have an AI explain it to you, but check figures against the original.
+Read a *survey* or a good explanation first, then the original. Annotated papers with code, such as [these](tool:annotated-papers), show every formula next to its line. [Semantic Scholar](tool:semantic-scholar) finds what cites a paper, [alphaXiv](tool:alphaxiv) has discussions beside it, and [Elicit](tool:elicit) and [Consensus](tool:consensus) search many at once. Keep a list: claim, evidence, my doubt. And have an AI explain it to you, but check figures against the original.
 # maths
 **Relative or absolute?** "20% better" can mean:
 

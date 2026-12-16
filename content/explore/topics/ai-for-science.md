@@ -26,7 +26,9 @@ It doesn't replace research. It answers the question "What should we try *first*
 | **Medicine** | Reading scans, selecting trial participants |
 | **[Mathematics](topic:ai-for-maths)** | Proofs and better algorithms |
 
-Since March 2026 the free AlphaFold database also holds [millions of protein *pairs*](https://www.embl.org/news/science-technology/first-complexes-alphafold-database/), because proteins seldom work alone. Only a small part of them counts as highly reliable.
+To work with them yourself, [AlphaFold 3](tool:alphafold-server) has a free server for non-commercial use. [Boltz](tool:boltz) and [OpenFold 3](tool:openfold) are open alternatives, [RDKit](tool:rdkit) handles molecules in code and [MONAI](tool:monai) medical images.
+
+Since March 2026 the free [AlphaFold database](tool:alphafold-database) also holds [millions of protein *pairs*](https://www.embl.org/news/science-technology/first-complexes-alphafold-database/), because proteins seldom work alone. Only a small part of them counts as highly reliable.
 ### The techniques
 **[Graph networks](topic:graph-neural-networks)** for molecules and weather grids. **[Diffusion](topic:diffusion)** for shapes. **Built-in symmetry:** a molecule stays the same when you turn it. **Physics in the loss:** a solution that violates an equation is punished. **Fast substitutes** for slow simulations. **Active learning:** which experiment teaches me the most?
 

@@ -33,6 +33,8 @@ The first version managed 1,000 rows. These models have grown fast, and as of De
 
 A series is usually split into **trend**, **season** and **what is left**. The first Chronos turned scaled values into tokens and continued them like text. TimesFM worked on patches, short blocks of values, and that has become the usual way.
 
+To try them: [StatsForecast](tool:statsforecast) for the classic methods, [NeuralForecast](tool:neuralforecast) for trained networks, and [Darts](tool:darts) or [sktime](tool:sktime) for both behind one interface. [Prophet](tool:prophet), [Chronos](tool:chronos-forecasting) and [TimesFM](tool:timesfm) have packages of their own.
+
 Early versions saw one series at a time. Newer ones also read *related* series and things you know in advance, such as holidays or a weather forecast. [Chronos-2](model:chronos-2) does so[^2510.15821], as do Google's [TimesFM-3](model:timesfm-3) of August 2026 and Mistral's [Timestral](model:timestral-209m) of October. Each of the three claimed the lead on public tests when it appeared. Licences differ: Chronos-2 is free for any use, Timestral only for companies with less than 20 million dollars of revenue a month, and downloaded TimesFM-3 weights are [not for commercial use](https://github.com/google-research/timesfm) at all.
 
 How much better are they really? A study of December 2026 compared 17 methods on thousands of weekly sales series that none of them could have seen. At four weeks ahead Chronos-2, TimesFM-2.5, the classic AutoARIMA and a small trained network were too close to separate. The cost differed a thousandfold, and here the pretrained Chronos-2 was the *cheapest*[^2612.08361].

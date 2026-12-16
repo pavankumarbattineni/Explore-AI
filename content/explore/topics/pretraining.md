@@ -44,7 +44,7 @@ DeepSeek has published the settings of V4.1-Flash[^2609.19969]. It read 45 trill
 **Spikes** in the loss: go back to a checkpoint, skip the bad batch, limit the size of gradients. **Plateaus:** often a problem in the data. **Slow divergence:** usually [precision](topic:low-precision-training) or normalisation. Teams keep a logbook, and some have published theirs.
 
 ### How to try it yourself
-[nanoGPT](tool:nanogpt) and [nanochat](tool:nanochat) train a small model for the price of a dinner or a short trip. [LitGPT](tool:litgpt), [TorchTitan](tool:torchtitan) and [MaxText](tool:maxtext) go up to large ones.
+[nanochat](tool:nanochat), the successor to [nanoGPT](tool:nanogpt), trains a small chat model from start to finish for the price of a short trip. [LitGPT](tool:litgpt), [TorchTitan](tool:torchtitan) and [MaxText](tool:maxtext) go up to large ones.
 # maths
 **The goal.** The average surprise per token over a text $x_1\dots x_T$:
 

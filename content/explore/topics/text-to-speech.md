@@ -41,7 +41,7 @@ Many places have laws on this, see [deepfakes](topic:deepfakes). For deception t
 ### Tools
 | | |
 |---|---|
-| **Small, on your own computer** | [Piper](tool:piper), [sherpa-onnx](tool:sherpa-onnx) |
+| **Small, on your own computer** | [Piper](tool:piper), [Kokoro](tool:kokoro-tts), [sherpa-onnx](tool:sherpa-onnx) |
 | **Open with cloning** | [CosyVoice](tool:cosyvoice), [GPT-SoVITS](tool:gpt-sovits), [IndexTTS](tool:index-tts), [VoxCPM](tool:voxcpm), [Qwen3-TTS](model:qwen3-tts-1.7b). Check each licence |
 | **As a service** | [ElevenLabs](tool:elevenlabs), [Cartesia](tool:cartesia), [Deepgram](tool:deepgram) |
 | **Training** | [NeMo](tool:nemo) |

@@ -702,7 +702,7 @@
     },
     {
       "id": "clip",
-      "date": "2021-02",
+      "date": "2021-01",
       "datePrecision": "month",
       "era": "scale",
       "kind": "model",
@@ -778,7 +778,7 @@
     },
     {
       "id": "instructgpt",
-      "date": "2022-03",
+      "date": "2022-01",
       "datePrecision": "month",
       "era": "scale",
       "kind": "model",
@@ -998,12 +998,12 @@
     },
     {
       "id": "mixtral",
-      "date": "2024-01",
+      "date": "2023-12",
       "datePrecision": "month",
       "era": "open-weights",
       "kind": "model",
       "title": "Mixtral",
-      "what": "Mistral describes an open mixture-of-experts model.",
+      "what": "Mistral releases an open mixture-of-experts model.",
       "why": "Sparse models reach the open community.",
       "enabled": "The standard design of large open models",
       "threads": [
@@ -1034,7 +1034,7 @@
     },
     {
       "id": "gemini-15",
-      "date": "2024-03",
+      "date": "2024-02",
       "datePrecision": "month",
       "era": "open-weights",
       "kind": "model",
@@ -1105,6 +1105,22 @@
       "links": {
         "topic": "ai-for-science",
         "url": "https://www.nobelprize.org/prizes/physics/2024/summary/"
+      }
+    },
+    {
+      "id": "computer-use",
+      "date": "2024-10",
+      "datePrecision": "month",
+      "era": "open-weights",
+      "kind": "system",
+      "title": "A model works a computer",
+      "what": "Anthropic lets Claude 3.5 Sonnet look at a screen, move the pointer and type, as a public test.",
+      "why": "Programs without an interface for machines come within reach.",
+      "enabled": "Browser and desktop agents",
+      "links": {
+        "topic": "computer-use",
+        "model": "claude-3.5-sonnet",
+        "url": "https://www.anthropic.com/news/3-5-models-and-computer-use"
       }
     },
     {
@@ -1183,6 +1199,28 @@
       }
     },
     {
+      "id": "imo-gold",
+      "date": "2025-07",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "system",
+      "title": "Gold at the Mathematical Olympiad",
+      "what": "An advanced Gemini solves five of six problems within the time limit, in plain language, and the organisers mark it at gold level.",
+      "why": "General models reach a standard that had needed special proof systems a year before.",
+      "enabled": "Work on open problems in mathematics",
+      "threads": [
+        "reinforcement"
+      ],
+      "links": {
+        "topic": "ai-for-maths",
+        "url": "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+      },
+      "logo": {
+        "file": "deepmind.svg",
+        "name": "Google DeepMind"
+      }
+    },
+    {
       "id": "gpt-oss",
       "date": "2025-08",
       "datePrecision": "month",
@@ -1219,7 +1257,7 @@
     },
     {
       "id": "olmo-3",
-      "date": "2025-12",
+      "date": "2025-11",
       "datePrecision": "month",
       "era": "reasoning-and-agents",
       "kind": "model",
@@ -1232,6 +1270,21 @@
         "paper": "2512.13961",
         "topic": "fully-open-models",
         "model": "olmo-3"
+      }
+    },
+    {
+      "id": "agentic-ai-foundation",
+      "date": "2025-12",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "society",
+      "title": "Agent standards get a neutral home",
+      "what": "The Linux Foundation forms the Agentic AI Foundation. MCP, goose and AGENTS.md are its first projects.",
+      "why": "Competitors can build on standards that none of them owns.",
+      "enabled": "A2A joins in August 2026",
+      "links": {
+        "topic": "agent-protocols",
+        "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation"
       }
     },
     {
@@ -1329,6 +1382,22 @@
         "paper": "2609.19969",
         "topic": "cache-engineering",
         "model": "deepseek-v4.1-flash"
+      }
+    },
+    {
+      "id": "system-one",
+      "date": "2026-09",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "model",
+      "title": "Models that decide and do not write",
+      "what": "TypeSafe.ai releases Jev, which returns choices with probabilities and no text.",
+      "why": "Many tasks for a language model are really decisions, and these come faster this way.",
+      "enabled": "Decision interfaces at larger providers",
+      "links": {
+        "topic": "system-one-models",
+        "model": "jev",
+        "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
       }
     },
     {

@@ -47,7 +47,7 @@ Record: Cost, duration, result.
 | **With extensive management** | [Portkey](tool:portkey), [Kong](tool:kong-ai-gateway), [Cloudflare](tool:cloudflare-ai-gateway) |
 | **In Kubernetes** | [Agent Router](tool:envoy-ai-gateway) (called Envoy AI Gateway until September 2026), [agentgateway](tool:agentgateway), [Higress](tool:higress) |
 
-Owners change here too. Portkey has belonged to Palo Alto Networks since May 2026, and its open version has had no changes since then, as of December. Stripe agreed in August to buy OpenRouter.
+Owners change here too. Portkey has belonged to Palo Alto Networks since May 2026, and its open version has had no changes since then, as of December. Stripe agreed in August to buy OpenRouter, and press reports say the deal closed in November.
 
 ### Operate it safely
 In March and [October 2026](https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/) manipulated versions of the LiteLLM package were published. The second time, merely starting Python on an affected computer could be enough to run the thief's code. Lessons from it: fix versions and check their fingerprints, don't install updates on the same day, give the gateway its own keys with limits, change them regularly, and don't keep logs with contents longer than necessary.
