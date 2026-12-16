@@ -28,6 +28,9 @@ Report: Show at any time where each run stands.
 ### The most important rule: do nothing twice
 A step can be *repeated* although it had already succeeded, for example if the connection broke before the confirmation. So every action with consequences needs a unique **key**: "Payment for run 812, step 5". The recipient recognises the key and doesn't carry it out a second time. This is called **idempotent**.
 
+### When a later step fails
+Some things can't simply be repeated. The flight is booked, then the hotel turns out to be full. For this every step with consequences gets a **counter-step**: cancel the flight. If the run can't go on, the runtime carries out the counter-steps in reverse order. The pattern is called a *saga*. What can't be undone, such as a sent e-mail, belongs at the very end or behind an [approval](topic:human-in-the-loop).
+
 ### The choices
 | Kind | Examples | Good for |
 |---|---|---|
@@ -42,6 +45,7 @@ A step can be *repeated* although it had already succeeded, for example if the c
 - With replay, **time, chance and model calls** have to run as recorded steps, or the second run takes another path.
 - **Changing the program** while old runs are still on the way needs versions.
 - Save **large data** outside and note only the address.
+- **Not every error deserves a retry.** A timeout does, a wrong address doesn't. Runs that have failed for good go on a list that a person looks at.
 - A **maximum** for attempts, time and cost. A run that fails for ever also runs up bills for ever.
 
 ### Do you need one?

@@ -32,6 +32,17 @@ Record: What was learned goes back into the specification.
 - **Edge cases:** empty, very long, twice at the same time, no permission.
 - **How you'll know it's finished.**
 
+### What happens to the text afterwards?
+There are [three answers](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html):
+
+| Kind | The specification… |
+|---|---|
+| **First** | Guides one job and is then put aside |
+| **Anchored** | Stays and is updated with every change |
+| **As the source** | Is the only thing people edit. The code is made from it |
+
+The first is easy. The second needs discipline, because a text that no longer matches the code misleads people and agents alike. The third is still an experiment.
+
 ### Tools
 | For | Tools |
 |---|---|
@@ -46,8 +57,11 @@ The findings contradict each other, and that's instructive:
 |---|---|
 | Experiment with Copilot, a new small task[^2302.06590] | 56% less time |
 | Experienced developers in their own large projects, early 2025[^2507.09089] | 19% *more* time, although they felt faster |
+| A [repeat](https://metr.org/blog/2026-02-24-uplift-update/) by the same group with later tools | About 18% less time for developers who took part again, 4% less for new ones. Both figures are very uncertain |
 
-The tools have improved since. What remains is this: new and small goes fast, large and familiar less so. And one's own feeling isn't a measuring instrument.
+What remains is this: new and small goes fast, large and familiar less so. And one's own feeling isn't a measuring instrument.
+
+Evidence on whether the specification itself helps comes largely from the makers of such tools. In a study of 2026 with 21 interviews, people who work this way reported more dependable agents, but also more planning and reviewing. They used it mainly for new functions[^2608.25202].
 
 ### Before strangers use it
 Login and permissions, keys not in the code, inputs checked, backups, updates of packages, and at least one person who understands how it works. Security researchers regularly find open databases in hastily generated apps.

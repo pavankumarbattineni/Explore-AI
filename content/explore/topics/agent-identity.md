@@ -47,8 +47,17 @@ Usually **OAuth 2.1** lies underneath. [MCP](topic:mcp) prescribes it for remote
 ### Tools
 [Arcade](tool:arcade), [Composio](tool:composio) and [Nango](tool:nango) manage logins to many services. [Amazon Bedrock AgentCore](tool:bedrock-agentcore) contains an identity service. The [Agent Governance Toolkit](tool:agent-governance-toolkit) enforces rules.
 
-### Still open
-How does a service recognise at the end of a chain of four agents what the *person* really wanted? Standards for that are being written. And websites have to decide which agents they let in.
+### Where the standards stand
+As of December 2026:
+
+| For | State |
+|---|---|
+| **Agents in general** | A [draft of the IETF](https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/), last changed in November 2026. It invents nothing new but describes how OAuth and workload identities fit together for agents |
+| **Companies** | With an [MCP extension](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization) the company's own login system decides in one place who may reach which server |
+| **Visitors to websites** | *Web Bot Auth*: an agent signs its requests, so a site can tell it from an impostor. An [IETF group](https://datatracker.ietf.org/wg/webbotauth/about/) is working on it, and [Cloudflare](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/) already accepts it |
+| **United States** | The standards institute NIST started an [initiative for agents](https://www.nist.gov/caisi/ai-agent-standards-initiative) in February 2026 |
+
+Still open: how does a service recognise at the end of a chain of four agents what the *person* really wanted?
 # maths
 **Rights as sets.** With the person's rights $R_P$, the agent's $R_A$ and those agreed for this task $R_T$:
 

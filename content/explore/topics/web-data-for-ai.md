@@ -35,10 +35,23 @@ WebGPT showed in 2021 that a model can search, browse and quote sources if it le
 Prefer an official interface, then a feed or a sitemap, then the plain page, and only as a last resort a controlled browser.
 
 ### Behaving decently
-- Respect `robots.txt`, terms of use and newer opt-out signals for AI.
+- Respect `robots.txt`, terms of use and the newer signals for AI (see below).
 - Crawl slowly, say who you are, and cache.
 - Personal data remains protected even if it's publicly visible.
 - Give credit and don't reproduce whole articles. See [copyright](topic:copyright-consent).
+
+### The web puts up signs
+More and more sites say what machines may do with their texts. As of December 2026:
+
+| Sign | What it says |
+|---|---|
+| **`robots.txt`** | Which crawlers should stay away. Some names concern only AI: with `Google-Extended` a site refuses use for Google's AI and stays in the search results |
+| **[RSL](https://rslstandard.org/rsl)** | Terms and prices for AI use, in a form machines can read |
+| **[AI preferences](https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/)** | A common wording for "yes" and "no" to AI use. The IETF is still working on the draft |
+| **Barriers at the network** | [Cloudflare](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/) lets sites decide separately about search, agents and training. In a test phase they can also [charge per page](https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/what-is-pay-per-crawl/) |
+| **Signed requests** | A crawler proves who it is. See [agent identity](topic:agent-identity) |
+
+The first three are requests, not locks. Whoever ignores them may still get into legal trouble. In the EU an adviser to the highest court suggested in November 2026 that chatbots may retell the *facts* of an article, but not get round a paywall or repeat its wording. The court hasn't ruled yet. See [copyright](topic:copyright-consent).
 
 ### Dangers
 **Hidden instructions** in web pages: treat all text as data, and don't give an agent that reads the web the right to send or delete without asking. **Mistaken sources:** many pages copy from each other. Ten hits can be *one* source. **Stale knowledge** in the cache.

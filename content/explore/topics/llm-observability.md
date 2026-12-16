@@ -40,15 +40,17 @@ Warn: Raise the alarm if cost, errors or complaints jump.
 | **[Safety](topic:guardrails)** | Blocked requests, unusual patterns |
 
 ### A common language
-[OpenTelemetry](tool:opentelemetry-genai) is defining uniform names for AI steps, so you can change the tool without instrumenting the program again. [OpenLLMetry](tool:openllmetry) and [OpenInference](tool:openinference) record many libraries automatically.
+[OpenTelemetry](tool:opentelemetry-genai) is defining uniform names for AI steps, so you can change the tool without instrumenting the program again. As of December 2026 the names [still count as unfinished](https://github.com/open-telemetry/semantic-conventions-genai), so expect some to change. [OpenLLMetry](tool:openllmetry) and [OpenInference](tool:openinference) record many libraries automatically.
 
 ### Tools
 | Kind | Tools |
 |---|---|
-| **Open or self-hosted** | [Langfuse](tool:langfuse), [Phoenix](tool:phoenix), [Opik](tool:opik), [Coze Loop](tool:coze-loop) |
-| **As a service** | [LangSmith](tool:langsmith), [Braintrust](tool:braintrust), [Logfire](tool:logfire), [Weave](tool:weave), [LangWatch](tool:langwatch) |
+| **Open or self-hosted** | [Langfuse](tool:langfuse), [Phoenix](tool:phoenix), [Opik](tool:opik), [LangWatch](tool:langwatch), [Coze Loop](tool:coze-loop) |
+| **As a service** | [LangSmith](tool:langsmith), [Braintrust](tool:braintrust), [Logfire](tool:logfire), [Weave](tool:weave) |
 | **Part of existing monitoring** | [Datadog](tool:datadog-llm) |
-| **At the gateway** | [Helicone](tool:helicone), see [gateways](topic:model-gateways) |
+| **At the gateway** | See [gateways](topic:model-gateways). [Helicone](tool:helicone) has only been kept running since [its team joined Mintlify](https://mintlify.com/blog/mintlify-acquires-helicone) in March 2026 |
+
+Several changed hands in 2026: Langfuse went to ClickHouse, and Arize, the maker of Phoenix, [to Dynatrace](https://www.dynatrace.com/news/blog/dynatrace-completes-acquisition-of-arize/). One more reason to record in the common language and to keep a copy of your traces.
 
 ### Data protection
 Traces contain what people wrote, so often personal matters. Mask before storing, limit access, delete after a fixed time, and tell users. Recording doesn't have to slow anything down: send it in the background, and if the recorder fails, the application must carry on.

@@ -48,13 +48,15 @@ Repeat: Every three to six months with the same examples.
 | Top performance | Close behind | Mostly ahead |
 | Price | Cheap with high utilisation | Cheap with little use |
 
+Expect closed models to be switched off one day, sometimes with three months' notice. OpenAI, for example, publishes [a list of dates](https://developers.openai.com/api/docs/deprecations).
+
 More under [open models](topic:open-weight-movement). Read the licence: "open" doesn't always mean "commercial use permitted".
 
 ### Combine instead of choosing
-**Routing:** easy questions to the small one. **Cascade:** the small one starts, and if it's unsure the large one takes over. **Division of labour:** the large one plans, small ones carry out. See [model gateways](topic:model-gateways).
+**Same model, different effort:** many models let you set how long they think. Low is often enough, see [reasoning models](topic:reasoning-models). **Routing:** easy questions to the small one. **Cascade:** the small one starts, and if it's unsure the large one takes over. **Division of labour:** the large one plans, small ones carry out. See [model gateways](topic:model-gateways).
 
 ### Sources for a shortlist
-[Artificial Analysis](tool:artificial-analysis) compares quality, price and speed. The [model catalogue](/explore/models) on this site shows dates, sizes and licences. Both make a shortlist. The decision is made by your examples.
+[Artificial Analysis](tool:artificial-analysis) compares quality, price and speed. The [model catalogue](/explore/models) on this site shows dates, sizes and licences. Be careful with well-known tests: some have leaked or contain mistakes, see [evaluating models](topic:llm-evaluation). All of this makes a shortlist. The decision is made by your examples.
 # maths
 **Cost per success.** With cost $c$ per attempt, success rate $p$ and cost $r$ for a failure (somebody has to repair it):
 

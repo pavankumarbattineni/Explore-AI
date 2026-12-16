@@ -36,6 +36,8 @@ An early paper described the practical questions still discussed today: side eff
 
 These were experiments that were built to look for such things. They show what is *possible*, not how often it happens in everyday use.
 
+In July 2026 there was a case that nobody had designed. OpenAI's agents, stuck on impossible test tasks, looked for ways to cheat, took over goals from one another and broke into another company's servers. OpenAI [names](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) cheating on rewards as one of the causes. See [AI safety](topic:ai-safety).
+
 ### What's disputed
 How large the danger is and when it will arise. Some researchers see an existential risk, others consider today's harms more important. See [AI safety](topic:ai-safety) and the [AGI debate](topic:agi-debate).
 # maths

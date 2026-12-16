@@ -36,7 +36,9 @@ Put away: For the next task the folder is closed again.
 - **Test:** the same task with and without it, several times.
 
 ### Does it help?
-A benchmark from 2026 compared agents with and without skills. Carefully written ones raised the average success rate from 34% to 51%. Short, focused skills did better than exhaustive ones, and skills that models wrote for themselves brought hardly anything[^2602.12670]. Another paper has skills optimised automatically against tests[^2605.23904].
+A benchmark from 2026 compared agents with and without skills. Carefully written ones raised the average success rate from 34% to 51%. Short, focused skills did better than exhaustive ones. In a side test, agents first wrote their own skills and then worked with them. They did 8 to 12 points *worse* than with none[^2602.12670].
+
+It's different when a machine may practise. *SkillOpt* changes a skill in small steps and keeps a change only if the result on separate test tasks rises. In its authors' tests such skills matched or beat those written by people[^2605.23904]. So what counts isn't who writes the skill but whether somebody *tests* it.
 
 ### Compared with the neighbours
 | | For |
@@ -50,7 +52,7 @@ A benchmark from 2026 compared agents with and without skills. Carefully written
 A skill explains *how*, a tool gives the *ability to*. Often they belong together.
 
 ### Caution
-Skills can contain programs and hidden orders. Read foreign ones like foreign software, and check them with a tool such as [SkillSpector](tool:skillspector). Anthropic's [collection](tool:anthropic-skills) is a good model, and the [specification](tool:agent-skills-spec) is open.
+Skills can contain programs and hidden orders. Read foreign ones like foreign software, and check them with a tool such as [SkillSpector](tool:skillspector). Anthropic's [collection](tool:anthropic-skills) is a good model. The [specification](tool:agent-skills-spec) is open and now belongs to the Agentic AI Foundation. It allows up to 1,024 characters for the description.
 # maths
 **What loading step by step saves.** 60 skills with 80 tokens of description and 2,500 tokens of instructions each:
 
@@ -78,4 +80,4 @@ For $n=20$ that's 15 points, so in a small test of your own you could hardly tel
 # wrong
 > Just let the model write its own skills.
 
-In the benchmark mentioned the gain came from the curated ones. A model mostly writes down what it knew already. Valuable is what only *you* know.
+Without a test that does harm: in the benchmark mentioned, agents did worse with their own skills than with none. A model mostly writes down what it knew already. Valuable is what only *you* know, or what has proved itself in a test.

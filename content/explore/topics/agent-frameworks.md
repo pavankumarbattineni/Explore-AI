@@ -17,9 +17,11 @@ What really counts is whether you can look inside, whether a run survives a cras
 | **Typed** | Data types, checked by Python | [Pydantic AI](tool:pydantic-ai), [Atomic Agents](tool:atomic-agents) |
 | **Agents write code** | Tasks | [smolagents](tool:smolagents) |
 | **Documents first** | Sources and queries | [LlamaIndex](tool:llamaindex), [Haystack](tool:haystack) |
-| **Finished harness** | Instructions and skills | [Deep Agents](tool:deep-agents), [Claude Agent SDK](tool:claude-agent-sdk) |
+| **Finished [harness](topic:harness-engineering)** | Instructions and skills | [Deep Agents](tool:deep-agents), [Claude Agent SDK](tool:claude-agent-sdk) |
 
-**Other languages.** TypeScript: [AI SDK](tool:vercel-ai-sdk), [Mastra](tool:mastra), [VoltAgent](tool:voltagent), [Genkit](tool:genkit). Java: [Spring AI](tool:spring-ai), [LangChain4j](tool:langchain4j). Go: [Eino](tool:eino). Rust: [Rig](tool:rig).
+**Other languages.** TypeScript: [AI SDK](tool:vercel-ai-sdk), [Mastra](tool:mastra), [VoltAgent](tool:voltagent), [Genkit](tool:genkit), [eve](tool:eve). Java: [Spring AI](tool:spring-ai), [LangChain4j](tool:langchain4j). Go: [Eino](tool:eino). Rust: [Rig](tool:rig).
+
+**Who runs it?** A framework is only code. It needs a place to run, your own or a [managed runtime](topic:agent-runtimes), and several makers now sell both together.
 
 ### Seven questions before deciding
 1. Can I see *every* prompt that goes to the model?
@@ -40,7 +42,9 @@ Separate: Keep your tools and prompts in files of their own.
 ```
 
 ### The field keeps moving
-AutoGen made conversations between agents popular in 2023[^2308.08155]. In 2026 Microsoft archived it and pointed to the Agent Framework, which also succeeds Semantic Kernel. OpenAI's experiment Swarm became the Agents SDK. So keep what's valuable, your tools, prompts and tests, independent of the framework.
+AutoGen made conversations between agents popular in 2023[^2308.08155]. In 2026 Microsoft archived it and pointed to the Agent Framework, which also succeeds Semantic Kernel. OpenAI's experiment Swarm became the Agents SDK, and since OpenAI's drawn Agent Builder ended on 30 November 2026 it's one of the suggested replacements for that too.
+
+So keep what's valuable independent of the framework. Two open formats help: put tools behind [MCP](topic:mcp) and write procedures as [skills](topic:agent-skills). Both work in many frameworks, so they can move with you, along with your prompts and tests.
 # maths
 **What an abstraction costs and brings.** Development time as a rough model with start-up effort $a$, effort per function $b$ and $n$ functions:
 

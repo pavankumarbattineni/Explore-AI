@@ -26,8 +26,10 @@ In demonstrations they like to show small companies made of agents, with a boss,
 - The task is short.
 - Nobody can say how the results are to be put together.
 
+How much this matters was measured across 260 set-ups[^2512.08296]. On a financial analysis that divides well, a team with a lead did 81% better than a single agent. On planning, where each step builds on the last, the teams did up to 70% worse. Two more findings: the better the single agent already is, the less a team adds. And mistakes spread more easily when nobody checks centrally.
+
 ### Why they fail
-A study examined over 150 runs and found the causes mostly in three places: unclear tasks and roles, agents that talk past each other, and missing or superficial checks[^2503.13657]. Stronger models solve only part of that.
+A study read 150 runs closely and later labelled more than 1,600. The causes fall into three groups: unclear tasks and roles, agents that talk past each other, and missing or superficial checks[^2503.13657]. Stronger models solve only part of that.
 
 ### How to make it work
 ```steps

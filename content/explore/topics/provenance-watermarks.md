@@ -16,7 +16,9 @@ The smartest way round is the reverse: not chasing every fake, but being able to
 | Wrong accusations | Practically none | Very rare | **Frequent** |
 | Weakness | Is lost when uploading | Open models can leave it out | New models, short or edited text |
 
-Examples: [C2PA Content Credentials](tool:c2pa) for pictures and video, [SynthID](tool:synthid) for pictures, sound, video and text.
+Examples: [C2PA Content Credentials](tool:c2pa) for pictures and video, [SynthID](tool:synthid) from Google for pictures, sound, video and text.
+
+The two work best together: the letter carries the details, the watermark survives when the letter is lost. [OpenAI does both](https://openai.com/index/advancing-content-provenance/) since May 2026. Its pictures carry C2PA data and Google's SynthID, sound followed in July, and text in the EU in October. A public page checks whether something came from its tools. If it finds nothing, that proves nothing: the mark may have been removed, or the fake may come from elsewhere.
 
 ### How the letter of origin works
 ```steps
@@ -32,12 +34,12 @@ It proves *who* claims something and that nothing was altered. It doesn't prove 
 Before each word, a secret key divides the vocabulary into green and red. The model prefers green a little. Nobody notices while reading. Whoever has the key counts the greens[^2301.10226]. This works badly where there's no choice, for example with formulas, code and short answers. And somebody who has the text reworded by another model wipes it out.
 
 ### Why text detectors are dangerous
-They look for smooth, predictable text. But that's also how people write who've learned the language later, who keep to a form, or who simply write clearly. A false accusation can cost a degree. OpenAI withdrew its own detector in 2023 because it was too inaccurate, and several universities have switched theirs off. Better for schools: look at drafts, talk about the work, set tasks differently.
+They look for smooth, predictable text. But that's also how people write who've learned the language later[^2304.02819], who keep to a form, or who simply write clearly. A false accusation can cost a degree. OpenAI [withdrew its own detector](https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/) in 2023 because it was too inaccurate, and several universities, such as [Waterloo](https://uwaterloo.ca/associate-vice-president-academic/discontinuing-use-ai-detection-functionality-turnitin), have switched theirs off. Better for schools: look at drafts, talk about the work, set tasks differently.
 
 ### What you can do
 - **As a publisher:** sign originals, label AI content, keep the source files.
 - **As a reader:** search for the first place of publication, reverse image search, ask who's publishing it.
-- **In law:** some countries require marks. In the EU a duty to mark AI-generated content in machine-readable form is being phased in, see [AI policy](topic:ai-policy).
+- **In law:** some countries require marks. In the EU, AI systems have to mark what they generate in machine-readable form: new ones since August 2026, older ones since December 2026. A voluntary [code of practice](https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content) describes how. More under [AI policy](topic:ai-policy).
 
 See also [deepfakes](topic:deepfakes).
 # maths

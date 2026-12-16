@@ -8,6 +8,8 @@ With AI many people want the star chef at once. But most tasks are canteen work:
 There are just five basic patterns, and you can combine them like building blocks. Anyone who knows them solves most problems without ever letting an agent run free.
 # how
 ### The five patterns
+The list goes back to a [guide by Anthropic](https://www.anthropic.com/engineering/building-effective-agents) from December 2024 and has become common.
+
 | Pattern | Sequence | Suitable for |
 |---|---|---|
 | **Chaining** | Step after step, with checks in between | Draft, check, translate |
@@ -26,7 +28,7 @@ Criticise: A second model checks tone, facts and promises.
 Approve: A person looks at it if it concerns money.
 ```
 
-Note step 3. What ordinary code can do should be done by ordinary code. It's cheaper and never wrong in surprising ways.
+Note step 3. What ordinary code can do should be done by ordinary code. It's cheaper, and it does the same thing every time.
 
 ### Further building blocks
 **Gates** stop the sequence if something isn't right. **Reflection** lets a model improve its own draft[^2303.11366]. **Map and reduce** summarises parts first and then the summaries. **Fallback** switches to another model if one fails. **Simulation** lets many characters act in roles, as in a village of 25 agents[^2304.03442].

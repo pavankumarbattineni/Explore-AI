@@ -11,10 +11,10 @@ This page doesn't decide it. It shows you what the arguments are about.
 | Definition | Yardstick | Weakness |
 |---|---|---|
 | **Economic** | Does most valuable work at least as well as people | Physical work? Who measures? |
-| **Learning** | Acquires *new* skills with little practice[^1911.01547] | Hard to test |
-| **Like an adult** | Matches an educated person across all mental fields | Which person? |
+| **Learning** | Acquires *new* skills with little practice[^1911.01547] | Hard to test. All three ARC puzzle tests made for it have been solved by now |
+| **Like an adult** | Matches an educated person across all mental fields[^2510.18212] | Which person? |
 | **Steps** | Scale from "emerging" to "superhuman", separately for breadth and performance[^2311.02462] | Where's the line? |
-| **Conversation** (Turing) | Can't be told apart from a person | Measures imitation. Already passed in short tests |
+| **Conversation** (Turing) | Can't be told apart from a person | Measures imitation. Already passed in chats of five minutes[^2503.23674] |
 
 The scale is useful because it replaces the question "yes or no?" by "how far, at what?". And it separates *ability* from *autonomy*: what a system can do, and what we let it do.
 
@@ -22,10 +22,12 @@ The scale is useful because it replaces the question "yes or no?" by "how far, a
 | It's coming soon | It'll take longer, or another way |
 |---|---|
 | Abilities have grown steadily with computing for years, see [scaling laws](topic:scaling-laws) | Scaling gets more and more expensive, data are running short |
-| [Reasoning](topic:reasoning-models) and [agents](topic:agents) opened up new growth | Reliability over long tasks is growing more slowly |
+| [Reasoning](topic:reasoning-models) and [agents](topic:agents) opened up new growth | Where nobody gives clear feedback, their judgement is still [worse than an expert's](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) |
 | AI already helps with AI research, see [self-improvement](topic:self-improving-agents) | Ideas aren't the bottleneck, but experiments and chips |
 | Tests that were "impossible" fall after months | Tests can be trained for, see [evaluation](topic:llm-evaluation) |
 | One method works for text, pictures, protein and robots | Learning *continuously* after training is still weak. Understanding the physical world too |
+
+A fresh example is ARC-AGI-3, a set of small games whose rules you have to discover yourself. It was built to show what AI lacks. In March 2026 people solved all of them and the best models less than 1%[^2603.24621]. By September one model was at [almost 100%](https://arcprize.org/blog/astra) and needed fewer moves than the typical person. The makers of the test don't call that AGI: they're working on the next version, about abilities in which people are still clearly ahead.
 
 In 2023 researchers at Microsoft saw "sparks" of general intelligence in GPT-4[^2303.12712]. Critics objected that the examples were hand-picked and the training data unknown. This dispute has been repeated with every generation since.
 
@@ -38,7 +40,15 @@ Track record: What did the person predict five years ago?
 Test: What would change their mind?
 ```
 
-In a large survey of researchers in 2023, the middle estimate for "machines can do every task better and cheaper" was 2047. A year earlier it had been 2060. The *range* of answers stretched from a few years to more than a century, and slightly different wording of the question moved the result by decades.
+A large survey asks AI researchers when machines could do every task better and more cheaply than people. This is the year by which they see an even chance:
+
+| Survey of | Year |
+|---|---|
+| 2022 | 2060 |
+| 2023 | 2047 |
+| 2024, [published in September 2026](https://aiimpacts.org/) | 2042 |
+
+So the date moves closer faster than time passes. But the same people were also asked when every *occupation* could be fully automated. The answer in the latest survey was 2098. The wording alone shifts the result by more than 50 years, and single answers range from a few years to more than a century.
 
 ### What isn't the same
 **Intelligent** doesn't mean **conscious**: nobody has a recognised test for consciousness. **General** doesn't mean **all-powerful**. And **AGI** isn't the moment at which everything changes: much of it will happen gradually, and the effects on [work](topic:ai-and-work) and [safety](topic:ai-safety) don't wait for a definition.
@@ -65,7 +75,9 @@ $$
 2^{36/7}=35
 $$
 
-From one hour it becomes 35, nearly a working week. If you demand 99% rather than 50%, the length is much shorter. Both figures describe the *same* system, and people quote whichever suits them.
+From one hour it becomes 35, nearly a working week. If it doubles every 3.6 months, as the research group METR [measured](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) by November 2026, it grows by $2^{36/3.6}=1{,}024$. So a small change in the assumption decides everything. The measurement itself is shaky: for the best public models it was about 40 hours, with a range from 13 to over 2,000.
+
+If you demand 99% rather than 50%, the length is much shorter. Both figures describe the *same* system, and people quote whichever suits them.
 
 **Combining opinions.** If forecasts are 5, 10, 20, 50 and 200 years, the mean is 57 and the median 20. Always ask which one has been reported.
 # wrong

@@ -29,7 +29,7 @@ The price is size. What runs in your pocket is a tenth or a hundredth as large a
 | Where | Tool |
 |---|---|
 | Everywhere | [llama.cpp](tool:llama-cpp), [ONNX Runtime](tool:onnx-runtime), [MLC LLM](tool:mlc-llm) |
-| Apple | [Core ML](tool:core-ml) |
+| Apple | [Core ML](tool:core-ml), and since iOS 27 and macOS 27 also [Core AI](https://developer.apple.com/core-ai/) |
 | Android | [LiteRT](tool:litert), [ExecuTorch](tool:executorch), [ncnn](tool:ncnn) |
 | Intel | [OpenVINO](tool:openvino) |
 | Browser | [Transformers.js](tool:transformers-js), [WebLLM](tool:web-llm) |
@@ -37,6 +37,9 @@ The price is size. What runs in your pocket is a tenth or a hundredth as large a
 | Speech | [whisper.cpp](tool:whisper-cpp), [sherpa-onnx](tool:sherpa-onnx), [Piper](tool:piper) |
 
 To try it out on a computer, see [running models locally](topic:running-models-locally).
+
+### Built in already
+Often an app needn't bring a model at all. Apple's systems, newer Android phones, Chrome and some Windows computers contain one, and apps may use it without a download of their own. See [small models](topic:small-models), [ML Kit](https://developers.google.com/ml-kit/genai) for Android and [Windows AI](https://learn.microsoft.com/en-us/windows/ai/overview). The price: you can't choose the model, and it changes with the system.
 
 ### Both together
 A common design: the device does the simple and the private, and asks a large model only when necessary and with consent. A small [router](topic:model-gateways) decides.

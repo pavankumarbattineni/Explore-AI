@@ -36,6 +36,9 @@ JSON for programs, a fixed choice for sorting, SQL or code with a grammar, Markd
 - **Flat and small.** Deep nesting leads to mistakes. Several small calls are better than one giant one.
 - **Evidence.** A field for the quotation the value comes from. [LangExtract](tool:langextract) does this.
 
+### Does the form cost quality?
+Sometimes. In a study from 2026 a strong model solved hard maths problems equally well with and without JSON. A small one, near its limits, lost 28 points. Letting it think freely first and fill in the form afterwards brought most of that back[^2606.09410]. So with hard questions and small models: first think, then format, if need be in two calls.
+
 ### Checking still has to be done
 The form is right, but is the content? Check ranges, sums and dates with code, for example with [Pydantic AI](tool:pydantic-ai) or [Guardrails](tool:guardrails-ai). [BAML](tool:baml), [Mirascope](tool:mirascope) and [Marvin](tool:marvin) help to define types and prompts together.
 

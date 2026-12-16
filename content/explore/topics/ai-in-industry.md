@@ -10,10 +10,10 @@ So the best first question isn't "Where can we use AI?" but "What annoys us ever
 ### By sector
 | Sector | What works | Where care is needed |
 |---|---|---|
-| **Medicine** | Finding things in scans, writing notes, summarising files | Diagnosis needs trials and approval. A model passed examination questions early on[^2212.13138], but an exam isn't a patient |
+| **Medicine** | Finding things in scans, writing notes, summarising files. In a [Swedish trial](https://www.lunduniversity.lu.se/article/ai-support-breast-cancer-screening-fewer-missed-cancer-cases) with 106,000 women, breast screening with AI support found 29% more cancers, with 44% less reading work for the doctors | Diagnosis needs trials and approval. A model passed examination questions early on[^2212.13138], but an exam isn't a patient |
 | **Finance** | Detecting fraud, reading documents, checking contracts. With its own language model: BloombergGPT[^2303.17564] | Credit decisions are regulated, reasons are required |
-| **Law** | Searching, comparing contracts, first drafts | Courts have fined lawyers for invented rulings |
-| **Education** | Explaining, practising, support for teachers | If the AI does the thinking, pupils learn less. Giving hints helps, giving solutions harms |
+| **Law** | Searching, comparing contracts, first drafts | Courts have fined lawyers for invented rulings. One [collection](https://www.damiencharlotin.com/hallucinations/) counts over 2,400 cases worldwide with such inventions, as of December 2026 |
+| **Education** | Explaining, practising, support for teachers | If the AI does the thinking, pupils learn less. In an [experiment](https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education) in mathematics with nearly 1,000 pupils, they did 48% better while they had a chatbot, and 17% worse than the others in the exam without it. A version that gave hints largely avoided the harm |
 | **Software** | Writing, testing, reviewing, modernising | See [coding agents](topic:coding-agents) and [AI and work](topic:ai-and-work) |
 | **Manufacturing** | Visual inspection, predicting maintenance, planning | Rare faults are missing from the data |
 | **Customer service** | Answering common questions, summaries for staff | There has to be a way to a person |

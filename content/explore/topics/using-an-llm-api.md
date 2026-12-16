@@ -37,12 +37,13 @@ Field names differ slightly between providers.
 | **[Structured output](topic:structured-outputs)** | Readable for programs |
 | **Images, files, sound** | As additional content in a message |
 | **Effort level** | More or less [thinking](topic:reasoning-models) |
-| **Stored state** | Some interfaces keep the history for you |
+| **Stored state** | Some interfaces keep the history for you, such as OpenAI's [Responses API](tool:openai-responses) |
+| **Background** | Start a long job, hang up and fetch the result later |
 | **Cancel** | Stop paying when the person goes away |
 
 ### Dealing with errors
 ```steps
-Too many requests: Wait and try again, twice as long each time, plus a random share.
+Too many requests: If the answer says how long to wait, do that. Otherwise try again after growing pauses, plus a random share.
 Overloaded or timeout: The same, with at most three or four attempts.
 Wrong request: Don't repeat. Read the message.
 Too long: Shorten the history or choose another model.
@@ -57,7 +58,9 @@ Still no luck: Switch to another model, or say honestly that it isn't working no
 - Log token counts and costs per feature.
 
 ### Where to get access
-Direct from the makers ([OpenAI](tool:openai-platform), [Claude](tool:claude-platform), [Gemini](tool:gemini-api), [Mistral](tool:mistral-platform), [DeepSeek](tool:deepseek-platform)), through clouds ([Bedrock](tool:amazon-bedrock), [Foundry](tool:microsoft-foundry)), fast hosts for open models ([Groq](tool:groq), [Cerebras](tool:cerebras), [Fireworks](tool:fireworks-ai), [Together](tool:together-ai)) or collectively through [OpenRouter](tool:openrouter). Many understand the same format, so that only the address has to be changed.
+Direct from the makers ([OpenAI](tool:openai-platform), [Claude](tool:claude-platform), [Gemini](tool:gemini-api), [Mistral](tool:mistral-platform), [DeepSeek](tool:deepseek-platform), [xAI](tool:xai-api)), through clouds ([Bedrock](tool:amazon-bedrock), [Foundry](tool:microsoft-foundry)), fast hosts for open models ([Groq](tool:groq), [Cerebras](tool:cerebras), [Fireworks](tool:fireworks-ai), [Together](tool:together-ai)) or collectively through [OpenRouter](tool:openrouter).
+
+Many understand the same format, OpenAI's *Chat Completions*, so that only the address has to be changed. OpenAI itself [recommends](https://developers.openai.com/api/docs/guides/migrate-to-responses) its newer Responses API for new projects. Its Assistants API, which many older guides use, was switched off on 26 August 2026.
 # maths
 **The bill for a request:**
 

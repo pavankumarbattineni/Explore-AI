@@ -38,7 +38,7 @@ Choose: Generate several and take the best.
 ```
 
 ### The triangle
-Quality, variety, speed: you get two easily, the third is hard. GANs were fast and sharp, but monotonous. Diffusion is good and varied, but slow. Much of the research of recent years is trying to outwit this triangle.
+Quality, variety, speed: you get two easily, the third is hard. GANs were fast and sharp, but monotonous. Diffusion is good and varied, but slow. Much of the research of recent years is trying to outwit this triangle. The newest methods move the many steps into the training, so that one step is enough afterwards[^2602.04770].
 
 ### How is it measured?
 For images, usually **FID**: how similar are the statistics of generated and real pictures? And people who choose which of two is better. For text, see [evaluating language models](topic:llm-evaluation).

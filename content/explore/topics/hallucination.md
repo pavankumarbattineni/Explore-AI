@@ -10,7 +10,7 @@ It has become much rarer, above all when the model can look things up. But it ha
 ### Kinds
 | Kind | Example |
 |---|---|
-| **Invented fact** | A court ruling that never existed |
+| **Invented fact** | A court ruling that never existed. A [public list](https://www.damiencharlotin.com/hallucinations/) has over 2,400 court cases with such AI inventions, as of December 2026 |
 | **Contradicts the source** | The contract says 30 days, the summary says 60 |
 | **Invented source** | The link leads nowhere |
 | **Wrong link** | Both facts are right, the connection isn't |
@@ -19,7 +19,7 @@ It has become much rarer, above all when the model can look things up. But it ha
 ### Why does it happen?
 1. **The goal:** [likely text](topic:next-token-prediction), not true text.
 2. **Rare facts** appear once in the training data. That's too seldom to learn them reliably.
-3. **Rewards:** most tests give points for hits and none for "I don't know".
+3. **Rewards:** most tests give points for hits and none for "I don't know". A study from OpenAI and Georgia Tech sees this as the reason why the problem persists[^2509.04664].
 4. **Wish to please:** whoever asks about a thing that doesn't exist often gets an answer anyway.
 5. **Lost in long text:** what stands in the middle is easily overlooked[^2307.03172].
 6. **Outdated knowledge** after the training cut-off.
@@ -44,7 +44,11 @@ Judge: Supported, contradicted, or not mentioned.
 Count: Share of supported claims, and how often it honestly declined.
 ```
 
-Count both. A model that always says "I don't know" never invents anything and is useless. [Vectara](tool:vectara) publishes comparisons for summaries, [Patronus](tool:patronus) offers checks.
+Count both. A model that always says "I don't know" never invents anything and is useless.
+
+Newer tests deduct points for wrong answers and none for admitting a gap. One of them is AA-Omniscience, with 6,000 difficult knowledge questions[^2511.13029]. When it appeared in November 2025, only three of the models tested came out above zero. All the others gave at least as many wrong answers as right ones.
+
+[Vectara](tool:vectara) publishes comparisons for summaries, [Patronus](tool:patronus) offers checks.
 
 ### For everyday use
 Particularly careful with: names, figures, quotations, laws, doses, links, little-known people. Uncritical: ideas, drafts, rewording of *your* text. Ask "How sure are you, and how could I check it?"

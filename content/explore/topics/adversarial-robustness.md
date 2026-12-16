@@ -17,6 +17,8 @@ That's more than a laboratory trick. Stickers on road signs, patterned glasses i
 | **Spying out** | In use | Was this person in the training data? See [privacy](topic:privacy-preserving-ml) |
 | **In the real world** | In use | Stickers, patterns, sounds that also work through a camera |
 
+**Poisoning takes less than you'd think.** In an experiment of 2025, 250 prepared documents were enough to build a back door into a language model[^2510.07192]. It made no difference whether the model had 600 million or 13 billion parameters, although the larger one had read over 20 times as much clean text. It was a laboratory test, but it shows why the [origin of the data](topic:training-data) matters.
+
 ### What does the attacker know?
 - **Everything** (white box): they can calculate the [gradient](topic:backpropagation) and go directly to the weak point.
 - **Only answers** (black box): they try things out systematically. Or they build a copy, attack it and hope that the attack *transfers*, which works astonishingly often.
@@ -41,7 +43,7 @@ Check: Attack with other, stronger methods than in training.
 | **Several sensors** | Camera *and* laser are harder to fool at the same time |
 | **Limit requests** | Makes trying things out expensive |
 
-The history teaches modesty: most proposed defences were broken within months, since they'd only been tested against attacks that didn't know them. Good tests assume that the attacker *knows* the defence.
+The history teaches modesty: most proposed defences were broken within months, since they'd only been tested against attacks that didn't know them. Good tests assume that the attacker *knows* the defence. In 2025 the same thing happened again with language models: adapted attacks got past 12 published defences[^2510.09023].
 
 The [Adversarial Robustness Toolbox](tool:adversarial-robustness-toolbox) contains attacks and defences for testing your own models.
 # maths

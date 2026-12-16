@@ -27,7 +27,7 @@ Refine: Then the fine ones: timbre, singing, space.
 Unpack: The decoder makes a wave at CD quality.
 ```
 
-MusicLM described this stepwise approach[^2301.11325], and [MusicGen](model:musicgen) simplified it into a single model. Others use [diffusion](topic:diffusion) on the compressed sound.
+MusicLM described this stepwise approach[^2301.11325], and [MusicGen](model:musicgen) simplified it into a single model. Others use [diffusion](topic:diffusion) on the compressed sound. ACE-Step 1.5 combines both: a language model writes a plan of the song, and diffusion turns it into sound[^2602.00744].
 
 ### What can be controlled?
 Genre, mood, instruments, tempo, key, lyrics with marks such as `[chorus]`, a hummed melody, a reference piece, continuing or replacing a section, and separate tracks.
@@ -36,13 +36,22 @@ Genre, mood, instruments, tempo, key, lyrics with marks such as `[chorus]`, a hu
 **Stem separation:** split a song into voice, drums, bass and the rest. **Transcription:** from sound to notes. **Mastering:** the final polish. **Sound effects:** "footsteps on gravel". **Recommending:** see [recommender systems](topic:recommender-systems).
 
 ### Tools
-[Suno](tool:suno) and [Udio](tool:udio) produce whole songs from a description. MusicGen and other open models run on your own computer.
+As of December 2026:
+
+| Tool | Good to know |
+|---|---|
+| [Suno](tool:suno) | Whole songs from a description. Since [version 6](model:suno-v6) (September 2026) with licences from Warner, BMG and others. Downloads are [limited](https://help.suno.com/en/articles/13876865): 20 a month on the Pro plan |
+| [Udio](tool:udio) | Whole songs too, but [without downloads](https://www.udio.com/blog/a-new-era) since October 2025, while it prepares a licensed version. We found no date for their return |
+| [Lyria](https://deepmind.google/models/lyria/), Google | Builds a song around a hummed melody or a single track |
+| [ACE-Step 1.5](model:ace-step-1.5) | Open (MIT). Runs on an ordinary graphics card |
+| [Stable Audio 3.0](model:stable-audio-3.0) | Smaller versions with open weights, trained only on licensed music, by its maker's account |
+| [YuE2](model:yue2-3b) | Open weights, not for commercial use. Writes a score first |
 
 ### Rights: the delicate point
 | Question | State |
 |---|---|
-| May they train on songs? | In dispute. Record companies sued in 2024, and some have since concluded licence agreements |
-| Who owns the song? | Depends on the service and your subscription. In several countries a purely machine-made work has no copyright |
+| May they train on songs? | In dispute. In July 2026 a court in Munich [ruled against Suno](https://www.justiz.bayern.de/gerichte-und-behoerden/landgericht/muenchen-1/presse/2026/16.php) in a case brought by GEMA, which represents composers. It was about six well-known songs that had been copied for training and that came out again recognisably. The ruling isn't final. In the USA record companies sued in 2024. Warner has since agreed on licences, Universal and Sony, according to the [trade press](https://www.musicbusinessworldwide.com/universal-and-sony-sue-suno-for-a-second-time-claiming-platforms-v6-models-are-the-fruit-of-the-same-poisoned-tree/), sued Suno again in September 2026 |
+| Who owns the song? | Depends on the service and your subscription. In several countries a purely machine-made work has no copyright, see [copyright](topic:copyright-consent) |
 | "In the style of…" | Style alone is mostly free, imitating a voice often isn't |
 | May I publish it? | Read the terms of the service *and* of the platform |
 

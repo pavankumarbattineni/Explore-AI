@@ -16,6 +16,8 @@ It becomes critical when all three come together:
 
 Take one away, and most attacks run into nothing.
 
+Meta has turned this into a [Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/). It counts *changing* something as part of the third point. An agent may have two of the three on its own. If it needs all three, a person supervises.
+
 ### The attacks
 | Attack | Example |
 |---|---|
@@ -24,7 +26,7 @@ Take one away, and most attacks run into nothing.
 | **Leaking** | Data hidden in an image address the app loads automatically |
 | **Poisoned tools** | Orders in the description of an [MCP](topic:mcp) server or [skill](topic:agent-skills) |
 | **Poisoned memory** | Works again in every later conversation |
-| **Supply chain** | Manipulated packages. The gateway LiteLLM was hit in 2026 |
+| **Supply chain** | Manipulated packages. The gateway [LiteLLM](tool:litellm) was hit twice in 2026, in March and [October](https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/) |
 | **Passed on** | One fooled agent fools the next |
 | **Exhaustion** | Endless loops at your expense |
 
@@ -41,7 +43,7 @@ Take one away, and most attacks run into nothing.
 | **Test** | Attack yourself, for example with AgentDojo[^2406.13352] or [PyRIT](tool:pyrit) |
 
 ### Defences that only help
-Detection filters ([Lakera](tool:lakera), [NeMo Guardrails](tool:nemo-guardrails)), models trained to resist, marking foreign text. They stop many attacks, never all. Use them *in addition*. Newer work trains guards that watch an agent's entire course of action[^2611.41434].
+Detection filters ([Lakera](tool:lakera), [NeMo Guardrails](tool:nemo-guardrails)), models trained to resist, marking foreign text. They stop many attacks, never all. Researchers took 12 published defences, most of which had reported almost no successful attacks. Then they adapted their attacks to each one. Against most of them, more than 90% got through[^2510.09023]. So ask of every filter: was it tested by somebody who *knew* it? Use filters *in addition*. Newer work trains guards that watch an agent's entire course of action[^2611.41434].
 
 ### Before going live
 ```steps
@@ -52,7 +54,7 @@ Attack: Let someone try to break it.
 Prepare: Who switches it off, and how do you notice?
 ```
 
-OWASP publishes lists of the most important risks for language models and for agents. They make a good checklist. Tools for checking: [SkillSpector](tool:skillspector), [AI-Infra-Guard](tool:ai-infra-guard), [Agent Governance Toolkit](tool:agent-governance-toolkit).
+OWASP publishes lists of the ten most important risks, one for [language models](https://genai.owasp.org/home/resources/owasp-genai-llm-top-10-2026/) (new edition of 2026) and one for [agents](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) (December 2025). They make a good checklist. Tools for checking: [SkillSpector](tool:skillspector), [AI-Infra-Guard](tool:ai-infra-guard), [Agent Governance Toolkit](tool:agent-governance-toolkit).
 # maths
 **Why 99% isn't enough.** A filter stops an attack with probability $d$. An attacker tries $n$ times:
 

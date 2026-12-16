@@ -26,6 +26,7 @@ Decide: Go on, change the plan, or stop with a reason.
 | **Plan, then act** | See [planning](topic:planning-reasoning-agents) |
 | **Reflexion** | After failure, write down what was learned and start again[^2303.11366] |
 | **Outer loop** | Start the agent afresh with an empty window and a notes file, again and again, until a test passes |
+| **Outside judge** | You state a condition. After every turn a second model decides whether it's met, as with `/goal` in [Claude Code](https://code.claude.com/docs/en/goal) |
 | **Code as action** | The agent writes a small program in place of single calls |
 | **Background** | Long commands keep running while the agent does something else |
 | **Interruptible** | The person can step in at any time |
@@ -48,7 +49,7 @@ Every run should end with one of these, clearly recorded:
 - **Tidy up:** shorten old results before the window is full. See [context engineering](topic:context-engineering).
 - **Save the state** after every step, so it can be continued after a crash.
 
-A study from 2026 shows how much is gained by guiding the same model through clear states with checks[^2608.15089].
+How much can the loop itself bring? In a paper from 2026 the same model was led through clear states with checks. On a benchmark of command-line tasks it rose from 83% to 92%, by the authors' own measurement[^2608.15089].
 # maths
 **The loop as a formula.** History $h_t$, action $a_t$, observation $o_t$:
 

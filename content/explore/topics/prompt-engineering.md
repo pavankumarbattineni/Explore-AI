@@ -22,7 +22,7 @@ In the early days people traded magic phrases. Promise the model a tip! Threaten
 | **Zero-shot** | Only instruct | Clear tasks, modern models |
 | **One-shot** | One example | To fix a format |
 | **Few-shot** | 2 to 10 examples[^2005.14165] | Own categories, particular style. See [learning in context](topic:in-context-learning) |
-| **Role** | "You are an editor for medical texts" | Tone and vocabulary. Adds no knowledge |
+| **Role** | "You are an editor for medical texts" | Tone and vocabulary. It didn't make answers to factual questions any better in a test with 162 roles[^2311.10054] |
 | **System prompt** | Standing rules for the entire conversation | Every application |
 | **[Chain of thought](topic:chain-of-thought)** | Let it work in steps | Calculating, logic |
 | **Self-consistency** | Ask several times, take the most common answer | When a mistake is expensive |
@@ -34,7 +34,7 @@ In the early days people traded magic phrases. Promise the model a tip! Threaten
 | **Reflect and improve** | Draft, criticise, revise | Texts, program code |
 | **Prompt chaining** | One step per prompt, checks in between | Long jobs, see [workflows](topic:agentic-workflows) |
 | **Meta-prompting** | Let the model write or improve the prompt | Starting out |
-| **Prefilling and templates** | Give the beginning of the answer, or a form with blanks | Fixed structure |
+| **Templates and prefilling** | Give a form with blanks, or the beginning of the answer | Fixed structure. Newer Claude models [refuse a given beginning](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), so use [structured output](topic:structured-outputs) |
 | **Ask me first** | "Ask up to three questions before you start" | Vague orders |
 
 A survey lists several dozen more, most of them combinations of these[^2406.06608].

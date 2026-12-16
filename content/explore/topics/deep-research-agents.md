@@ -39,6 +39,9 @@ Check: Does every footnote support its sentence?
 | Far too long | Set a length and the reader |
 | Gap not mentioned | Demand a section "What I couldn't find" |
 
+### How often do the footnotes hold?
+Less often than it looks. A study from May 2026 opened the sources cited by 14 models. With the strongest, over 94% of the links worked and over 80% led to a page on the subject. But only 39 to 77% of the statements were really supported by it. And more searching made that worse, not better[^2605.06635]. Another study found that 3 to 13% of the addresses had probably never existed[^2604.03173].
+
 ### How they're tested
 BrowseComp asks questions whose answer is hard to find and easy to check[^2504.12516]. DeepResearch Bench judges whole reports, including whether the citations hold[^2506.11763].
 
@@ -47,7 +50,7 @@ BrowseComp asks questions whose answer is hard to find and easy to check[^2504.1
 |---|---|
 | **In chat programs** | [ChatGPT](tool:chatgpt), [Gemini](tool:gemini-app), [Claude](tool:claude-app), [Perplexity](tool:perplexity) |
 | **Open, to run yourself** | [GPT Researcher](tool:gpt-researcher), [Local Deep Research](tool:local-deep-research), [STORM](tool:storm), [DeerFlow](tool:deer-flow) |
-| **Only your sources** | [NotebookLM](tool:notebooklm) |
+| **Only your sources** | [Gemini Notebook](tool:notebooklm) (formerly NotebookLM) |
 | **Scientific papers** | [PaperQA](tool:paper-qa) |
 | **Search for building your own** | [Tavily](tool:tavily), [Exa](tool:exa), see [web data](topic:web-data-for-ai) |
 

@@ -19,7 +19,9 @@ The good news is that there are only a few serious candidates, they're free, and
 | **[LMDeploy](tool:lmdeploy)** | Fast, with its own quantisation | |
 | **[vLLM Omni](tool:vllm-omni)** | Images, sound and video too | Multimodal models |
 
-Hugging Face archived its own engine TGI and points to vLLM, SGLang and llama.cpp. For embeddings there's [Text Embeddings Inference](tool:text-embeddings-inference).
+Hugging Face archived its own engine TGI in March 2026 and points to vLLM, SGLang and llama.cpp. For embeddings there's [Text Embeddings Inference](tool:text-embeddings-inference).
+
+**A sign of maturity.** [SGLang 1.0](https://www.lmsys.org/blog/2026-12-04-sglang-v1) appeared in December 2026 and promises that settings no longer vanish without warning. Before that, its options were often renamed from one version to the next. With any engine, fix the version you have tested.
 
 ### Starting a server
 ```bash
@@ -38,6 +40,7 @@ After that it answers at `http://localhost:8000/v1` in the widespread OpenAI for
 | **Prefix cache** | Switch on, nearly always useful |
 | **[Speculative decoding](topic:speculative-decoding)** | Shorter waiting times under low load |
 | **Number of cards** | Split the model with tensor parallelism |
+| **Parsers** | Must fit the model. Otherwise thoughts and [tool calls](topic:tool-calling) arrive as ordinary text |
 
 ### Measure yourself
 ```steps

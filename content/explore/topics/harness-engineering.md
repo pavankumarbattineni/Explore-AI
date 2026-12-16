@@ -42,7 +42,12 @@ Clear out: Remove what no longer helps.
 | Helped weaker models | Strong models need less |
 | Predictable | Profits from every new model |
 
-Research on this is recent. One paper describes code itself as the best harness[^2605.18747], a handbook deals with harnesses that change over time[^2607.13285], and *Freehand* argues that less guidance wins in the long run[^2612.02442]. Others let the harness improve itself[^2609.24972], see [self-improving agents](topic:self-improving-agents).
+Research on this is recent:
+
+- *Freehand* (December 2026) gives the model little more than a shell, a memory and a meter for what it uses. With three families of top models it beat the makers' own harnesses in all 11 comparisons, at 45% lower cost. With weaker models the makers' harnesses won[^2612.02442]. These are the authors' own measurements.
+- A survey looks at harnesses in which code is the common language for thinking, acting and checking[^2605.18747].
+- Harnesses grow until nobody finds their way round. One paper builds a map from each behaviour to the place in the code[^2607.13285].
+- Others let the harness improve itself[^2609.24972], see [self-improving agents](topic:self-improving-agents).
 
 ### To study and to start from
 [mini-SWE-agent](tool:mini-swe-agent) shows in about a hundred lines how little is needed. [Claude Agent SDK](tool:claude-agent-sdk), [Deep Agents](tool:deep-agents) and [DeerFlow](tool:deer-flow) are finished harnesses, [DeepSeek Harness](tool:deepseek-harness) and [Freehand](tool:freehand) are from the current debate.

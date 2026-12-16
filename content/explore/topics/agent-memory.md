@@ -33,6 +33,7 @@ Tidy: Summarise, merge, let fade, delete.
 | **Like an operating system** | The agent moves things between "main memory" and "disk" itself[^2310.08560] |
 | **[Graph](topic:knowledge-graphs) with time** | Records from when until when something was true[^2501.13956] |
 | **Files** | The agent keeps notes in folders. Simple and easy to inspect |
+| **Tidying in the background** | Between jobs a model goes through the notes, merges duplicates and replaces what's outdated. Anthropic calls it [dreaming](https://platform.claude.com/docs/en/managed-agents/dreams) |
 | **Reflection** | Draw a general lesson from many events |
 | **Recursive** | Treat an enormous text as a place to explore with code[^2512.24601] |
 | **Forgetting** | By age, use and importance |
@@ -41,7 +42,9 @@ Tidy: Summarise, merge, let fade, delete.
 [Mem0](tool:mem0), [Zep](tool:zep) and its [Graphiti](tool:graphiti), [Letta](tool:letta), [Cognee](tool:cognee), [LangMem](tool:langmem), [Supermemory](tool:supermemory) and [Hindsight](tool:hindsight). They differ mainly in storage (vectors, graph or files) and in who decides: the agent itself or a process in the background. For programming there's [claude-mem](tool:claude-mem).
 
 ### Testing
-LongMemEval asks about details from long histories, about changes ("Where do I live *now*?") and about things never said[^2410.10813]. A study from 2026 finds that today's systems still have clear gaps as an independent layer for agents[^2606.24775].
+LongMemEval asks about details from long histories, about changes ("Where do I live *now*?") and about things never said[^2410.10813]. Its successor LongMemEval-V2 (May 2026) asks whether an agent has learned its way round a workplace, such as a shop's admin pages. Histories kept as plain files and searched by a coding agent did best there, with 72.5% against 48.5% for the best ordinary search. But they were slow[^2605.12493].
+
+A comparison of 12 memory systems found no overall winner. What counts is whether the design fits what the job needs most. Correcting notes one by one was cheaper than rebuilding the whole store[^2606.24775]. So test with your own conversations, and always against the simplest way: keeping everything.
 
 ### Dangers
 - **Out of date:** two addresses, and the older one is found.

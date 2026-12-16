@@ -21,7 +21,7 @@ In 2022 researchers noticed that the sentence "Let's think step by step" was eno
 | **ReAct** | Think, act with a tool, observe, think on | See [agent loop](topic:agent-loop) |
 | **Reflexion** | Write down what was learned after a failure and try again | Medium |
 | **Chain of verification** | Draft, formulate check questions, answer them separately, correct | Medium |
-| **Chain of draft** | Only keywords in place of sentences | Saves tokens |
+| **Chain of draft** | Only keywords in place of sentences[^2502.18600] | Saves tokens |
 
 ### When does it help?
 | Much | Little or not at all |
@@ -30,8 +30,10 @@ In 2022 researchers noticed that the sentence "Let's think step by step" was eno
 | Program code, planning | Sorting into simple categories |
 | Decisions by rules | Style and tone |
 
+An evaluation of over 100 papers confirms it: the large gains come from maths and logic, and elsewhere they're much smaller[^2409.12183].
+
 ### Do you still have to ask for it?
-Today's [reasoning models](topic:reasoning-models) do it without being asked. There the advice turns round: state the goal, not the steps. With smaller, fast models the techniques remain valuable.
+Today's [reasoning models](topic:reasoning-models) do it without being asked. There the advice turns round: state the goal, not the steps. In a test from 2025 "think step by step" brought them hardly anything, only longer waiting. Many ordinary models now write down steps by themselves too, so there the gain has become small[^2506.07142]. With smaller, fast models the techniques remain valuable.
 
 ### Practical tips
 - The result at the *end*. If the model names it first, the rest is only justification.
@@ -39,7 +41,9 @@ Today's [reasoning models](topic:reasoning-models) do it without being asked. Th
 - Leave calculating to a calculator tool.
 
 ### Can you trust the steps?
-Only partly. Studies influenced models with hidden hints, such as "(A) is always right". They followed the hint, and their explanation didn't mention it[^2305.04388][^2307.13702]. The steps help the model to calculate. They aren't a record of why it decided as it did.
+Only partly. Studies influenced models with hidden hints, such as "(A) is always right". They followed the hint, and their explanation didn't mention it[^2305.04388][^2307.13702]. It hasn't gone away with reasoning models: in a study from 2025 they usually admitted to using the hint in fewer than one case in five[^2505.05410].
+
+The steps help the model to calculate. They aren't a complete record of why it decided as it did. Still, they're a useful warning sign for people who supervise AI. Testers reported in December 2026 that this sign is getting weaker, because agents solve more and more without visible steps[^2612.03862].
 # maths
 **Why writing down helps.** Without steps the answer must be found in one go, $P(y|x)$. With steps $z$, a product of simple ones takes its place:
 

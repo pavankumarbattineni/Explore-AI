@@ -28,6 +28,7 @@ Verdict: Believe it, try it out, or put it aside?
 | Axis **doesn't begin at zero** | Small gaps look huge |
 | Test could be **in the training data** | See [evaluation](topic:llm-evaluation) |
 | No code, no details | Can't be checked |
+| **Sources that don't exist** | Written by an AI and not read through. Look up two or three |
 
 ### Good signs
 Several runs with a range. Ablations. A simple baseline that's beaten. Examples where the method *fails*. Code and weights. Somebody else has confirmed it.
@@ -35,7 +36,7 @@ Several runs with a range. Ablations. A simple baseline that's beaten. Examples 
 ### What kind of text is it?
 | Text | Reviewed? |
 |---|---|
-| **Preprint** (arXiv) | No. Only checked roughly for form |
+| **Preprint** (arXiv) | No. Only checked roughly. In September 2026 over 40,000 arrived in one month, twice as many as two years before, and AI tools are one reason. Since October each person may submit [at most two a month](https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/) |
 | **Conference, journal** | By 2 to 4 experts. Finds some errors, not all |
 | **Technical report** by a company | No. Often important, with gaps |
 | **Blog post** | No. Sometimes the clearest explanation |

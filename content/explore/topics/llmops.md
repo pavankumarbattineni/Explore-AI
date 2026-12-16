@@ -29,6 +29,7 @@ Watch: Quality, cost, complaints. Back to the beginning.
 | **A/B test** | Two versions at random, compare what people *do* |
 | **Switch** | Turn off a feature or go back without a new release |
 | **Feedback loop** | Thumbs down → trace → test case |
+| **[Automatic prompt search](topic:prompt-optimization)** | A program tries variants of the prompt and keeps what scores best on the test collection |
 
 ### Three kinds of check
 | Kind | Good for | Cost |
@@ -40,7 +41,7 @@ Watch: Quality, cost, complaints. Back to the beginning.
 Begin with as many program checks as possible.
 
 ### What makes it different from [MLOps](topic:mlops)
-You usually don't train anything, you *configure*. The model belongs to somebody else and can change or be retired. The inputs are free text. And an error isn't "0.3 off" but, say, an invented promise.
+You usually don't train anything, you *configure*. The model belongs to somebody else and can change or be retired. Ask for a fixed, dated version where there is one. The inputs are free text. And an error isn't "0.3 off" but, say, an invented promise.
 
 ### Changing the model
 1. Run the test collection with the old and the new one.
@@ -50,7 +51,7 @@ You usually don't train anything, you *configure*. The model belongs to somebody
 5. Canary, then switch, and keep the old one for a while.
 
 ### Tools
-[LangSmith](tool:langsmith) and [Langfuse](tool:langfuse) connect traces, test collections and comparisons. [promptfoo](tool:promptfoo) and [DeepEval](tool:deepeval) run tests in the build process. More under [observability](topic:llm-observability) and [evaluating models](topic:llm-evaluation).
+[LangSmith](tool:langsmith) and [Langfuse](tool:langfuse) connect traces, test collections and comparisons. [promptfoo](tool:promptfoo), which has been part of OpenAI since 2026 but stays open source, and [DeepEval](tool:deepeval) run tests in the build process. OpenAI's own hosted Evals ended on 30 November 2026. So keep test cases as plain files in your project, not only in somebody's service. More under [observability](topic:llm-observability) and [evaluating models](topic:llm-evaluation).
 # maths
 **When may it be released?** Compare case by case. Of 200 cases, 14 got better, 5 worse, 181 stayed the same. If nothing had changed, better and worse would be equally likely. The probability of 14 or more out of 19 by chance is
 

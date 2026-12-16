@@ -27,8 +27,9 @@ context
 | **Compression** | Keep the important sentences or words, by rule or with a small model | Check that the meaning survives |
 | **Retrieval** | Fetch passages only when needed, see [RAG](topic:rag) | Too many hits are noise too |
 | **Just-in-time loading** | Keep names and links, open the file when its turn comes | Costs an extra step |
+| **Exploring with code** | A huge text stays outside. The model searches it with small programs and calls itself on the pieces[^2512.24601] | Many calls, hard to predict the cost |
 | **[Skills](topic:agent-skills)** | Load instructions only for the task that needs them | The short description has to be good |
-| **Tool selection** | Show 10 fitting tools, not 200 | Changing the list loses the cache |
+| **Tool selection** | Show 10 fitting tools, not 200 | Changing the list loses the cache, unless the provider lets you [add tools later](topic:cache-engineering) |
 | **Notes and plans** | Keep a list of goals and read it again | Has to stay up to date |
 | **[Memory](topic:agent-memory)** | Keep facts between conversations | Forget what's outdated |
 | **Isolation** | Sub-agents with a window of their own | They only know what you tell them |
@@ -54,7 +55,7 @@ Because attention is spread thin. Experiments found that models use information 
 Put stable text first and changing text last. It helps the reader, and it lets the [KV cache](topic:kv-cache) be reused. Editing an early line throws away everything stored after it.
 
 ### Compaction, carefully
-When the window is nearly full, the history is summarised and work goes on. The danger is losing one detail that matters later: an exact number, a rule the person gave. Keep the original outside, and keep decisions, open questions and file names in the summary. [LangGraph](tool:langgraph), [Deep Agents](tool:deep-agents) and [Claude Code](tool:claude-code) each have their own way of doing this.
+When the window is nearly full, the history is summarised and work goes on. The danger is losing one detail that matters later: an exact number, a rule the person gave. Keep the original outside, and keep decisions, open questions and file names in the summary. [LangGraph](tool:langgraph), [Deep Agents](tool:deep-agents) and [Claude Code](tool:claude-code) each have their own way of doing this. Some providers also do it on their side: [Claude](https://platform.claude.com/docs/en/build-with-claude/compaction) and [OpenAI](https://developers.openai.com/api/docs/guides/compaction) can replace old turns by a summary when you ask for it.
 # maths
 **The budget.** With window $W$ and room $O$ reserved for the answer, everything else has to fit:
 

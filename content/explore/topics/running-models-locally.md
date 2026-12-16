@@ -21,9 +21,11 @@ Chat: In the program, or at a local address for other tools.
 | 8 GB | 3 to 4 billion | Summarising, simple questions |
 | 16 GB | 7 to 12 billion | Everyday matters, light programming |
 | 32 GB | 20 to 32 billion | Good all-rounders |
-| 64 to 128 GB (shared) | 70 to 120 billion, or large expert models | Nearly like the paid ones |
+| 64 to 128 GB (shared) | 70 to 120 billion, or large expert models | Closest to the paid ones |
 
 On Macs and some new PCs, processor and graphics share the memory. That's an advantage here.
+
+**Where to begin, as of December 2026:** [Gemma 4](model:gemma-4) in a size that fits, [Qwen3.5 9B](model:qwen3.5-9b) for 16 GB, or [Qwen4-35B](model:qwen4-35b) with only 3 billion active parameters for larger computers. More under [small models](topic:small-models).
 
 ### The programs
 | Program | For |
@@ -45,16 +47,16 @@ As an interface: [Open WebUI](tool:open-webui) or [LibreChat](tool:librechat). W
 ollama run model-name
 ```
 
-After that other programs can reach it at `http://localhost:11434`.
+After that other programs can reach it at `http://localhost:11434`. Look closely at the name, though: Ollama also lists [cloud models](https://docs.ollama.com/cloud). Those run on its servers, not on your computer.
 
 ### Understanding the name of a file
 `Model-8B-Instruct-Q4_K_M.gguf`: 8 billion parameters, trained to follow instructions, 4 bits in the "K" method, medium. Beginners should always take the **Instruct** version. More under [model files](topic:model-hubs-formats) and [quantisation](topic:quantization).
 
 ### If it's too slow
-Probably part of it doesn't fit on the graphics card. Take a smaller model or fewer bits, shorten the context, close other programs, or choose an [expert model](topic:mixture-of-experts): those calculate only a small part per word.
+Probably part of it doesn't fit on the graphics card. Take a smaller model or fewer bits, shorten the context, close other programs, or choose an [expert model](topic:mixture-of-experts): those calculate only a small part per word. With such a model, llama.cpp can also leave the experts in main memory and keep the rest on the card. That costs far less speed than splitting an ordinary model.
 
 ### Safety
-Download only from known publishers. Don't open the port to the internet: thousands of unprotected servers are found there again and again. And read the licence if it's for your business.
+Download only from known publishers. Don't open the port to the internet. In January 2026 researchers reported [175,000 such servers](https://www.sentinelone.com/labs/silent-brothers-ollama-hosts-form-anonymous-ai-network-beyond-platform-guardrails/) in 130 countries, open to anyone. And read the licence if it's for your business.
 # maths
 **Memory for the weights,** with about 10% extra for scales and buffers:
 

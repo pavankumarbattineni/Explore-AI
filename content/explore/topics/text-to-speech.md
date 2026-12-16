@@ -19,12 +19,13 @@ Vocoder: Turn it into an audible wave.
 | Generation | Idea |
 |---|---|
 | **Joining** | Cut up recordings and put them together |
-| **[WaveNet](model:wavenet)** (2016) | Predict each of 24,000 sound values per second[^1609.03499]. Natural and very slow |
+| **[WaveNet](model:wavenet)** (2016) | Predict each of 16,000 sound values per second[^1609.03499]. Natural and very slow |
 | **Tacotron 2** (2017) | Text → spectrogram → wave[^1712.05884] |
 | **All at once** (FastSpeech, VITS) | Not one after the other, so fast |
 | **Codec language model** ([VALL-E](model:vall-e), 2023) | Sound becomes tokens, a language model continues them. Copies a voice from 3 seconds[^2301.02111] |
 | **[Flow matching](topic:flow-matching)** | From noise to the spectrogram in a few steps |
 | **Small and good** ([Kokoro](model:kokoro)) | 82 million parameters, runs anywhere |
+| **Voices by description** (Qwen3-TTS, 2026) | "An older man, calm, slightly hoarse": a new voice that belongs to nobody. Also starts speaking after a tenth of a second[^2601.15621] |
 
 ### What can be controlled?
 Voice, pace, language, pronunciation of individual words, emotion by description ("tired, but friendly") or by marks such as `[laughs]`, and conversations between several people.
@@ -32,16 +33,16 @@ Voice, pace, language, pronunciation of individual words, emotion by description
 ### Voice cloning: the rules
 1. Only with **documented consent** from the person whose voice it is.
 2. Purpose and duration written down, with the right to withdraw.
-3. Labelling and, if available, a [watermark](topic:provenance-watermarks).
+3. Labelling and, if available, a [watermark](topic:provenance-watermarks). OpenAI, for example, has [marked generated speech](https://openai.com/index/advancing-content-provenance/) since July 2026.
 4. Never use it to prove somebody's identity.
 
-Many places have laws on this. For deception there are penalties everywhere.
+Many places have laws on this, see [deepfakes](topic:deepfakes). For deception there are penalties everywhere.
 
 ### Tools
 | | |
 |---|---|
 | **Small, on your own computer** | [Piper](tool:piper), [sherpa-onnx](tool:sherpa-onnx) |
-| **Open with cloning** | [CosyVoice](tool:cosyvoice), [GPT-SoVITS](tool:gpt-sovits), [IndexTTS](tool:index-tts), [VoxCPM](tool:voxcpm) |
+| **Open with cloning** | [CosyVoice](tool:cosyvoice), [GPT-SoVITS](tool:gpt-sovits), [IndexTTS](tool:index-tts), [VoxCPM](tool:voxcpm), [Qwen3-TTS](model:qwen3-tts-1.7b). Check each licence |
 | **As a service** | [ElevenLabs](tool:elevenlabs), [Cartesia](tool:cartesia), [Deepgram](tool:deepgram) |
 | **Training** | [NeMo](tool:nemo) |
 
@@ -56,7 +57,7 @@ $$
 75\cdot8\cdot10=6{,}000\text{ bits per second}
 $$
 
-64 times less. For a language model that's 600 tokens per second of speech, against about 4 for the same content as text.
+64 times less. For a language model that's 600 tokens per second of speech, against about 4 for the same content as text. Newer codecs save more: with 12.5 blocks of 16 numbers, as in Qwen3-TTS, it's 200.
 
 **Coarse to fine.** The 8 numbers come from *residual* quantisation: the first describes the sound roughly, each further one the remaining error:
 
@@ -72,9 +73,9 @@ $$
 1+(1+2+4+\dots+512)=1{,}024
 $$
 
-values back, at 24,000 values per second only 43 ms. With three such blocks it's 128 ms.
+values back, at 16,000 values per second only 64 ms. With three such blocks it's 192 ms.
 
-**Fast enough?** The real-time factor $\frac{\text{time taken}}{\text{length}}$ must be below 1. WaveNet was originally at several hundred: one second of speech took minutes. Today's models are below 0.1.
+**Fast enough?** The real-time factor $\frac{\text{time taken}}{\text{length}}$ must be below 1. The first WaveNet was at about 50: one second of speech took nearly a minute. A year later a new version was [1,000 times faster](https://deepmind.google/blog/wavenet-launches-in-the-google-assistant/). Today's models are below 0.1.
 
 **Quality** is judged by people from 1 to 5 (*mean opinion score*). Good systems are at around 4.5, real recordings likewise. The scale no longer tells them apart, so comparisons in pairs are used.
 # wrong

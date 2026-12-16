@@ -12,8 +12,9 @@ This page is about the *models*. How a whole worker is made from one, with tools
 |---|---|---|
 | 2021 | [Codex](model:codex) | Functions from a description. Basis of the first Copilot[^2107.03374] |
 | 2022 | [AlphaCode](model:alphacode) | Thousands of attempts, filtered by tests. Average in competitions[^2203.07814] |
-| 2023 | [StarCoder](model:starcoder), [Code Llama](model:code-llama) | Open, with documented data and an opt-out[^2305.06161] |
-| 2024 | DeepSeek-Coder | Open, level with the best[^2401.14196] |
+| 2023 | [StarCoder](model:starcoder) | Open, with documented data and an opt-out for authors[^2305.06161] |
+| 2023 | [Code Llama](model:code-llama) | Free weights, built on Llama 2 |
+| 2024 | DeepSeek-Coder | Open, ahead of GPT-3.5 in its makers' tests[^2401.14196] |
 | since 2024 | [Reasoning models](topic:reasoning-models) | Learned from tests as reward |
 
 Today there's hardly any separate "code model". The large general models are also the best programmers.
@@ -40,13 +41,15 @@ Projects: The same in whole repositories with tools.
 | **Explaining** | Often the most valuable function in unfamiliar projects |
 
 ### How it's measured
-**HumanEval** (2021): 164 small functions, practically solved today. **LiveCodeBench:** new tasks every month, against training on the answers. **SWE-bench:** real bugs in real projects. More under [evaluation](topic:llm-evaluation).
+**HumanEval** (2021): 164 small functions, practically solved today. **LiveCodeBench** collects competition tasks with their date, so that you can leave out everything older than the model. **SWE-bench** uses real bugs in real projects[^2310.06770].
+
+Careful with the last one. Its best-known part, *Verified*, has leaked into the training data, and OpenAI [stopped reporting it](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) in February 2026. In the successor, *SWE-Bench Pro*, 480 of 731 tasks had to be repaired or removed[^2610.24206]. Newer tests such as DeepSWE use tasks written from scratch[^2607.07946]. More under [evaluation](topic:llm-evaluation).
 
 ### Dangers
 | Danger | Protection |
 |---|---|
 | Invented functions and packages | Look in the documentation. Attackers register such names |
-| Security holes | Scanner and review. Models learned from insecure examples too |
+| Security holes | Scanner and review. Models learned from insecure examples too. In [Veracode's tests](https://www.veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62) of October 2026, 38% of the generated pieces of code had a flaw |
 | Old versions | Provide current documentation, with [Context7](tool:context7) for example |
 | Licences | Check long, literally identical passages |
 | Works, but nobody understands it | Have it explained, simplify, cut |

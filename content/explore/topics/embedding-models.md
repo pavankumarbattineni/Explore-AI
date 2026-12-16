@@ -27,7 +27,10 @@ Compress: Form one vector, from the average or the last word.
 | **With an instruction** | "Find the matching law for this question: …" |
 | **Question and document separately** | Different prefixes, such as `query:` and `passage:` |
 | **Multilingual** | Question in Hindi, document in English |
-| **With images** | Text and pictures on the same map, see [vision and language](topic:vision-language-models) |
+| **With images, sound and video** | Everything on the same map: a question in words finds a chart or a moment in a film. [Gemini](tool:gemini-api) Embedding 2 does this as a service[^2605.27295], [EmbeddingGemma 2](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2) with 740 million parameters on your own device |
+| **Rounded numbers** | 1 byte or even 1 bit per number in place of 4 bytes. Much smaller, slightly less exact. Often followed by a second look at the best hits with full numbers |
+| **Shared map, different sizes** | A large model for the documents, a small fast one for the questions. [Voyage](tool:voyage) offers a family like this |
+| **Context before cutting** | Read the whole document first, then form a vector per piece, see [chunking](topic:chunking) |
 | **Code** | Finds functions by description |
 | **Sparse or per word** | See [retrieval](topic:retrieval) and [reranking](topic:reranking) |
 

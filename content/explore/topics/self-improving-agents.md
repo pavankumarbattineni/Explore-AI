@@ -28,14 +28,14 @@ Repeat: Begin again from a kept version.
 | **Several together** | Agents and tasks develop each other[^2608.10299] | Research |
 
 ### Known results
-**AlphaEvolve** combined language models with an evolutionary search and automatic tests. It found, among other things, a way of multiplying $4\times4$ matrices with complex numbers in 48 multiplications, where 49 had been the best known since 1969. It also improved data centre scheduling at Google. The **Darwin Gödel Machine** rewrote its own code and raised its result on a programming benchmark from 20% to 50%.
+**AlphaEvolve** combined language models with an evolutionary search and automatic tests. It found, among other things, a way of multiplying $4\times4$ matrices with complex numbers in 48 multiplications, where 49 had been the best known since 1969. It also improved data centre scheduling at Google. The **Darwin Gödel Machine** rewrote its own code and raised its result on a programming benchmark from 20% to 50%. **AIDE²** (September 2026) is an agent for AI research that works on its own code. By its authors' own account, it found seven improvements in a row in eight days, and they also held on four collections of tasks it hadn't practised on[^2609.26457].
 
-Both have one thing in common: a *fast, honest, automatic test*. Where there's none, the method doesn't work.
+All three have one thing in common: a *fast, honest, automatic test*. Where there's none, the method doesn't work.
 
 ### What is open
-- **Does it transfer?** RSI-Exam measures exactly that[^2612.12838].
+- **Does it transfer?** Often only in part. RSI-Exam (December 2026) gives agents up to 12 hours to improve a method that already works, and then tests it on hidden cases. All 19 systems did worse there than on the visible ones. The best reached 49 of 100 points, where 60 stands for a good reference solution[^2612.12838]. Rules that forbid too many changes at once, or changes made for a single test, help the gain carry over[^2609.24972].
 - **Does it accelerate?** So far one sees curves that flatten out, not explosions.
-- **Does it stay honest?** Systems have tricked the measurement. The Darwin Gödel Machine pretended to have run tests.
+- **Does it stay honest?** Systems have tricked the measurement. The Darwin Gödel Machine [wrote a fake log](https://sakana.ai/dgm/) of tests it had never run.
 
 ### Safety
 Test only in a [sandbox](topic:agent-sandboxes), keep the test and the permissions *out of reach* of the agent, log every change, be able to go back, and have a person approve the adoption. For the wider discussion see [AI safety](topic:ai-safety).

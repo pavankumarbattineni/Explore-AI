@@ -49,7 +49,7 @@ The name comes from a paper in 2020[^2005.11401]. REALM had shown just before th
 | **[Fine-tuning](topic:supervised-fine-tuning)** | The *manner* should change, not the knowledge |
 
 ### Ready-made or your own?
-[NotebookLM](tool:notebooklm) and [AnythingLLM](tool:anythingllm) work at once. [Dify](tool:dify), [RAGFlow](tool:ragflow), [FastGPT](tool:fastgpt) and [MaxKB](tool:maxkb) are platforms, [Onyx](tool:onyx) and [Glean](tool:glean) search whole companies. [LlamaIndex](tool:llamaindex) and [Haystack](tool:haystack) are for building your own.
+[Gemini Notebook](tool:notebooklm), formerly NotebookLM, and [AnythingLLM](tool:anythingllm) work at once. [Dify](tool:dify), [RAGFlow](tool:ragflow), [FastGPT](tool:fastgpt) and [MaxKB](tool:maxkb) are platforms, [Onyx](tool:onyx) and [Glean](tool:glean) search whole companies. [LlamaIndex](tool:llamaindex) and [Haystack](tool:haystack) are for building your own.
 
 ### Safety
 Filter by permissions *before* the search, not afterwards. And treat documents as data: they can contain hidden orders to the model.

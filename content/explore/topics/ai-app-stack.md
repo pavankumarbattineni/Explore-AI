@@ -9,7 +9,7 @@ This page is the map. It helps in two ways. When something goes wrong, you know 
 | Layer | Task | Pages about it |
 |---|---|---|
 | **Application** | What people see and do | [Interfaces](topic:chat-interfaces), [coding agents](topic:coding-agents) |
-| **Sequence** | Steps, agents, approvals | [Frameworks](topic:agent-frameworks), [runtimes](topic:agent-runtimes), [sandboxes](topic:agent-sandboxes), [MCP](topic:mcp) |
+| **Sequence** | Steps, agents, approvals | [Frameworks](topic:agent-frameworks), [runtimes](topic:agent-runtimes), [sandboxes](topic:agent-sandboxes), [MCP](topic:mcp), [skills](topic:agent-skills) |
 | **Knowledge** | Reading, searching, remembering | [Parsing](topic:document-processing), [RAG](topic:rag), [memory](topic:agent-memory), [vector databases](topic:vector-databases) |
 | **Operation** | Watching, testing, protecting | [Traces](topic:llm-observability), [tests](topic:llm-evaluation), [guardrails](topic:guardrails), [gateways](topic:model-gateways) |
 | **Model** | Understanding and writing | [Interfaces](topic:using-an-llm-api), [engines](topic:inference-engines), [choosing](topic:choosing-a-model) |
@@ -41,7 +41,7 @@ Trace: Everything is recorded for tomorrow's improvement.
 Look at *one* bad answer and go from bottom to top. Did the model see the right passage? No: knowledge layer. Yes, but misread it: model or prompt. Right answer, but too slow: gateway or engine. Everything right, but nobody uses it: application.
 
 ### Buy or build?
-Build what sets you apart. Buy what everybody needs. And for everything bought, ask: can I get my data out again? Several popular services closed in 2026.
+Build what sets you apart. Buy what everybody needs. And for everything bought, ask: can I get my data out again? Several services closed in 2026, among them the hosted service of neptune.ai, GitHub Models and OpenAI's Agent Builder. Others were bought: [Langfuse](tool:langfuse) by ClickHouse, for example.
 # maths
 **Availability multiplies.** If a request needs five services in a row, each available $99.5\%$ of the time:
 

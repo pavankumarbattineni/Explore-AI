@@ -12,7 +12,7 @@ That's why AI has become a question of concrete and cables: who gets chips, who 
 |---|---|---|
 | **CPU** | Everything, one thing after the other | In every computer |
 | **GPU** | Thousands of calculations at once, flexible | NVIDIA with [CUDA](tool:cuda), AMD with [ROCm](tool:rocm) |
-| **TPU and other AI chips** | Large matrix units, less flexible, economical | [Google TPU](tool:google-tpu), Amazon Trainium |
+| **TPU and other AI chips** | Large matrix units, less flexible, economical | [Google TPU](tool:google-tpu), [Amazon Trainium](https://aws.amazon.com/ai/machine-learning/trainium/) |
 | **On-chip memory** | Weights right next to the arithmetic, very fast writing | [Groq](tool:groq), [Cerebras](tool:cerebras) with a chip the size of a plate |
 | **NPU** | Very economical, in phones and laptops | See [on-device AI](topic:on-device-ai) |
 | **[Neuromorphic and quantum](topic:neuromorphic-quantum)** | Research | |
@@ -22,6 +22,23 @@ That's why AI has become a question of concrete and cables: who gets chips, who 
 2. **Memory bandwidth:** decides the speed of *writing*.
 3. **Computing power:** decides *training* and reading prompts. Always ask "at how many bits?"
 4. **Link to the neighbours:** decides how many chips work well together.
+
+### Chips of 2026 in comparison
+Figures from the makers, for one chip, as of December 2026:
+
+| Chip | Memory | Memory bandwidth |
+|---|---|---|
+| NVIDIA [H100](https://www.nvidia.com/en-us/data-center/h100/) (2022, for comparison) | 80 GB | 3.35 TB/s |
+| NVIDIA [Rubin](https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/) | 288 GB | 19.2 TB/s |
+| AMD [MI455X](https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html) | 432 GB | 23.3 TB/s |
+| Google [TPU 8i](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive) | 288 GB | 8.6 TB/s |
+| Amazon [Trainium3](https://aws.amazon.com/ai/machine-learning/trainium/) | 144 GB | 4.9 TB/s |
+| NVIDIA [Groq 3 LPU](https://www.nvidia.com/en-us/data-center/lpx/) | 0.5 GB on the chip | 150 TB/s |
+
+Such tables don't name a winner. Price, electricity, software and the links between the chips count just as much.
+
+### Two kinds of chip for one answer
+Reading a prompt needs computing power, writing needs bandwidth. So in 2026 makers began to pair two kinds. NVIDIA licensed the technology of the start-up Groq and puts racks of these fast, tiny-memory chips beside its GPUs, where both work on every word together. Amazon and Cerebras [are building](https://www.cerebras.ai/blog/cerebras-is-coming-to-aws) a system in which Trainium reads and the giant Cerebras chip writes. For the same reason Google now makes separate TPUs for training (8t) and for answering (8i).
 
 ### What a job needs
 | Job | Limit |

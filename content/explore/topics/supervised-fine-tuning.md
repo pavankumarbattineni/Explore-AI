@@ -34,6 +34,18 @@ LIMA reached a good conversational style with only 1,000 hand-picked examples[^2
 ### The chat template
 Special tokens mark who is speaking: system, user, assistant, tool. If the template in use differs from the one in training, quality drops noticeably. This is among the most common mistakes.
 
+### Who still lets you train?
+As of December 2026:
+
+| Way | State |
+|---|---|
+| **Open weights, yourself** | Always possible, and nobody can switch the result off. See [tools](topic:post-training-tools) |
+| **Open weights, as a service** | [Tinker](tool:tinker), [Together](tool:together-ai), [Fireworks](tool:fireworks-ai) |
+| **Closed models in the cloud** | Google offers it for [several Gemini models](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning), Amazon for its [Nova models](https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-fine-tuning.html) |
+| **OpenAI** | [No new jobs](https://developers.openai.com/api/docs/deprecations) since 15 December 2026. Tuned models run only until their base model is retired |
+
+The lesson: keep your examples. They can be used with the next model, the tuned weights can't.
+
 ### What can go wrong
 - **Forgetting:** other abilities suffer. Mix in general data, use a smaller learning rate or [LoRA](topic:lora).
 - **Confident inventing:** train it on answers to things it doesn't know, and it learns to [make things up](topic:hallucination).

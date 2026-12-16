@@ -5,7 +5,7 @@ This is why video is so much harder than a single picture. Every page can be bea
 
 The solution was to stop drawing page after page. Today's models treat the whole clip as *one* block of space and time and work on all the pages at once. Then the third page already knows what will happen on the last.
 
-Since 2024 the results have been startling. Recently they've even come with matching sound. The limits lie in length and in the story. Ten seconds are brilliant, ten minutes are still craftsmanship with many cuts.
+Since 2024 the results have been startling. By now most of them come with matching sound. The limits lie in length and in the story. Half a minute in one go is possible, ten minutes are still craftsmanship with many cuts.
 # how
 ```steps
 Compress: A video VAE shrinks the clip in height, width and time.
@@ -15,7 +15,7 @@ Clear: A Transformer looks at all the cubes together and removes noise.
 Unpack: The decoder makes frames, and often sound, from it.
 ```
 
-The idea of carrying diffusion over to video was published in 2022[^2204.03458]. [Sora](model:sora) showed in 2024 how far you get with sheer size.
+The idea of carrying diffusion over to video was published in 2022[^2204.03458]. [Sora](model:sora) showed in 2024 how far you get with sheer size. OpenAI has since [given it up](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation): the app closed in April 2026, the interface for developers in September.
 
 ### What can go in?
 Text, a first frame, a first *and* last frame, reference pictures of people and objects, a camera movement, an existing video that's to be changed, sound for lip movements, or a pose.
@@ -30,11 +30,23 @@ Text, a first frame, a first *and* last frame, reference pictures of people and 
 | **Distilling** | A few steps in place of 50 |
 | **Sound as well** | Both in the same model, so that steps and footfall match |
 | **Reward** | Fine-tuning by human preferences |
+| **Changing by instruction** | "Make it rain", without starting again |
 
-### The models
-| Open | Closed |
+### The models, as of December 2026
+| With open weights | Good to know |
 |---|---|
-| [Wan](model:wan-2.1)[^2503.20314], HunyuanVideo[^2412.03603], [LTX](tool:ltx-video) | [Veo](model:veo-3), [Seedance 2](model:seedance-2)[^2604.14148], [Kling](tool:kling), [Runway](tool:runway), [Luma](tool:luma), [Pika](tool:pika), [Hailuo](tool:hailuo) |
+| [LTX-2.5](model:ltx-2.5), [Lightricks](tool:ltx-video) | With sound. Own licence |
+| [MiniMax H3](model:minimax-h3) | Up to 15 seconds with stereo sound. Own licence |
+| [Kandinsky 6.0](model:kandinsky-6.0-video-pro) | With sound. MIT licence |
+| [Wan](model:wan-2.1)[^2503.20314], Alibaba | Version 2.2 is open. We found no weights for the main models after it |
+| HunyuanVideo[^2412.03603], Tencent | Version 1.5 is small enough for a good graphics card |
+
+| Only as a service | Good to know |
+|---|---|
+| [Seedance 2.5](model:seedance-2.5), ByteDance, after [2.0](model:seedance-2)[^2604.14148] | Up to 30 seconds in one go, can be extended twice |
+| [Kling 4.0](model:kling-4.0), [Kuaishou](tool:kling) | Up to [30 seconds](https://kling.ai/blog/kling-4-vs-3) in one go |
+| [Gemini Omni](model:gemini-omni) and [Veo](model:veo-3.1), Google | Omni changes a video step by step in conversation |
+| [Runway](tool:runway), [Luma](tool:luma), [Pika](tool:pika), [Hailuo](tool:hailuo) | Work surfaces with models of their own, some also with other makers' |
 
 **Programs to work with:** [Google Flow](tool:google-flow) for whole scenes, [ComfyUI](tool:comfyui) for full control. **Speaking avatars:** [HeyGen](tool:heygen), [Synthesia](tool:synthesia).
 

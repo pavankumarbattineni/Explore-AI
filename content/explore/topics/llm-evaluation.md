@@ -23,12 +23,19 @@ The second one hardly anybody does. It takes an afternoon, and it's worth more t
 |---|---|
 | **MMLU** | Knowledge from 57 subjects[^2009.03300]. Practically solved |
 | **GPQA** | Questions at PhD level that can't simply be looked up[^2311.12022] |
-| **Humanity's Last Exam** | 2,500 very hard questions by specialists[^2501.14249] |
-| **SWE-bench** | Repairing real software faults |
-| **ARC-AGI** | Recognising new patterns |
+| **Humanity's Last Exam** | 2,500 very hard questions by specialists[^2501.14249]. A later check could confirm only 668 of them as they stood, and repaired 1,143[^2602.13964] |
+| **SWE-bench** | Repairing real software faults. Its best-known part, *Verified*, has leaked |
+| **ARC-AGI** | Working out new puzzles. In version 3 they are small games without instructions[^2603.24621] |
 | **HELM** | Many aspects at once, including [fairness](topic:bias-fairness)[^2211.09110] |
 
 Every test ages. First nobody can do it, then everyone can, then the differences are only noise.
+
+### How tests wear out
+- **They leak.** In February 2026 OpenAI [stopped reporting](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) SWE-bench Verified. The leading models it tested could repeat some of the solutions from memory.
+- **They contain mistakes.** In the successor *SWE-Bench Pro*, 480 of 731 tasks had to be repaired or removed[^2610.24206].
+- **They're solved.** On ARC-AGI-3 the best models managed less than 1% in March 2026. In September one reached [almost 100%](https://arcprize.org/blog/astra). With a simpler program around it, the *same* model got 63%.
+
+What helps: tasks written from scratch, as in DeepSWE[^2607.07946], questions that stay secret, and new ones at regular intervals. More under [coding agents](topic:coding-agents).
 
 ### Build your own test
 ```steps
@@ -40,12 +47,13 @@ Understand: Sort the mistakes into groups. That's the most valuable part.
 Keep: Run it again at every change of model or prompt.
 ```
 
-### Five questions for any table
+### Six questions for any table
 1. Which version, and with how much thinking time?
 2. One attempt, or the best of many?
 3. Could the questions have been in the training data (**contamination**)?
 4. Who measured, the manufacturer or somebody independent?
 5. Is the gap larger than the noise?
+6. Which program and which tools surrounded the model?
 
 ### Tools
 [LM Evaluation Harness](tool:lm-eval-harness), [LightEval](tool:lighteval) and [HELM](tool:helm) run public tests. [LangWatch](tool:langwatch), [TruLens](tool:trulens), [Galileo](tool:galileo) and [Patronus](tool:patronus) measure your own application. [Arena](tool:arena) and [Artificial Analysis](tool:artificial-analysis) publish comparisons.

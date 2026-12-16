@@ -28,7 +28,9 @@ Answer: With a source for every claim, and open questions stated.
 | **Database query** | Figures, see [text to SQL](topic:text-to-sql) |
 | **Web search** | Current matters |
 
-With files that have good names, simple text search plus reading often beats any vector database. [Coding agents](topic:coding-agents) mostly work like this: they search like a programmer.
+In a folder of files with good names, simple text search plus reading is often enough. [Coding agents](topic:coding-agents) mostly work like this: they search like a programmer.
+
+That changes with size. In a controlled study from 2026 this way led on small collections. From about 10 million tokens on, a ranked keyword index ([BM25](topic:retrieval)) was better, by almost 20 points on the largest, and each question cost far less[^2607.26497]. The rule of thumb: let an index find the candidates, and let the agent read them. How the hits are shown to the model matters too. The same search gave quite different results in different programs[^2605.15184].
 
 ### The techniques
 | Technique | Idea |
@@ -36,9 +38,9 @@ With files that have good names, simple text search plus reading often beats any
 | **Splitting** | One question becomes several |
 | **Routing** | To the right source |
 | **Iterating** | Each hit leads to the next query |
-| **Self-criticism** | "Does this passage answer the question?" |
+| **Self-criticism** | "Does this passage answer the question?"[^2310.11511] If not, search elsewhere[^2401.15884] |
 | **Several searchers** | Each with its own topic and window |
-| **Trained searchers** | Models that practised searching by [reinforcement learning](topic:grpo) |
+| **Trained searchers** | Models that practised searching by [reinforcement learning](topic:grpo), such as Search-R1[^2503.09516] |
 
 WebGPT showed the principle in 2021 in a text browser[^2112.09332], and a survey describes the many forms since then[^2501.09136]. If a whole report is the goal, see [deep research](topic:deep-research-agents).
 

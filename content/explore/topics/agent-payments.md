@@ -10,21 +10,25 @@ It's early days. The technology exists, the habits and the law don't yet.
 ### The proposals
 | Standard | From | Solves |
 |---|---|---|
-| **[AP2](tool:ap2)** | Google with many partners | *Proof*: signed mandates for intention, basket and payment |
-| **[Agentic Commerce Protocol](tool:agentic-commerce-protocol)** | OpenAI and Stripe | *Checkout*: shop and assistant settle a purchase in the chat |
-| **[x402](tool:x402)** | Coinbase and others | *Machine to machine*: pay for a single request |
+| **[AP2](tool:ap2)** | Google, given to the [FIDO Alliance](https://fidoalliance.org/fido-alliance-to-develop-standards-for-trusted-ai-agent-interactions/) in April 2026 | *Proof*: signed mandates for the basket and for the payment |
+| **[Universal Commerce Protocol](tool:universal-commerce-protocol)** (UCP) | Google, Shopify and large retailers, since January 2026. Amazon, Meta, Microsoft and Stripe joined later | *The whole visit to the shop*: search, basket, checkout |
+| **[Agentic Commerce Protocol](tool:agentic-commerce-protocol)** | OpenAI and Stripe | *Shop and assistant*: product lists and checkout |
+| **[x402](tool:x402)** | Begun by Coinbase, with a [foundation of its own](https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications) since July 2026 | *Machine to machine*: pay for a single request |
+| **[Machine Payments Protocol](tool:machine-payments-protocol)** | Stripe and Tempo | The same purpose as x402 |
 | **Card networks** | Visa, Mastercard | Tokens for agents, with limits |
 
-They don't exclude one another. One proves what was wanted, another moves the money.
+They don't exclude one another. One proves what was wanted, another moves the money. UCP, for example, can use AP2 for the proof.
+
+Paying inside the chat has turned out harder than expected. In [March 2026](https://openai.com/index/powering-product-discovery-in-chatgpt/) OpenAI stepped back from its own checkout in ChatGPT. Shops may use theirs again, and the chat concentrates on finding products.
 
 ### A purchase with mandates
 ```steps
-Intend: You sign: running shoes, size 42, at most 120, until Friday.
+Intend: You say what you want: running shoes, size 42, at most 120, until Friday.
 Search: The agent compares shops.
 Fill: The shop signs the basket: this model, 99, delivery Thursday.
-Approve: You confirm, or it lies within your limit.
+Approve: You sign this basket and this payment. Or you signed the limits beforehand, and the agent signs within them.
 Pay: The payment service gets a token, never your card number.
-Prove: The chain of signatures shows later who wanted what.
+Prove: The signatures and receipts show later who wanted what.
 ```
 
 ### Paying without an account: x402
@@ -33,7 +37,7 @@ The web has had a status code "402 Payment Required" since the 1990s that was ha
 ### What has to be settled
 | Question | State |
 |---|---|
-| Who is liable for a wrong purchase? | Open, depends on the country and contract |
+| Who is liable for a wrong purchase? | Mostly open when *your* agent errs. It depends on the country and contract. For the other side the UK has been clear since March 2026: a company answers for its AI agents [as it does for its staff](https://www.gov.uk/government/publications/complying-with-consumer-law-when-using-ai-agents/complying-with-consumer-law-when-using-ai-agents) |
 | Returns and cancellation | Rights exist, the procedure doesn't yet |
 | Fraud with fake shops | Reputation systems are beginning |
 | May the agent be influenced by adverts? | Disputed |
@@ -55,13 +59,13 @@ A prepaid card or virtual card with a low limit. Confirm every purchase. Only kn
 
 For requests costing cents, either many are collected into one bill or another payment system is needed.
 
-**The chain of proofs.** Each mandate contains the fingerprint of the one before:
+**Tying the proofs together.** The shop signs the basket $b$. Both mandates of AP2 then contain its fingerprint $H(b)$:
 
 $$
-m_2=(\text{basket},\,H(m_1)),\qquad m_3=(\text{payment},\,H(m_2))
+m_{\text{basket}}=(\text{consent},\,H(b)),\qquad m_{\text{payment}}=(\text{amount, method},\,H(b))
 $$
 
-each signed by the person responsible. If someone changes the basket afterwards, $H(m_2)$ no longer matches. The order can be checked by anyone, without trusting the agent.
+each signed by you, or by the agent within limits you signed. If someone changes the basket afterwards, $H(b)$ no longer matches, and both mandates are worthless. The shop and the bank can check that without trusting the agent.
 
 **Where should the limit be?** If a purchase is wrong with probability $p$ and an amount $x$ is then lost, while confirming costs you effort worth $c$:
 

@@ -20,21 +20,29 @@ A much-quoted study from 2023 estimated that around 80% of US employees work in 
 | Study | Result | Note |
 |---|---|---|
 | **Programming task**, 2023 | 56% faster[^2302.06590] | A single, clearly defined task |
-| **Customer service**, 2023 | 14% more cases, beginners 34% | Experienced people gained little |
+| **Customer service**, published 2025 | 15% more cases solved per hour, beginners 30%[^2304.11771] | Experienced people gained little |
 | **Writing**, 2023 | 40% faster, better marks | Short texts |
 | **Consultants**, 2023 | Clearly better on suitable tasks, *worse* on an unsuitable one | The boundary isn't visible from outside |
 | **Experienced open-source developers**, early 2025 | **19% slower**, though they believed they were 20% faster[^2507.09089] | 16 people, their own large projects |
 
-For the last one the authors tried a repetition. In February 2026 they reported signs of a speed-up, but no reliable number, because many participants no longer wanted to work *without* AI. They now regard the old result as historical.
+For the last one the authors tried a repetition. In [February 2026](https://metr.org/blog/2026-02-24-uplift-update/) they reported that developers from the first study now needed about 18% *less* time. The range is wide, from 38% less to 9% more, and the authors call it weak evidence: many participants no longer wanted to work without AI, so the tasks where it helps most were missing.
 
 Three patterns remain: beginners often gain more than experts, the kind of task decides, and **the feeling of being faster isn't a measurement**.
 
 ### What's open?
-- **Entry-level jobs.** If AI does the simple tasks, where do beginners learn? Some data show fewer new hires in exposed occupations. How much of that is due to AI and how much to the economy is disputed.
+- **Entry-level jobs.** If AI does the simple tasks, where do beginners learn? Two large studies looked at payroll and register data, see below. At first sight they disagree.
 - **Pay.** Gains can go to the employees, the customers or the owners.
 - **Skill.** Who never writes any more forgets how. Pilots know this from the autopilot.
 - **Intensity.** Time gained often turns into more work, not into leisure.
 - **Agents.** A survey describes systems that take on whole work processes[^2610.35845]. How reliable they are in everyday life is still being measured.
+
+### What the job figures show so far
+| Study | Finding |
+|---|---|
+| **USA**, payroll data up to [June 2026](https://digitaleconomy.stanford.edu/news/canariesaug26/) | No widespread loss of jobs. But among 22 to 25-year-olds, employment in highly exposed occupations is about 19% lower than if it had kept pace with less exposed ones. A year earlier it was 15%. Firms hire fewer beginners, they don't dismiss more |
+| **Denmark**, registers up to [December 2024](https://www.brookings.edu/articles/still-waters-rapid-currents-early-labor-market-transformation-under-generative-ai/) | No effect on pay or hours, for workers or for firms. Anything above 2% can be ruled out. The tasks change, though |
+
+The Danish figures hold a clue. There too, beginners' jobs in several exposed occupations have become fewer since 2022. But that happened just as much in firms that don't encourage chatbots as in those that do. So the decline is real, and how much of it is due to AI is still disputed. Other explanations are the economy, trends that began earlier, and remote work.
 
 ### What you can do
 ```steps

@@ -14,10 +14,11 @@ It stands for an entire craft. Behind every chatbot there's software that decide
 | **Paged memory** | Hand out the [cache](topic:kv-cache) in small blocks, without gaps |
 | **Prefix sharing** | Store common beginnings only once[^2312.07104] |
 | **Chunked prefill** | Read long prompts in pieces, so that others don't stall |
-| **Separate reading and writing** | Prefill and decode on different machines, because they need different things[^2401.09670] |
+| **Separate reading and writing** | Prefill and decode on different machines, because they need different things[^2401.09670]. Since 2026 even on [different kinds of chip](topic:ai-hardware) |
 | **Cache storage** | Keep caches in main memory or on disk and fetch them when needed[^2407.00079] |
 | **Cache-aware routing** | Send a request to where its beginning is already stored |
 | **[Speculative decoding](topic:speculative-decoding)** | Several tokens per pass |
+| **Spreading the experts** | For large [expert models](topic:mixture-of-experts): divide the experts over many cards, and keep copies of the popular ones |
 | **Priorities** | Chat before overnight jobs |
 | **Autoscaling** | More machines in the afternoon, fewer at night |
 
@@ -43,6 +44,7 @@ Stream: Send token by token.
 - **Cold start:** loading a large model takes minutes. Keep a reserve.
 - **Conflicting aims:** the fullest cache, the shortest queue and fairness can't all be reached at once.
 - **Very different requests:** 50 or 500,000 tokens.
+- **Failures:** with hundreds of cards one is always breaking. Requests must be able to move on without starting again.
 - **Overload:** politely turning some away is better than being slow for everyone.
 # maths
 **Static against continuous.** Four answers with 10, 20, 30 and 100 tokens. In a rigid group all seats are occupied for 100 steps:

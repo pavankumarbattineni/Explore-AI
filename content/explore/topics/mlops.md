@@ -33,6 +33,8 @@ An overview of the roles, principles and components is given in a paper from 202
 | **Watching** | Drift and quality | [Evidently](tool:evidently) |
 | **All from one supplier** | | [SageMaker](tool:sagemaker), [Databricks](tool:databricks), [Gemini Agent Platform](tool:gemini-agent-platform) |
 
+**Keep your records portable.** Experiment tracking is a service that can close: neptune.ai's stopped in March 2026, and Weights & Biases moved into CoreWeave Forge in September. Export settings, results and models regularly in an open format.
+
 ### When the world changes
 | Kind | What changes | Example |
 |---|---|---|
@@ -41,10 +43,13 @@ An overview of the roles, principles and components is given in a paper from 202
 | **Label drift** | How often something occurs | More fraud before the holidays |
 | **Broken data** | A field is empty or in another unit | Euros became cents |
 
-The last is the most common and the easiest to prevent.
+The last is common and the easiest to prevent.
 
 ### Levels of maturity
 0. By hand, from a notebook. 1. Training runs automatically. 2. Tests and release run automatically too. Most teams do well with level 1. Not every model needs level 2.
+
+### Handing over safely
+A new model shouldn't take over in one go. In **shadow mode** it predicts alongside the old one, and nobody sees its answers. As a **canary** it gets a small share of the cases. With **champion and challenger** both run for longer on real cases, and the better one stays. The old one remains ready, so that you can go back within minutes.
 
 ### Typical traps
 **Training and use calculate differently.** The same feature, programmed twice, with a small difference. **Feedback loops:** a model that decides who gets a loan only sees repayments from those it approved. **Nobody responsible** once the project is over.

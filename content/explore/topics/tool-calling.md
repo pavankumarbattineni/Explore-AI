@@ -33,6 +33,8 @@ Searching, calculating, running code, databases, files, e-mail, calendars, other
 | **Hosted** | The provider runs search or code itself, for example in the [Responses API](tool:openai-responses) |
 | **By a standard** | [MCP](topic:mcp) makes a tool usable in many programs |
 
+The last two savings have become standard. [OpenAI](https://developers.openai.com/api/docs/guides/tools-tool-search) and [Anthropic](https://www.anthropic.com/engineering/advanced-tool-use) both offer a search for tools and calling by program code. Searching doesn't only save tokens. In Anthropic's own test with a large collection, one model chose and used tools correctly in 74% of cases in place of 49%, and a stronger one in 88% in place of 80%.
+
 ### Good tools for models
 - **A name and description** as for a new colleague: when to use it, when not, what comes back.
 - **Few and distinct.** Ten clear ones beat fifty similar ones.

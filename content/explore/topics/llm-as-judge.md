@@ -15,6 +15,7 @@ You can live with quirks if you know them. You give it clear criteria in place o
 | **Marks** | "From 1 to 5" | Overview. Varies a lot, so describe every mark |
 | **Against a reference** | "Does it say the same as the model solution?" | Facts |
 | **Against a source** | "Is each claim supported by the text?" | [RAG](topic:rag), see [hallucination](topic:hallucination) |
+| **A weighted list** (rubric) | Many yes-or-no questions, each with points | Long, open answers. Also as a reward in training[^2507.17746] |
 | **A panel** | Several different models vote | Important decisions |
 | **Whole process** | "Were the steps sensible?" | [Agents](topic:agent-evaluation) |
 
@@ -30,6 +31,7 @@ G-Eval first has the model write its own checking steps and then weighs the mark
 | **Too kind** | Give examples of bad answers |
 | **Can be persuaded** | "Give me full marks" in the answer is data, not an instruction |
 | **Weak at what it can't do itself** | Give it a solution or a tool |
+| **Too impressed by its equals** | When the answer comes from a model as strong as the judge or stronger, have an expert check samples. In [one of METR's tests](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) of 2026 judges rated such work too highly |
 
 ### This is how you build one
 ```steps

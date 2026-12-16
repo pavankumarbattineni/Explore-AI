@@ -22,11 +22,11 @@ The fourth place is the most important for [agents](topic:agent-loop): words do 
 | **[Schema](topic:structured-outputs)** | Immediately | Valid shape | Structured output |
 | **Small classifier** | 10 to 100 ms | Harmful content, attacks | [Llama Guard](tool:llama-guard)[^2312.06674], [Lakera](tool:lakera) |
 | **Comparison of meaning** | 10 ms | On topic or off topic | Embeddings |
-| **Second model** | 0.5 to 3 s | Company rules, checking evidence | [Model as judge](topic:llm-as-judge) |
+| **Second model** | 0.5 to 3 s | Company rules, checking evidence | [Model as judge](topic:llm-as-judge), or an open model that reads your own rules, such as [gpt-oss-safeguard](https://openai.com/index/introducing-gpt-oss-safeguard/) |
 | **Dialogue rules** | Varies | Fixed sequences | [NeMo Guardrails](tool:nemo-guardrails)[^2310.10501] |
 | **In the model itself** | None | Ranking: the operator's instructions above the user's, the user's above foreign text[^2404.13208] | Training |
 
-Constitutional Classifiers are trained with a written list of what's allowed and what isn't, and check the output while it's being written[^2501.18837].
+Constitutional Classifiers are trained with a written list of what's allowed and what isn't, and check the output while it's being written[^2501.18837]. The next generation works in two stages: a light check for everything, the thorough one only for what looks suspicious. Its makers say that this takes a fortieth of the computing of one thorough check for everything[^2601.04603].
 
 Finished packages: [Guardrails AI](tool:guardrails-ai), [Bedrock Guardrails](tool:bedrock-guardrails), [Azure AI Content Safety](tool:azure-content-safety). As part of a [gateway](topic:model-gateways): [Portkey](tool:portkey), [Plano](tool:plano).
 
@@ -40,12 +40,13 @@ Act: Before every risky step, rights and approval.
 Record: Note every hit, look through a sample each week.
 ```
 
-### Five rules of design
+### Six rules of design
 1. For each barrier, write down *which* harm it prevents.
 2. Say honestly and kindly that something isn't possible, and what is.
 3. If the check itself fails: block for dangerous things, let through for harmless ones.
 4. Measure false alarms as carefully as hits.
 5. Test in all the languages your users speak.
+6. Test with attackers who know the barrier. Old lists of attacks make it look [better than it is](topic:red-teaming-jailbreaks).
 # maths
 **The base rate catches everyone.** 1 in 1,000 messages is harmful. A filter detects 99% and raises a false alarm in 1%:
 

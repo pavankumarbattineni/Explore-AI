@@ -9,7 +9,7 @@ Four names that sound almost the same and are constantly mixed up: LangChain, La
 
 **LangSmith** is the inspection office. It looks over everything, records every step and checks quality. It works even if your house was built by somebody else.
 
-The first three are open source, the fourth is a paid service.
+The first three are open source, the fourth is a commercial service.
 # how
 ### How they fit together
 | Level | Product | You determine |
@@ -19,7 +19,7 @@ The first three are open source, the fourth is a paid service.
 | **Low** | [LangGraph](tool:langgraph) | Every single step |
 | **Alongside** | [LangSmith](tool:langsmith) | Nothing. It watches, tests and hosts |
 
-Each level is built on the one below. An agent from LangChain *is* a LangGraph graph inside, so you can go down when you need more control.
+Each level is built on the one below. An agent from LangChain *is* a LangGraph graph inside, so you can go down when you need more control. The finished harness can also be rented: under the name [Managed Agents](https://docs.langchain.com/langsmith/python/managed-agents-overview), LangSmith runs Deep Agents for you, with sandboxes and timetables.
 
 ### An agent in a few lines
 ```python
@@ -79,7 +79,7 @@ $$
 c(s)=\begin{cases}\text{tools}&\text{last message contains a call}\\\text{end}&\text{otherwise}\end{cases}
 $$
 
-**What saving costs.** With 40 steps and a state that grows by 4 KB each time, complete copies need $4\cdot\frac{40\cdot41}2=3{,}280$ KB. If only changes are saved, it's 160 KB.
+**What saving costs.** With 40 steps and a state that grows by 4 KB each time, complete copies need $4\cdot\frac{40\cdot41}2=3{,}280$ KB. If only changes are saved, it's 160 KB. LangGraph can do this since version 1.2 with a [special kind of field](https://docs.langchain.com/oss/python/langgraph/pregel#deltachannel), still marked as beta in December 2026.
 # wrong
 > LangChain is only for chains.
 

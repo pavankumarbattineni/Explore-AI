@@ -50,6 +50,8 @@ Colorado's first law, of 2024, was broader. It was replaced in May 2026 before i
 
 A [presidential order](https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/) of December 2025 aims to push back state laws: it set up a group of government lawyers to challenge them in court and ties some federal money to them. An order on its own can't repeal a state law, and we found no federal law that does.
 
+On hiring, the federal authority for equal opportunities, the EEOC, [voted in December 2026](https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures) to withdraw the selection standards in its old guidelines, and with them the "four-fifths rule". The ban on discrimination stays. See [bias and fairness](topic:bias-fairness).
+
 ### Elsewhere
 | Country | Approach |
 |---|---|

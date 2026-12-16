@@ -32,15 +32,18 @@ Keep: Run it at every change to the model, prompt or tools.
 ### Well-known benchmarks
 | Name | Tests |
 |---|---|
-| **SWE-bench**, Terminal-Bench | [Software](topic:coding-agents), command line |
-| **τ-bench** | Customer service with rules and a simulated customer[^2406.12045] |
-| **GAIA** | Everyday questions with research and tools[^2311.12983] |
-| **OSWorld, WebArena** | [Operating computers](topic:computer-use) |
+| **SWE-Bench Pro V2**, DeepSWE | [Software](topic:coding-agents)[^2610.24206][^2607.07946] |
+| **Terminal-Bench** | Work on the command line. [Version 4.1](https://www.tbench.ai/) is current |
+| **τ-bench** | Customer service with rules and a simulated customer[^2406.12045]. [Version 2.0](https://github.com/sierra-research/tau2-bench) also tests voice and six languages |
+| **GAIA**, Gaia2 | Everyday questions with research and tools[^2311.12983]. In Gaia2 the world goes on changing while the agent thinks[^2602.11964] |
+| **OSWorld 2.0**, WebArena | [Operating computers](topic:computer-use). In the first OSWorld agents have passed the human score[^2606.29537] |
 | **METR time horizon** | [How long a task](topic:autonomous-systems) can be[^2503.14499] |
 | **Agents' Last Exam** | Whole professional jobs[^2606.05405] |
 | **AgentDojo** | [Attacks](topic:agent-security) |
 
 Always ask in which [harness](topic:harness-engineering) a model was tested. Without it the number says little.
+
+**Benchmarks wear out.** The original SWE-bench Verified was the standard for years. In February 2026 OpenAI [stopped reporting it](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), because leading models could repeat solutions from memory and many tests rejected correct work. Its successor, SWE-Bench Pro, had to repair or remove 480 of 731 tasks[^2610.24206]. So look at the version and the date, and trust your own tasks most.
 
 ### In live operation
 A test is never complete. Measure in everyday use too: completion rate, interventions, repeated requests, complaints. Compare a new version on a small part of the traffic first. See [observability](topic:llm-observability).
@@ -49,7 +52,7 @@ A test is never complete. Measure in everyday use too: completion rate, interven
 [Inspect](tool:inspect-ai) and [Harbor](tool:harbor) run agents in sandboxes. [DeepEval](tool:deepeval), [promptfoo](tool:promptfoo), [Phoenix](tool:phoenix), [Opik](tool:opik) and [Braintrust](tool:braintrust) help with tests, judges and comparisons.
 
 ### Traps
-The test leaked into the training data. The check is wrong, not the agent. The agent finds the solution lying around. The simulated customer behaves unlike any real one. Or only the successful runs are counted.
+The test leaked into the training data. The check is wrong, not the agent. The agent finds the solution lying around, or on the internet. The simulated customer behaves unlike any real one. Or only the successful runs are counted.
 # maths
 **At least once, or every time?** With success rate $p$ per run:
 

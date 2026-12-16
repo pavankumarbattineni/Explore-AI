@@ -19,12 +19,14 @@ Check: Test the winner on examples the search has never seen.
 | Method | Idea | Tool |
 |---|---|---|
 | **Choosing examples** | Which few-shot examples bring the most? | [DSPy](tool:dspy) |
-| **Generate and select** | A model proposes 50 instructions, the best wins (APE) | |
-| **History as a guide** | Show the model earlier prompts with their points (OPRO) | |
+| **Generate and select** | A model proposes 50 instructions, the best wins (APE)[^2211.01910] | |
+| **History as a guide** | Show the model earlier prompts with their points (OPRO)[^2309.03409] | |
+| **Instructions and examples together** | Search for both at once, for every step of a longer program (MIPRO)[^2406.11695] | [DSPy](tool:dspy) |
 | **Text as a gradient** | Criticism in words is passed backwards through the system | [TextGrad](tool:textgrad) |
 | **Programs instead of prompts** | Declare inputs and outputs, and a compiler finds wording and examples[^2310.03714] | [DSPy](tool:dspy) |
 | **Reflective evolution** | Read failures, propose changes, and keep a *varied* group of good candidates[^2507.19457] | [GEPA](tool:gepa) |
 | **A growing handbook** | Collect lessons and add to them, without rewriting everything[^2510.04618] | ACE |
+| **An agent as optimiser** | An ordinary agent with tools for testing reads the failures and rewrites the prompt. In a paper from November 2026 it kept up with special methods and needed 2 to 7 times fewer trials[^2611.36061] | |
 | **Evolving code** | The same search for entire programs | [OpenEvolve](tool:openevolve) |
 | **Trained vectors** | Not words but numbers, see [prompt tuning](topic:lora) | |
 
@@ -36,6 +38,8 @@ Check: Test the winner on examples the search has never seen.
 | **[Fine-tuning](topic:supervised-fine-tuning)** | Hundreds to thousands | Training and hosting | No |
 
 Authors of GEPA report that on their tasks it needed far fewer trials than reinforcement learning. That fits a general pattern: a sentence about *why* something failed contains more than a single number.
+
+Be careful with such comparisons, though. On small collections of tasks chance is so strong that a single run can crown the wrong method[^2611.36061]. Repeat the search a few times.
 
 ### When it's worthwhile
 Tasks that run thousands of times with a clear measure: extracting, sorting, answering from documents, steps in an agent. And when changing to a new model, because the old prompt rarely fits perfectly.

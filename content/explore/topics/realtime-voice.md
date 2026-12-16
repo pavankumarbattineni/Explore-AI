@@ -15,9 +15,11 @@ The technology is good enough that you may not notice who you're talking to. Tha
 | Tone, laughter, hesitation | Lost | Kept |
 | Looking inside, checking, changing parts | Easy | Difficult |
 | [Tools](topic:tool-calling), difficult tasks | Very good | Catching up |
-| Examples | Most phone assistants | [GPT-4o](model:gpt-4o), [Moshi](model:moshi)[^2410.00037] |
+| Examples | Most phone assistants | [GPT-4o](model:gpt-4o) in 2024, [Moshi](model:moshi)[^2410.00037], [GPT-Live](model:gpt-live-1.1) |
 
-**Full duplex** means listening and speaking at the same time, as with Moshi. Otherwise it's like a two-way radio.
+**Full duplex** means listening and speaking at the same time. Otherwise it's like a two-way radio. Moshi showed it openly in 2024. Since July 2026 it's everyday technology: [GPT-Live](https://openai.com/index/introducing-gpt-live/), the voice in [ChatGPT](tool:chatgpt), murmurs "mhm" while you talk, waits when you think, and passes difficult questions to a larger model without falling silent.
+
+The next step is to add the eyes. [Interaction models](https://thinkingmachines.ai/blog/interaction-models/), shown as research in May 2026, take in sound, video and text all the time, and speak up by themselves when they notice something.
 
 ### What a conversation needs
 ```steps
@@ -48,7 +50,7 @@ Bridge: "One moment, I'll look that up", if it takes longer.
 | **Voice detection** | [Silero VAD](tool:silero-vad) |
 
 ### Writing for the ear
-Short sentences. One question at a time. Never read out lists of five. Repeat numbers: "That was seven, three, nine, right?" Always offer a way to a person.
+Short sentences. One question at a time. Never read out lists of five. Repeat numbers: "That was seven, three, nine, right?" Always offer a way to a person. And say at the start that it's an AI. In the EU that has been a duty since August 2026 wherever it isn't obvious, see [AI policy](topic:ai-policy).
 
 ### Testing
 Not only whether the answers are right. Also: delay for the slowest 5%, how often it interrupts, how quickly it stops, behaviour with noise, accent and silence. Test on a real telephone line.

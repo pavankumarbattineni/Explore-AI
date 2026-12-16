@@ -20,9 +20,20 @@ Improve: Enlarge, correct, check for forbidden content.
 |---|---|---|
 | How | All at once, from noise | Image pieces as tokens, often refined by diffusion |
 | Strength | Beauty, control, open models | Text in the picture, following instructions, changing in conversation |
-| Examples | [Stable Diffusion](model:stable-diffusion)[^2112.10752], [FLUX](model:flux-1), [Midjourney](tool:midjourney) | Images in [ChatGPT](tool:chatgpt) and [Gemini](tool:gemini-app) |
+| Examples | [Stable Diffusion](model:stable-diffusion)[^2112.10752], [FLUX](tool:flux), [Qwen-Image](model:qwen-image-2.1) | Images in [ChatGPT](tool:chatgpt) and [Gemini](tool:gemini-app) |
 
-The pioneers were [DALL·E](model:dall-e)[^2102.12092], DALL·E 2[^2204.06125] and Imagen, which showed how much a good text encoder matters[^2205.11487]. The U-Net of the early days was replaced by the Transformer[^2212.09748].
+The pioneers were [DALL·E](model:dall-e)[^2102.12092], DALL·E 2[^2204.06125] and Imagen, which showed how much a good text encoder matters[^2205.11487]. The U-Net of the early days was replaced by the Transformer[^2212.09748]. OpenAI switched off DALL·E 2 and 3 for developers in [May 2026](https://developers.openai.com/api/docs/deprecations).
+
+### Models to know, as of December 2026
+| Model | Access | Good to know |
+|---|---|---|
+| [ChatGPT Images 2.5](model:chatgpt-images-2.5), OpenAI | In ChatGPT and by API | You can sketch, or put a comment on the spot that should change |
+| [Nano Banana 2.1](model:gemini-3.6-flash-image-nano-banana-2.1), Google | In Gemini and by API | Built on the Gemini language model |
+| [Midjourney V9](model:midjourney-v9) | Service | Since 9 December. Follows long descriptions more closely than before |
+| [FLUX 3 Image Klein](model:flux-3-image-klein), Black Forest Labs | Open weights, own licence | Only 5.6 billion parameters, up to 10 reference pictures |
+| [Qwen-Image-2.1](model:qwen-image-2.1), Alibaba | Open weights, licence for research | 7 billion parameters, also makes transparent pictures |
+
+Two trends stand out. Making and changing pictures now happen in the *same* model. And some models can think first: they plan the picture before they paint it.
 
 ### Control
 | Technique | What it does |
@@ -34,6 +45,7 @@ The pioneers were [DALL·E](model:dall-e)[^2102.12092], DALL·E 2[^2204.06125] a
 | **[LoRA](topic:lora)** | A small add-on file for a style or figure |
 | **Inpainting, outpainting** | Change one area, extend the edge |
 | **Editing by instruction** | "Make it winter" |
+| **Several references** | This person, that jacket, in this room |
 | **Upscaling** | Add details |
 
 ### Writing a good description

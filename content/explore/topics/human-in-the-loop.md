@@ -45,8 +45,13 @@ Show the *real* action, not the model's description of it. A deceived agent desc
 - Measure: if 99% are approved, you're asking too much. If approval comes after one second, nobody is reading.
 - Now and then insert a wrong one to see whether it's noticed.
 
+### A machine as the first checker
+Some coding agents now let a second model look at every step. It lets harmless ones through and stops those that delete something, can't be undone or reach outside the project. The person is asked only when it gets stuck. [Claude Code](tool:claude-code) has worked this way by default on most plans since [August 2026](https://claude.com/blog/auto-mode-default-in-claude-code).
+
+Its maker Anthropic gives a reason that fits the fatigue above: people approved 97% of the questions. In an experiment, 1,053 testers stopped only 14% of the dangerous commands, and the second model stopped 89%. Those are the maker's own figures, and 89% isn't 100%. So sandbox and limits stay.
+
 ### What the law says
-The EU AI Act demands effective human oversight for high-risk uses, by people with the competence and authority to intervene. See [AI policy](topic:ai-policy). Responsibility can't be handed to a machine.
+The EU AI Act demands effective human oversight for high-risk uses, by people with the competence and authority to intervene. After a postponement that applies from December 2027. See [AI policy](topic:ai-policy). Responsibility can't be handed to a machine.
 
 ### Tools
 [LangGraph](tool:langgraph), the [OpenAI Agents SDK](tool:openai-agents-sdk) and the [AI SDK](tool:vercel-ai-sdk) can pause and continue runs. [CopilotKit](tool:copilotkit) supplies the matching interface.

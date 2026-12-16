@@ -20,6 +20,8 @@ So there's one question you should always ask: *right for whom?*
 ### With language models
 Clichés in stories and pictures ("a nurse" always female, "a boss" always male). Worse quality and a higher price in some languages, as text there becomes [more tokens](topic:tokenization). Different advice depending on the name in the question. A leaning in political questions. [HELM](tool:helm) measures such aspects alongside ability[^2211.09110].
 
+Old findings may no longer fit. In 2026 researchers gave 14 models pairs of CVs that differed only in the name[^2606.28978]. The oldest, from 2023, preferred names that sound white. The newer ones showed no gap, or one in the opposite direction. So test the model you use, and test it again after every change.
+
 ### What you can do
 ```steps
 Ask: Who's affected, and what happens to them with an error?
@@ -46,12 +48,12 @@ There are several reasonable definitions, and they contradict each other:
 | Definition | Demands |
 |---|---|
 | **Equal rates** (demographic parity) | The same share in each group gets a yes |
-| **Equal errors** (equalised odds) | Equally many wrong yeses and noes |
+| **Equal errors** (equalised odds) | The same rate of wrong yeses, and the same rate of wrong noes |
 | **Equal opportunity** | Of those *suitable*, the same share gets a yes |
 | **Equal meaning** (calibration) | "70%" means 70% for everyone |
 | **Individual** | Similar people are treated similarly |
 
-Which is right is a question of values and the law, not of mathematics. In many countries there are rules for hiring, credit and housing.
+Which is right is a question of values and the law, not of mathematics. In many countries there are rules for hiring, credit and housing. In the EU the strict duties for such systems apply from December 2027, see [AI policy](topic:ai-policy).
 # maths
 **An example.** Two groups of 100 applicants, a program selects.
 
@@ -64,7 +66,7 @@ Which is right is a question of values and the law, not of mathematics. In many 
 - Opportunity for the suitable: A $\frac{40}{50}=80\%$, B $\frac{12}{20}=60\%$. *Not equal.*
 - Precision: A 80%, B 60%. *Not equal.*
 
-A rule of thumb from US hiring law, the **four-fifths rule**: the lower rate should be at least 80% of the higher one. Here it's $\frac{20}{50}=40\%$, a clear warning sign.
+A rule of thumb from US guidelines on hiring, the **four-fifths rule**: the lower rate should be at least 80% of the higher one. Here it's $\frac{20}{50}=40\%$, a clear warning sign. In December 2026 the responsible US authority [voted to withdraw](https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures) the selection standards in these guidelines. The ban on discrimination stays, and the rule remains a handy first check.
 
 **Why you can't have everything.** For each group, with base rate $p$, precision PPV, false-negative rate FNR and false-positive rate FPR:
 

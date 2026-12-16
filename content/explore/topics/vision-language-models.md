@@ -14,6 +14,8 @@ You should know one thing. These models describe so fluently that it's easy to o
 | **Bridge** | Finished eyes + finished language model + a small connecting piece | [Flamingo](model:flamingo)[^2204.14198], BLIP-2[^2301.12597], [LLaVA](model:llava)[^2304.08485] |
 | **From the start** | Trained with pictures and text mixed | Most large models today, see [omni models](topic:omni-models) |
 
+Many now understand video as well, usually as a row of single pictures. What happens between two of them is lost. [GPT-6.3 Astra](model:gpt-6.3-astra) of December 2026 takes in motion and sound directly, according to OpenAI.
+
 ### How the bridge works
 ```steps
 Look: A Vision Transformer turns the picture into patches with meaning.
@@ -34,7 +36,7 @@ Answer: The language model reads both and writes.
 | **Searching** | Find pictures by description |
 | **Controlling robots** | See [robotics](topic:robotics-vla) |
 
-Recent open models such as Qwen3-VL understand long documents, hours of video and spatial relationships[^2511.21631].
+Open models do this too. Qwen3-VL understands long documents, hours of video and spatial relationships[^2511.21631], and the small versions of [Gemma 4](model:gemma-4) read pictures on a phone[^2607.02770].
 
 ### The techniques behind it
 **Variable resolution:** cut large pictures into tiles, and add a small overview. **Merging patches:** combine $2\times2$ into one token to save space. **Training with instructions:** questions and answers about pictures, often written by a stronger model. **Thinking with pictures:** enlarge a section, draw lines, look again.

@@ -15,7 +15,9 @@ Does it really help? That is being argued about right now. Some papers report cl
 | **Deep equilibrium models** (2019) | Loop until nothing changes any more |
 | **Recurrent depth** (2025) | 3.5 billion parameters that "think" in the hidden state[^2502.05171] |
 | **[Tiny recursive model](model:trm)** (2025) | A very small network that corrects its own answer, strong on puzzles[^2510.04871] |
-| **Mixture of loops** (2026) | Different tokens go round a different number of times[^2611.34923] |
+| **Ouro** (2025) | Openly available models with 1.4 and 2.6 billion parameters, pretrained as a loop[^2510.25741] |
+| **[GLM-5.4](model:glm-5.4)** (November 2026) | Z.ai's first large model of this kind: 28 of its layers run twice |
+| **Mixture of loops** (2026) | Attention can look back at what earlier rounds and layers have stored[^2611.34923] |
 
 ### A typical design
 ```steps
@@ -31,8 +33,16 @@ Leave: A few ordinary layers turn the result into words.
 - **Trace the error back only through the last few loops** to save memory.
 - **Adaptive halting:** a learned signal, or stop when the prediction hardly changes.
 
+- **Keep the loop stable:** limit how strongly the input is fed in, or the numbers grow out of control during training[^2604.12946].
+
+### What a loop costs
+It saves weights, not work. With two rounds, the looped part calculates twice as much per word. And each round normally needs its own [cache](topic:kv-cache), so memory for long conversations grows with the rounds too. Researchers let several rounds share one cache[^2611.19446]. GLM-5.4 does something similar: its second round keeps only a short window of its own.
+
+### From research to a product
+Z.ai [says](https://docs.z.ai/guides/llm/glm-5.4) that GLM-5.4 took an existing base model and runs a block of 28 layers twice, so that it reasons more deeply without more parameters. Its makers write openly that loops trained from scratch still lag behind ordinary models at the same amount of computing. That's why they converted a finished one. They claim the level of models with 2 to 3 trillion parameters. That's their own statement, and the weights aren't public, so nobody outside can check how much is due to the loop.
+
 ### The dispute in late 2026
-One study compares fairly, with the same amount of computing, and finds that repeating the parameters adds almost nothing by itself[^2611.34821]. Others report advantages from loops combined with experts or with a special state[^2612.03907][^2608.09888]. The results aren't directly comparable: the tasks, sizes and budgets differ.
+One study compares fairly, with the same amount of computing, and finds that repeating the parameters adds almost nothing by itself. Most of the gain came from the shape of the network, the rest from a setting that acts like a smaller learning rate[^2611.34821]. Others do report advantages at the same amount of computing, for example when a loop over the layers is joined with one from word to word[^2612.03907]. A very small model that reasons in loops solved puzzles at a remarkably low cost[^2608.09888]. The results aren't directly comparable: the tasks, sizes and budgets differ.
 
 **A fair test asks:** is it better than a model with separate layers, trained with the same number of *operations*? The same number of parameters isn't a fair comparison, because the loop then calculates more.
 

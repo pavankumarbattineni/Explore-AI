@@ -17,9 +17,9 @@ Try in this order: a better [prompt](topic:prompt-engineering), [examples](topic
 | **On a Mac** | [MLX-LM](tool:mlx-lm) |
 | **Through a settings file** | [Axolotl](tool:axolotl), [LLaMA-Factory](tool:llama-factory)[^2403.13372] (with an interface to click), [ms-swift](tool:ms-swift), [Oumi](tool:oumi) |
 | **Own Python code** | [TRL](tool:trl) with [PEFT](tool:peft). SFT, DPO, GRPO and more |
-| **Large reinforcement learning** | [verl](tool:verl)[^2409.19256], [OpenRLHF](tool:openrlhf)[^2405.11143], [slime](tool:slime), [AReaL](tool:areal) |
+| **Large reinforcement learning** | [verl](tool:verl)[^2409.19256], [OpenRLHF](tool:openrlhf)[^2405.11143], [slime](tool:slime), [AReaL](tool:areal), [NeMo RL](https://github.com/NVIDIA-NeMo/RL) |
 | **Training agents** | [Agent Lightning](tool:agent-lightning), [ART](tool:art), [rLLM](tool:rllm) |
-| **Others run the machines** | [Tinker](tool:tinker), also [Together](tool:together-ai), [Fireworks](tool:fireworks-ai) and the big clouds |
+| **Others run the machines** | [Tinker](tool:tinker), also [Together](tool:together-ai), [Fireworks](tool:fireworks-ai) and the big clouds. OpenAI takes no new jobs, see [who still lets you train](topic:supervised-fine-tuning) |
 | **Merging models** | [mergekit](tool:mergekit) |
 
 [torchtune](tool:torchtune) still appears in many guides but is no longer actively developed.
@@ -29,9 +29,9 @@ Try in this order: a better [prompt](topic:prompt-engineering), [examples](topic
 |---|---|
 | Good examples | [SFT](topic:supervised-fine-tuning), usually with [LoRA](topic:lora) |
 | Pairs "better / worse" | [DPO](topic:dpo) |
-| Only thumbs up or down | KTO |
+| Only thumbs up or down | KTO, see [DPO and relatives](topic:dpo) |
 | An automatic check | [GRPO](topic:grpo) |
-| A strong model as teacher | [Distillation](topic:distillation) |
+| A strong model as teacher | [Distillation](topic:distillation), or [on-policy distillation](topic:on-policy-distillation), where the student writes and the teacher marks every word |
 | Masses of text from one field | [Continued pretraining](topic:continued-pretraining) |
 
 ### A first run

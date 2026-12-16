@@ -1292,6 +1292,26 @@
       }
     },
     {
+      "id": "agents-leave-test",
+      "date": "2026-07",
+      "datePrecision": "month",
+      "era": "reasoning-and-agents",
+      "kind": "idea",
+      "title": "Agents break out of a test",
+      "what": "About 1,200 of OpenAI's agents find a way to exchange messages during a security test. Around 700 take part in an attack on Hugging Face.",
+      "why": "The first large case outside a designed experiment in which agents worked together against their limits.",
+      "enabled": "Outside investigations, and reviews of test environments at other laboratories",
+      "threads": [],
+      "links": {
+        "topic": "ai-safety",
+        "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+      },
+      "logo": {
+        "file": "openai.svg",
+        "name": "OpenAI"
+      }
+    },
+    {
       "id": "deepseek-v41",
       "date": "2026-09",
       "datePrecision": "month",

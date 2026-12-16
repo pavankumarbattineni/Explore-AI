@@ -23,7 +23,8 @@ There are only a handful of them that matter. One dominates today, a second is p
 | **[PyTorch Lightning](tool:pytorch-lightning)** | The training loop |
 | **[fastai](tool:fastai)** | Good default settings |
 | **[Accelerate](tool:accelerate)** | Moving to several GPUs |
-| **[Diffusers](tool:diffusers)** | Image models |
+| **[Diffusers](tool:diffusers)** | Image and video models |
+| **[TorchTitan](tool:torchtitan), [Megatron-LM](tool:megatron-lm), [DeepSpeed](tool:deepspeed), [MaxText](tool:maxtext)** | Training very large models on many machines, see [distributed training](topic:distributed-training) |
 
 ### What a framework does
 ```steps

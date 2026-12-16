@@ -26,7 +26,7 @@ Dubbing films with matching lips, making actors younger *with their consent*, gi
 | Harm | Protection |
 |---|---|
 | **Fraud with a voice or a video call** | Call back, password, two people for payments |
-| **Sexual images without consent**, the most frequent case, almost always against women | Report immediately, removal duties, criminal law. Creating *and* sharing is punishable in many countries |
+| **Sexual images without consent**, the most frequent case, almost always against women | Report immediately, removal duties, criminal law. Creating *and* sharing is punishable in many countries, see below |
 | **Politics** | First source, fact checkers, wait before sharing |
 | **Reputation, blackmail** | Keep evidence, report it, don't pay |
 | **Evading identity checks** | Several features, not only the face |
@@ -38,6 +38,14 @@ Report: To the platform, with the note "shown without consent".
 Get help: Police and advice centres. With intimate pictures, services such as StopNCII block copies across platforms.
 Tell: People you trust. The shame belongs to the person who did it.
 ```
+
+### What the law says, as of December 2026
+| Where | Rule |
+|---|---|
+| **EU** | Systems that make intimate pictures of people without their consent are banned since 2 December 2026. Deepfakes have to be labelled since August 2026. See [AI policy](topic:ai-policy) |
+| **USA** | Platforms have to remove intimate pictures shared without consent within 48 hours of a valid request, real or generated. If they don't, you can complain to the [FTC](https://takeitdown.ftc.gov/) (since May 2026) |
+| **United Kingdom** | Since [February 2026](https://www.dlapiper.com/en-gb/insights/topics/algorithm-to-advantage/how-the-law-is-catching-up-with-ai-deepfakes) it's a crime even to create such a picture of an adult, or to ask somebody for one |
+| **Denmark** | A [bill](https://www.euronews.com/2026/10/08/denmark-introduces-a-bill-protecting-peoples-faces-and-voices-from-deepfakes) of October 2026 would let people forbid realistic imitations of their face and voice. We found no final vote |
 
 ### Why can't detection solve the problem?
 Detectors look for traces: blinking, pulse, edges, breathing. Every generator learns to avoid the traces that are known. Compression by messengers also wipes them out. On videos from *unknown* generators the success rate drops sharply. More robust are [proof of origin](topic:provenance-watermarks) and asking back.

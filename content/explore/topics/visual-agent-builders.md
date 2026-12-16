@@ -28,6 +28,8 @@ Act: Write, send, file.
 Catch errors: What happens if a step fails?
 ```
 
+**Keep it readable.** Put parts that belong together into a small process of their own and call it from the big one. Ten boxes per picture is a good limit.
+
 ### Good for
 Prototypes in an afternoon. Internal helpers. Steady processes with clear steps. Connecting programs that otherwise don't talk to each other.
 
@@ -37,15 +39,16 @@ Complicated logic with many exceptions. Large amounts of data. Products for cust
 ### Before you commit
 | Question | Why |
 |---|---|
-| Can I export everything? | Platforms close. Flowise was archived in August 2026, and OpenAI set 30 November 2026 as the end of its Agent Builder |
+| Can I export everything? | Platforms close. Flowise was archived in August 2026, and OpenAI's Agent Builder ended on 30 November 2026 |
 | Can I run it myself? | Data protection, independence |
-| What does the licence say? | "Fair-code", as with n8n, isn't open source |
+| What does the licence say? | "Fair-code", as with n8n, isn't open source. Dify adds conditions of its own to a free licence |
 | How is it billed? | Per step, per run or per month. A loop can get expensive |
 | Where are the access keys? | They open all the connected programs |
+| Who installs updates? | If you run it yourself, you do. In n8n a [critical hole](https://github.com/n8n-io/n8n/security/advisories/GHSA-v4pr-fm98-w9pg) let strangers read files through certain forms until version 1.121 |
 | Is there version history? | "Yesterday it still worked" |
 
 ### Growing out of it
-When a process becomes important, rebuild the core as code and leave the edges in the builder: the trigger and the notifications. Many builders can call your own program as one step.
+When a process becomes important, rebuild the core as code and leave the edges in the builder: the trigger and the notifications. Many builders can call your own program as one step. It works the other way round too: [n8n](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/), for instance, can offer a drawn process as a tool to any agent, over [MCP](topic:mcp).
 # maths
 **Number of paths to test.** With $k$ independent yes/no branches there are $2^k$ ways through. With 5 that's 32, with 10 1,024. No one tests that by clicking. Build small partial sequences with few branches, and test each on its own.
 

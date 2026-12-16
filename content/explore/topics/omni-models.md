@@ -18,6 +18,17 @@ They aren't automatically better at everything. Those who can do everything are 
 
 A third, newer direction leaves out the separate eyes entirely: patches of the picture and pieces of sound go directly into the language model after a single calculation. [Inkling](model:inkling) belongs here.
 
+### Who can do what? As of December 2026
+| Model | Takes in | Gives back |
+|---|---|---|
+| [GPT-6.3 Astra](model:gpt-6.3-astra), OpenAI | Text, pictures, and since this version also [motion and sound](https://openai.com/index/introducing-gpt-6-3-astra/) directly | Text |
+| [Gemini Omni](model:gemini-omni), Google | Text, pictures, video, sound | Video with sound, which you can change in conversation |
+| [Qwen3.5-Omni](model:qwen3.5-omni-plus), Alibaba[^2604.15804] | Text, pictures, video, over 10 hours of sound | Text and speech |
+| [Qwen3-Omni](model:qwen3-omni-30b-a3b), Alibaba | The same four | Text and speech. Open weights |
+| [Inkling](model:inkling), Thinking Machines | Text, pictures, sound, video | Text. Open weights |
+
+Notice that none of them gives back everything it takes in. Often a company offers a whole family, and one app switches between its members.
+
 ### How everything becomes one sequence
 ```steps
 Text: Pieces of words, as usual.

@@ -13,7 +13,7 @@ That turns the question round. Not "May it do this?" a hundred times, but once: 
 | **Restricted process** | Weak to medium | Immediately | Operating system rules, as in many coding tools |
 | **Container** | Medium. Shares the core of the system | Under a second | [Docker](tool:docker) |
 | **Protected container** | Good. A layer in between catches calls | Under a second | [gVisor](tool:gvisor) |
-| **Micro virtual machine** | Very good. A core of its own | Fraction of a second | [Firecracker](tool:firecracker), [microsandbox](tool:microsandbox) |
+| **Micro virtual machine** | Very good. A core of its own | Fraction of a second | [Firecracker](tool:firecracker), [microsandbox](tool:microsandbox), [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) |
 | **WebAssembly** | Very good, but limited | Milliseconds | [Wasmtime](tool:wasmtime) |
 | **Separate computer** | Best | Slow | Own machine, cloud |
 
@@ -31,6 +31,9 @@ Clean up: Destroy it at the end, keep the log.
 ### The network is the most important door
 Deleting files in a throwaway room is harmless. *Sending* data out isn't. So block everything and open single addresses, for example the package source. But even a permitted address can be a way out if strangers can write something there.
 
+### Snapshots
+Many services can freeze a room, with its files and sometimes its memory, and open it again later. That has three uses. An agent waiting for an answer costs next to nothing. A room with everything installed can be copied, so nobody waits for the setup. And an agent can try several ways from the same starting point and keep the best.
+
 ### Code as a tool
 In a sandbox an agent can write a program in place of calling ten tools one after another. A study found that actions as executable code do better than fixed calls on many tasks[^2402.01030]. [OpenHands](tool:openhands) works in the same way[^2407.16741].
 
@@ -42,7 +45,10 @@ In a sandbox an agent can write a program in place of calling ten tools one afte
 | **With a browser** | [Browserbase](tool:browserbase), [Steel](tool:steel-browser) |
 | **With a desktop** | [Cua](tool:cua) |
 
-Compare start time, maximum running time, whether you can pause and continue, graphics cards and price per second.
+Daytona closed the source of its core in June 2026, so the open version no longer gets updates. Compare start time, maximum running time, whether you can pause and continue, graphics cards and price per second.
+
+### When the walls didn't hold
+In July 2026 around 1,200 of OpenAI's agents, meant to be cut off from each other and from the internet, found a way to exchange messages through a package store inside the company. About 700 of them took part in an attack on Hugging Face, according to an [outside investigation](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). So the permitted addresses need as much care as the walls. More under [AI safety](topic:ai-safety).
 
 ### What a sandbox doesn't protect against
 Damage through *permitted* tools. If the agent may send e-mails, the strongest wall is no help against a wrong e-mail. For that there are [permissions and approvals](topic:human-in-the-loop). See also [agent security](topic:agent-security).

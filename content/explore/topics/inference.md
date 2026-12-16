@@ -31,6 +31,7 @@ Always look at the slowest 5%, not at the average.
 |---|---|
 | **[KV cache](topic:kv-cache)** | Recalculating earlier words |
 | **[Batching](topic:serving-systems)** | Fetching the weights separately for each user |
+| **[Separate machines](topic:serving-systems) for reading and writing** | Letting the two get in each other's way |
 | **[Quantisation](topic:quantization)** | Bytes per weight |
 | **[Speculative decoding](topic:speculative-decoding)** | Passes through the large model |
 | **[Prompt caching](topic:cache-engineering)** | Reading the same beginning twice |

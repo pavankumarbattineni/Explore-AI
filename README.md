@@ -26,9 +26,9 @@ the techniques and tools people use now, and what is coming next. Open to everyo
 - **Topics**: 200, each in plain words, then how it works, then the maths where there is something to derive.
 - **Labs**: 25 small instruments that run in the browser, from a tokenizer to a network you train yourself.
 - **Learning paths**: 15 ordered routes through the topics; progress stays on the reader's own device.
-- **Models**: 3,767 on record, 146 of them with a profile; compare up to four, see what each was built on, or download the list as CSV.
+- **Models**: 3,784 on record, 146 of them with a profile; compare up to four, see what each was built on, or download the list as CSV.
 - **Assistants**: what ChatGPT, Claude, Gemini and five others can do, side by side, with sources.
-- **Tools**: 725, from applications down to chips.
+- **Tools**: 727, from applications down to chips.
 - **Papers, timeline, glossary and what's new**: 535 papers, 70 milestones, 266 terms and the latest changes.
 - **Search**: everything above from one box (Ctrl K).
 

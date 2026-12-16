@@ -35,7 +35,7 @@ Also worth considering: is a chat the right thing at all? An empty text box asks
 Here a model chooses the fitting display while running: a map, a chart, a form. Sensible rule: it chooses from *your* building blocks and fills in the data. It doesn't write free program code for the browser. [AG-UI](tool:ag-ui), [A2UI](tool:a2ui) and [MCP Apps](tool:mcp-apps) are standards for this, see [protocols](topic:agent-protocols).
 
 ### The first minute
-The empty field frightens people off. Show three real examples that fit the person. Say what it *can't* do. And label it as AI, which is required by law in some places.
+The empty field frightens people off. Show three real examples that fit the person. Say what it *can't* do. And label it as AI. In the EU that has been a [legal duty](topic:ai-policy) since August 2026, unless it's obvious.
 
 ### Accessibility
 Screen readers shouldn't read out every fragment of streaming text. Announce finished paragraphs. Everything must work with the keyboard, and colour must not be the only signal. Movement should respect the setting "reduced motion".
@@ -46,6 +46,8 @@ Screen readers shouldn't read out every fragment of streaming text. Announce fin
 | **Into your own web app** | [AI SDK](tool:vercel-ai-sdk), [assistant-ui](tool:assistant-ui), [CopilotKit](tool:copilotkit) |
 | **Quickly in Python** | [Streamlit](tool:streamlit), [Gradio](tool:gradio) |
 | **Finished chat programs to host yourself** | [Open WebUI](tool:open-webui), [LibreChat](tool:librechat), [LobeHub](tool:lobehub) |
+
+Chainlit, which many Python guides still use, was archived in October 2026.
 
 ### Safety
 Show the model's text as text, never as executable HTML. Images with addresses from the answer can leak data: load only from permitted sources. Put foreign interface parts in an isolated frame.

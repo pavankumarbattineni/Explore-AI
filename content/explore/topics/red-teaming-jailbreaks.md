@@ -45,7 +45,9 @@ An early large study with many testers found that models trained with human feed
 | **Account** | Limits, patterns across many requests |
 | **Rights** | What can't be done can't be talked into |
 
-Classifiers trained on written rules ("constitutional") withstood more than 3,000 hours of attacks in a first trial. In a later public one a few people did get through. That's how to read such results: much better, not perfect.
+Classifiers trained on written rules ("constitutional") withstood more than 3,000 hours of attacks in a first trial[^2501.18837]. In a [public one](https://www.anthropic.com/research/constitutional-classifiers) in February 2025, four people out of 339 cleared all the levels. A successor of January 2026 judges the answer together with the question. By its makers' account it refuses only 0.05% of requests in normal use, and over 1,700 hours of attacks found no way that worked for everything[^2601.04603]. That's how to read such results: much better, not perfect.
+
+**Who tested it, and how?** A defence that only faces a fixed list of old attacks looks better than it is. When researchers adapted their attacks to the defence, they got past 12 published ones, most of them in over 90% of cases[^2510.09023]. Most of these had reported rates close to zero.
 
 ### Tools
 [garak](tool:garak) and [PyRIT](tool:pyrit) attack automatically. [Promptfoo](tool:promptfoo) and [Giskard](tool:giskard) build it into your tests. [AI-Infra-Guard](tool:ai-infra-guard) also checks the infrastructure.
