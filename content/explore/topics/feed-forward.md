@@ -20,7 +20,10 @@ Add: Add it to the word's running description.
 | **ReLU** | Negative becomes zero | First Transformer |
 | **GELU** | A smooth ReLU | BERT, GPT-2, GPT-3 |
 | **SiLU / Swish** | Similar, $x\cdot\sigma(x)$ | Inside SwiGLU |
-| **SwiGLU** | One branch computes, another decides how much passes[^2002.05202] | Nearly all recent models |
+| **SwiGLU** | One branch computes, another decides how much passes[^2002.05202] | Most recent models |
+| **GeGLU** | The same with GELU | Gemma |
+| **Squared ReLU** | ReLU, then squared. Many units are exactly zero | [Nemotron 3](model:nemotron-3-ultra) |
+| **SwiGLU with a ceiling** | Very large values are cut off or flattened, so training stays calm | gpt-oss, [DeepSeek-V4](model:deepseek-v4-pro), [Kimi K3](model:kimi-k3) |
 
 SwiGLU has three matrices in place of two. To keep the size equal, the width shrinks from $4d$ to about $\frac83d$.
 
@@ -34,7 +37,7 @@ All of it runs for every word, although only a little is needed.
 - **[Lookup memory](topic:conditional-memory)** takes over plain facts.
 
 ### Why not attention alone?
-Attention only *mixes*: its output is a weighted average of things that are already there. Without the bending step, a deep stack could hardly compute anything new, and the representations of all words would drift towards each other.
+Attention only *mixes*: its output is a weighted average of things that are already there. Without the bending step, a deep stack could hardly compute anything new, and the representations of all words would drift towards each other. That can be proved for networks of pure attention, without feed-forward layers and residual connections[^2103.03404].
 # maths
 **The classic form and SwiGLU:**
 
@@ -50,6 +53,12 @@ $$
 | Feed-forward: $W_1,W_2$ | $8d^2$ |
 
 Two thirds of $12d^2$ sit in the feed-forward part. For $d=4096$ that is 134 million per layer.
+
+In today's models the share is larger, because [shared keys and values](topic:multi-head-attention) make attention smaller. Llama 3 8B has $d=4096$, a feed-forward width of 14,336 and a quarter of the key and value weights:
+
+$$
+\frac{3\cdot4096\cdot14{,}336}{3\cdot4096\cdot14{,}336+2.5\cdot4096^2}=81\%
+$$
 
 **The width of SwiGLU.** Three matrices of width $w$ hold $3dw$ weights. Setting $3dw=8d^2$ gives $w=\frac83d$. For $d=4096$ that is 10,923; Llama 2 7B rounds to 11,008, a multiple of 256.
 

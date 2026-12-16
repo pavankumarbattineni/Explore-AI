@@ -26,7 +26,7 @@ Check: Compare with photos that were held back.
 Use: Walk through it, measure, convert into a mesh.
 ```
 
-Newer networks estimate cameras and depth in a single pass, within seconds and with only a few photos.
+Newer networks such as [VGGT](model:vggt) estimate cameras and depth in a single pass, within seconds and with only a few photos[^2503.11651].
 
 ### From a sentence or a picture to an object
 1. Generate several consistent views of the object.
@@ -34,12 +34,19 @@ Newer networks estimate cameras and depth in a single pass, within seconds and w
 3. Add texture and material.
 4. Tidy up the mesh.
 
+[SAM 3D](model:sam-3d-objects) makes a complete object from *one* ordinary photo, even if something is standing in front of it[^2511.16624]. What was hidden is invented.
+
 ### Tools
 | For | Tools |
 |---|---|
-| **Scenes from photos** | [Nerfstudio](tool:nerfstudio), [Gaussian Splatting](tool:gaussian-splatting), [Luma](tool:luma) |
+| **Scenes from photos** | [Nerfstudio](tool:nerfstudio), [Gaussian Splatting](tool:gaussian-splatting) |
 | **Objects from text or a picture** | [Meshy](tool:meshy), [Tripo](tool:tripo), [Hunyuan3D](tool:hunyuan3d) |
+| **Whole scenes** | World Labs: [Atlas](https://docs.atlas.worldlabs.ai/). Its first product, Marble, [closes on 8 January 2027](https://docs.worldlabs.ai/) |
 | **For research** | [PyTorch3D](tool:pytorch3d) |
+
+[Luma](tool:luma) helped to make scanning by phone popular. It now concentrates on video and [closed its text-to-3D generator](https://apps.apple.com/us/app/luma-ai/id1615849914) in January 2026.
+
+Splats can now be exchanged between programs more easily: since 2026 the common 3D format glTF has had [an official extension](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_gaussian_splatting) for them.
 
 ### What it's used for
 Flats to view online, monuments, film sets, games, product pictures, training worlds for [robots](topic:robotics-vla), surgical planning, accident reconstruction.

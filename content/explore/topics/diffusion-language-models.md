@@ -23,8 +23,8 @@ Continue: When the block is full, begin the next one.
 | **Masked diffusion** | Hide and fill | [LLaDA](model:llada)[^2502.09992] |
 | **Uniform** | Replace tokens by random ones and repair | Research |
 | **Continuous** | Add noise to the word vectors | Earlier work |
-| **Block diffusion** | Blocks one after the other, diffusion inside each | [DiffusionGemma](model:diffusiongemma) and others |
-| **Commercial, for speed** | Tuned for code | [Mercury](model:mercury)[^2506.17298] |
+| **Block diffusion** | Blocks one after the other, diffusion inside each | [DiffusionGemma](model:diffusiongemma), with blocks of 256 tokens |
+| **Commercial, for speed** | Sold as a service | [Mercury](model:mercury)[^2506.17298], since October 2026 in version 3 |
 
 Block diffusion solved two practical problems. The text can be of any length, and finished blocks can be stored in a [cache](topic:kv-cache) like ordinary text.
 
@@ -32,7 +32,7 @@ Block diffusion solved two practical problems. The text can be of any length, an
 - **How many steps?** Fewer are faster and make more mistakes.
 - **What to fix first?** The most certain guesses, a fixed number per step, or everything above a threshold.
 - **May it change its mind?** Some methods hide doubtful words again.
-- **Helping the typist:** use diffusion to propose words and an ordinary model to check them. This is fast and loses nothing[^2609.04010].
+- **Helping the typist:** give an ordinary model small extra weights that draw several words at once from *its own* odds. The text stays as good as before. The authors of one such method report up to three times the speed[^2609.04010].
 
 ### Compared
 | | Left to right | Diffusion |
@@ -42,7 +42,10 @@ Block diffusion solved two practical problems. The text can be of any length, an
 | Quality on hard tasks | Best | Behind, but closer |
 | Tools and experience | Very mature | Young |
 
-Related work predicts larger *concepts* spanning several tokens in place of single ones[^2609.10715].
+### Where it stands in late 2026
+Google's [DiffusionGemma](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/) is open and writes up to four times faster than its ordinary sister. Google itself says that the quality is lower and recommends plain Gemma 4 when quality counts. Inception [says](https://www.inceptionlabs.ai/blog/introducing-mercury-3) that [Mercury 3](model:mercury-3) writes over 1,000 tokens per second and beats two of the small, fast models of OpenAI and Anthropic. Those are the maker's own tests.
+
+Related work lets an ordinary model predict larger *concepts* that span several tokens, in addition to the next token[^2609.10715].
 # maths
 **The exercise.** Draw a share $t$ uniformly from $(0,1)$, hide each token with probability $t$, and predict the hidden ones:
 
@@ -60,7 +63,7 @@ $$
 \frac BT=4
 $$
 
-**In total work** it loses: $T\cdot B=1{,}024$ token passes for 64 tokens. So it helps most when few people use the machine at once. Under full load, the processor itself becomes the limit and the advantage shrinks.
+**In total work** it loses: $T\cdot B=1{,}024$ token passes for 64 tokens. So it helps most when few people use the machine at once. Google says the same about DiffusionGemma. Under full load, the processor itself becomes the limit and the advantage shrinks.
 # wrong
 > It is image diffusion applied to letters.
 

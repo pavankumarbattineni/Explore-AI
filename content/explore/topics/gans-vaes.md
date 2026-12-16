@@ -3,7 +3,7 @@ A forger paints banknotes. An inspector looks for mistakes. The forger learns fr
 
 That's a **GAN**, invented in 2014, allegedly after an evening in a pub. Two networks play against each other and get better through it.
 
-The **VAE**, a year older, is of a calmer nature. Imagine you have to describe every face with just twenty dials: age, smile, hair length. One network sets the dials for a face, a second draws a face from the dials. If the dials are well arranged, you can turn them slowly, and one person becomes another without a jump.
+The **VAE**, a few months older, is of a calmer nature. Imagine you have to describe every face with just twenty dials: age, smile, hair length. One network sets the dials for a face, a second draws a face from the dials. If the dials are well arranged, you can turn them slowly, and one person becomes another without a jump.
 
 Both have been overtaken by diffusion models. But they aren't gone. They work *inside* them.
 # how
@@ -47,7 +47,7 @@ Balance: Neither may become much stronger than the other.
 | **The space is ignored** | VAE | Raise the penalty slowly |
 
 ### Where they live on
-- A VAE compresses pictures so that [diffusion](topic:diffusion) becomes affordable.
+- A VAE compresses pictures so that [diffusion](topic:diffusion) becomes affordable. Since 2025 it has competition: **representation autoencoders** use a network that already understands pictures, such as DINO, as the encoder and train only the decoder. Their authors report faster training and better pictures[^2510.11690].
 - VQ methods turn sound and images into tokens for [language models](topic:omni-models).
 - The inspector helps to turn slow diffusion into a model with one to four steps.
 - VAEs find anomalies: what can't be reproduced well is unusual.
@@ -80,4 +80,4 @@ For a fixed $G$ the best inspector is $D^*(x)=\frac{p_{\text{data}}(x)}{p_{\text
 # wrong
 > GANs are obsolete.
 
-For the best picture quality, diffusion took their place. Where a picture has to appear in *one* step and within milliseconds, the idea of forger and inspector is still in use.
+For the best picture quality, diffusion took their place. But part of the GAN's bad name came from old recipes: in 2025 a version with a better-behaved loss and a modern network dropped the usual tricks and beat StyleGAN2 on standard tests of small pictures[^2501.05441]. Where a picture has to appear in *one* step and within milliseconds, the idea of forger and inspector is still in use.

@@ -16,7 +16,7 @@ In the past people tied these knots by hand, for years. Today a language model r
 | **Ontology** | What kinds of things and relations exist | Person, place, "born in" |
 | **Triple** | One fact | (Curie, discovered, polonium) |
 
-There are two traditions: **property graphs**, queried with Cypher, and **RDF** from the semantic web, queried with SPARQL. [Wikidata](tool:wikidata) is the largest open graph of general knowledge.
+There are two traditions: **property graphs**, queried with Cypher or the newer ISO standard [GQL](https://www.gqlstandards.org/), and **RDF** from the semantic web, queried with SPARQL. [Wikidata](tool:wikidata) is the largest open graph of general knowledge.
 
 ### From text to graph
 ```steps
@@ -49,10 +49,10 @@ An overview arranges the ways graphs and language models help each other[^2306.0
 | Reasons must be traceable | Frequently changing raw text |
 
 ### Tools
-Databases: [Neo4j](tool:neo4j), [Memgraph](tool:memgraph), [FalkorDB](tool:falkordb), [Neptune](tool:neptune-db), [ArangoDB](tool:arangodb), [NebulaGraph](tool:nebulagraph), [TigerGraph](tool:tigergraph). Building them from text: [GraphRAG](tool:graphrag), [LightRAG](tool:lightrag), [KAG](tool:kag), [Cognee](tool:cognee), and [Graphiti](tool:graphiti) with time. Calculating in Python: [NetworkX](tool:networkx). Designing an ontology: [Protégé](tool:protege).
+Databases: [Neo4j](tool:neo4j), [Memgraph](tool:memgraph), [FalkorDB](tool:falkordb), [Neptune](tool:neptune-db), [ArangoDB](tool:arangodb), [NebulaGraph](tool:nebulagraph), [TigerGraph](tool:tigergraph). Building them from text: [LightRAG](tool:lightrag), [KAG](tool:kag), [GraphRAG](tool:graphrag) (since 2026 only [maintained](https://github.com/microsoft/graphrag), not developed further), [Cognee](tool:cognee), and [Graphiti](tool:graphiti) with time. Calculating in Python: [NetworkX](tool:networkx). Designing an ontology: [Protégé](tool:protege).
 
 ### Limits
-Extraction costs one or more model calls per piece, so quite a lot for large collections. Errors in it become "facts". And names that were wrongly merged are hard to separate again.
+Extraction costs one or more model calls per piece, so quite a lot for large collections. In a study from 2026 some graph methods had to give up for that reason, and those that coped stayed behind plain keyword search on large collections[^2607.26497]. Errors in it become "facts". And names that were wrongly merged are hard to separate again.
 # maths
 **A graph** consists of nodes $V$ and directed, labelled edges, so a set of triples
 
@@ -86,4 +86,4 @@ $k_i$ is the number of links of node $i$ and $m$ the number of all links.
 # wrong
 > Graphs are always cleverer than vector search.
 
-They win with connections and with questions about an entire collection. For "find the passage about notice periods" ordinary search is better, faster and much cheaper.
+They can win with connections and with questions about an entire collection. But on many everyday tasks they come off worse than simple search[^2506.05690]. For "find the passage about notice periods" ordinary search is better, faster and much cheaper.

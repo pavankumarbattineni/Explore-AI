@@ -29,16 +29,18 @@ The method was described for language models in 2023[^2306.13649]. It can mix th
 | **Large to small** | a bigger model |
 | **Several specialists to one** | one model each for maths, code and dialogue, combined into one |
 | **Self-distillation with a hint** | the same model, but it was shown the solution or an error message[^2601.20802] |
-| **Without any supervision** | the same model under better conditions[^2608.06296] |
-| **With exploration** | a teacher that deliberately lets the pupil try different ways[^2612.09310] |
+| **Without any supervision** | the same model, shown the solution that most of its own attempts agree on[^2608.06296] |
+| **With protected variety** | the same model with sharpened marks, held back where the pupil's answers would all become alike and training would collapse[^2612.09310] |
 
-The second variant is practical in industry. Every team trains its specialist separately, and at the end they are merged into one model. [DeepSeek-V4.1-Flash](model:deepseek-v4.1-flash) is an example of a recent model with such a stage.
+The second variant is practical in industry. Every team trains its specialist separately, and at the end they are merged into one model. [DeepSeek-V4](model:deepseek-v4-pro) was made like this: the stage took the place of a mixed round of reinforcement learning[^2606.19348].
 
 ### What to look out for
 - Both usually need the **same tokenizer**, or the positions don't match.
-- A teacher that is *too* strong gives comments the pupil can't put into practice[^2604.13016].
+- Teacher and pupil should **think in a similar way**, and the teacher must be able to do something the pupil hasn't seen yet. A higher score alone isn't enough[^2604.13016].
 - The teacher has to compute along with every text. It only reads and doesn't write, so this is fast.
 - Combine it with reinforcement learning if the pupil is to surpass the teacher.
+
+A survey puts the many variants in order[^2604.00626].
 # maths
 **The goal** is the reverse KL divergence on the pupil's own texts:
 
@@ -49,7 +51,7 @@ $$
 **One position by hand.** Pupil $(0.6,\,0.3,\,0.1)$, teacher $(0.7,\,0.25,\,0.05)$:
 
 $$
-0.6\ln\tfrac{0.6}{0.7}+0.3\ln\tfrac{0.3}{0.25}+0.1\ln\tfrac{0.1}{0.05}=-0.092+0.055+0.069=0.031
+0.6\ln\tfrac{0.6}{0.7}+0.3\ln\tfrac{0.3}{0.25}+0.1\ln\tfrac{0.1}{0.05}=-0.092+0.055+0.069=0.032
 $$
 
 **Like reinforcement learning, but with a mark per word.** Read

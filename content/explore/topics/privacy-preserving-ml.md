@@ -24,9 +24,9 @@ There are several tools against that. Delete the data beforehand. Leave it where
 | **[Synthetic data](topic:synthetic-data)** | Artificial in place of real records | Less exact, not safe automatically |
 | **Federated learning** | The data stay on the device, only updates travel[^1602.05629] | Slower, updates can leak too |
 | **Secure aggregation** | The server sees only the sum | Extra communication |
-| **Differential privacy** | Limit each person's influence and add noise[^1607.00133] | Accuracy |
+| **Differential privacy** | Limit each person's influence and add noise[^1607.00133]. Google trained a whole language model this way, [VaultGemma](model:vaultgemma-1b)[^2510.15001] | Accuracy |
 | **Homomorphic encryption** | Compute on encrypted data | Very slow |
-| **Confidential computing** | Protected areas in the processor | Trust in the hardware |
+| **Confidential computing** | Protected areas in the processor. Apple follows a similar idea with its [Private Cloud Compute](https://security.apple.com/blog/private-cloud-compute/): nothing is kept after the answer, and outsiders can inspect the software | Trust in the hardware |
 | **Unlearning** | Remove a person's data afterwards[^1912.03817] | Hard to prove |
 
 ### A round of federated learning

@@ -17,7 +17,8 @@ scaling-laws
 | 2020, **Kaplan** | The error falls as a power law in size, data and compute[^2001.08361] | Build larger models |
 | 2022, **[Chinchilla](model:chinchilla)** | Size and data should grow together, about 20 tokens per parameter[^2203.15556] | The models of the time were too big for their data |
 | since 2023 | Running a model costs more in the end than training it | Smaller models, trained far longer than "optimal" |
-| since 2024 | Thinking time and [reinforcement learning](topic:grpo) have curves of their own | Compute moves from training to use |
+| since 2024 | Thinking time and [reinforcement learning](topic:grpo) have curves of their own. The one for reinforcement learning flattens towards a ceiling that depends on the recipe[^2510.13786] | Compute moves from reading to practice and use |
+| 2026 | When fresh text runs short and is read several times, size and data can't be treated separately any more[^2606.06888] | New formulas for repeated data |
 
 ### Chinchilla's share
 ```bars
@@ -27,19 +28,19 @@ Chinchilla (2022): 20
 Llama 3 8B (2024): 1875
 ```
 
-Llama 3 looks wasteful for training. But a small, long-trained model is cheap *each time it is used*, and it's used billions of times.
+Llama 3 8B looks wasteful for training. But a small, long-trained model is cheap *each time it is used*, and it's used billions of times.
 
 ### How a laboratory uses them
 1. Train five or so models from small to medium with the same recipe.
 2. Fit the curve and predict the large run.
-3. Compare two recipes by their *curves*. The one that is better when small isn't always better when large.
+3. Compare two recipes by their *curves*. Moonshot AI, for example, says that its improvements to [Kimi K3](model:kimi-k3) make it about 2.5 times as efficient as Kimi K2[^2607.24653]. The one that is better when small isn't always better when large.
 4. During the real run, check that the loss follows the prediction.
 
 ### Do abilities appear suddenly?
 Some abilities seemed to be absent in small models and then abruptly present in large ones, called **emergence**[^2206.07682]. A reply showed that much of this comes from the scoring[^2304.15004]. If only a completely correct answer counts, steady progress looks like a jump. The maths below shows how.
 
 ### What they don't tell you
-- They hold for *one* recipe. New data or architecture means a new curve.
+- They hold for *one* recipe. New data or architecture means a new curve. "20 tokens per parameter" was measured on dense models and isn't a rule for a [mixture of experts](topic:mixture-of-experts).
 - They say nothing about [truthfulness](topic:hallucination), safety or usefulness.
 - The line may bend where nobody has measured yet.
 # maths
@@ -59,7 +60,7 @@ $$
 
 For $C=10^{24}$ this gives $N=91$ billion and $D=1.8$ trillion. With ten times the compute, size and data each grow by $\sqrt{10}=3.2$.
 
-**Diminishing returns.** Kaplan found roughly $L\propto C^{-0.05}$ for the part above the floor. Ten times the compute multiplies that by $10^{-0.05}=0.89$. So 11% less costs ten times as much, every time.
+**Diminishing returns.** Kaplan found roughly $L\propto C^{-0.05}$, and fitted the whole error without a floor $E$. Ten times the compute multiplies that by $10^{-0.05}=0.89$. So 11% less costs ten times as much, every time.
 
 **A jump that isn't one.** An answer of 10 tokens counts only if all are right. With accuracy $p$ per token, the score is $p^{10}$:
 

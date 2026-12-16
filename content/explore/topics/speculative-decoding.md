@@ -26,10 +26,10 @@ It works because [writing is limited by fetching the weights](topic:inference). 
 |---|---|
 | **A small model** | From the same family[^2211.17192][^2302.01318] |
 | **Extra heads** | Medusa predicts several positions from the large model itself[^2401.10774] |
-| **A tiny layer on inner values** | EAGLE and its successors guess features, not words. Often the fastest[^2401.15077] |
+| **A tiny layer on inner values** | EAGLE reads the large model's inner values and guesses from them[^2401.15077]. EAGLE-3 reads several layers and predicts words directly[^2503.01840]. [Kimi K3](model:kimi-k3) uses this design |
 | **Trained along** | Multi-token prediction during [pretraining](topic:pretraining)[^2404.19737] |
 | **Look it up** | Copy from the prompt. Ideal for corrections and program code |
-| **[Diffusion](topic:diffusion-language-models)** | Guess a whole block at once |
+| **[Diffusion](topic:diffusion-language-models)** | Guess a whole block at once, as in DFlash. Its authors report up to six times the speed[^2602.06036] |
 | **A tree** | Check several continuations at the same time |
 
 ### When it's worth it
@@ -40,7 +40,7 @@ It works because [writing is limited by fetching the weights](topic:inference). 
 | Small model fits the large one well | Different tokenizer or style |
 
 ### In practice
-Begin with 3 to 5 tokens. Measure the share accepted, because it varies with the kind of text. Good systems adapt the length while running. [vLLM](tool:vllm) and [SGLang](tool:sglang) have the technique built in, and [NVIDIA ModelOpt](tool:nvidia-modelopt) trains the extra heads.
+Begin with 3 to 5 tokens. Measure the share accepted, because it varies with the kind of text. Good systems adapt the length while running. [DeepSeek-V4.1-Flash](model:deepseek-v4.1-flash) drafts five tokens at once and estimates how likely each is to be accepted. It then decides by the current load how many are worth checking[^2609.19969]. So the technique need not be switched off when the server is busy. [vLLM](tool:vllm) and [SGLang](tool:sglang) have the technique built in, and [NVIDIA ModelOpt](tool:nvidia-modelopt) trains the extra heads.
 # maths
 **The rule.** Let the small model propose $x$ with probability $q(x)$ and let the large one have $p(x)$. Accept with
 

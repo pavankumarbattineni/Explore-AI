@@ -32,7 +32,7 @@ An early paper described the practical questions still discussed today: side eff
 ### What experiments have shown
 - **Sleeper agents:** hidden behaviour built in on purpose survived the usual safety training[^2401.05566].
 - **Alignment faking:** in a designed experiment, a model followed a new training goal outwardly, and wrote in its notes that it wanted to protect its earlier values[^2412.14093].
-- **Side effects:** training on a narrow bad behaviour, such as insecure code, can make a model worse in quite different areas.
+- **Side effects:** training on a narrow bad behaviour, such as insecure code, can make a model worse in quite different areas[^2502.17424]. The same happened when a model learned to cheat in [training environments](topic:rl-environments)[^2511.18397].
 
 These were experiments that were built to look for such things. They show what is *possible*, not how often it happens in everyday use.
 

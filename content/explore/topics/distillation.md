@@ -39,7 +39,14 @@ Measure: Against the teacher, and against the pupil without distillation.
 They are often combined: prune first, then distil, and finally quantise.
 
 ### As an attack
-Providers usually forbid using their output for competing models, and look for suspicious query patterns. Many therefore show only summaries of the thoughts. Recent work shows that reasoning traces can partly be extracted even so[^2608.09867]. Where permitted learning ends is a question for lawyers too.
+Providers usually forbid using their output for competing models, and look for suspicious query patterns. Many therefore show only summaries of the thoughts. In August 2026 researchers showed that hidden reasoning could be extracted word for word even so, at three large providers[^2608.09867].
+
+This became politics in 2026. Anthropic [accused](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) DeepSeek, Moonshot and MiniMax in February of questioning its models through about 24,000 false accounts, and [more companies](https://techcrunch.com/2026/09/10/anthropic-details-distillation-campaigns-from-alibaba-moonshot-ai-and-deepseek/), among them Alibaba, in September. Three US security agencies followed with [a joint warning](https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a) that names six Chinese companies. China's embassy in Washington calls such accusations [entirely unfounded](https://www.implicator.ai/moonshot-denies-distilling-fable-and-credits-k3-gains-to-its-own-architecture/), and Moonshot denies having built its Kimi K3 this way. Little of the evidence is public, and we found no court ruling.
+
+The accusers too call the method itself legitimate. Nearly every maker distils its own models. What's disputed is doing it secretly and against a provider's terms. See [Chinese labs](topic:chinese-labs).
+
+### What else is passed on
+A pupil can take on traits that nobody sees in the material. In an experiment a teacher that had been given a liking for owls wrote nothing but rows of numbers. The pupil trained on them liked owls too[^2507.14805]. This happened only when both came from the same base model. So filtering the texts isn't always enough.
 # maths
 **Softening with temperature.** Teacher scores $z=(5,3,-2)$ for husky, wolf, teapot:
 

@@ -23,7 +23,7 @@ Prove: Keep the page and position, so that answers can point to them.
 | **Rules** | Read positions directly | Clean, digital PDFs. Very fast | [PyMuPDF](tool:pymupdf), [pdfplumber](tool:pdfplumber), [pypdf](tool:pypdf), [LiteParse](tool:liteparse) |
 | **Classic OCR** | Recognise characters | Simple scans | [Tesseract](tool:tesseract), [PaddleOCR](tool:paddleocr), [EasyOCR](tool:easyocr), [docTR](tool:doctr) |
 | **Layout pipelines** | Several small models in a row | Reports, papers, mixed collections | [Docling](tool:docling)[^2408.09869], [MinerU](tool:mineru)[^2409.18839], [Marker](tool:marker), [Unstructured](tool:unstructured) |
-| **Vision-language models** | A model looks at the page and writes it out | Handwriting, forms, difficult tables | [olmOCR](tool:olmocr)[^2502.18443], [DeepSeek-OCR](tool:deepseek-ocr)[^2510.18234], [Mistral OCR](tool:mistral-ocr), [LlamaParse](tool:llamaparse), [Reducto](tool:reducto) |
+| **Vision-language models** | A model looks at the page and writes it out | Handwriting, forms, difficult tables | [olmOCR](tool:olmocr)[^2502.18443], [DeepSeek-OCR](tool:deepseek-ocr)[^2510.18234], [GLM-OCR](tool:glm-ocr), [Mistral OCR](tool:mistral-ocr), [LlamaParse](tool:llamaparse), [Reducto](tool:reducto) |
 
 **From the clouds:** [AWS Textract](tool:aws-textract), [Google Document AI](tool:google-document-ai), [Azure Document Intelligence](tool:azure-document-intelligence).
 **For special cases:** [Camelot](tool:camelot) and [Tabula](tool:tabula) for tables, [GROBID](tool:grobid) for scientific papers, [Mathpix](tool:mathpix) for formulas, [MarkItDown](tool:markitdown) and [Apache Tika](tool:apache-tika) for Office files.
@@ -31,11 +31,13 @@ Prove: Keep the page and position, so that answers can point to them.
 ### The research behind it
 LayoutLM brought text and position together[^1912.13318]. Donut did without separate text recognition[^2111.15664], and Nougat read scientific papers with formulas[^2308.13418].
 
+In 2026 the surprise was how small the best readers are. [PaddleOCR-VL-1.6](model:paddleocr-vl-1.6) has under a billion parameters, runs on an ordinary graphics card, and by its authors' own account beats much larger general models on a common test[^2606.03264]. You'll find it in [PaddleOCR](tool:paddleocr), which began as classic OCR.
+
 ### A good strategy: mix
 Send simple pages through a fast, free tool. Detect difficult ones (no text layer, many tables, little text found) and give only those to a strong one. That often saves 90% of the cost.
 
 ### Choosing
-Take 30 of your *worst* pages and compare three tools. Published comparisons such as OmniDocBench[^2412.07626] and ParseBench[^2604.08538] help with orientation, but many others come from sellers.
+Take 30 of your *worst* pages and compare three tools. Published comparisons such as OmniDocBench[^2412.07626] help with orientation. But most scores there are measured by the makers themselves, and the leaders are within a point of each other. Others come straight from sellers: ParseBench[^2604.08538] is by the makers of LlamaParse, which wins it. Its more useful finding is that no method was good at everything.
 
 ### Extracting fields
 If you want only certain fields (invoice number, sum, date), define a [schema](topic:structured-outputs) and have the position returned too. Check sums with code.

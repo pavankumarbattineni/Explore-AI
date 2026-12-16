@@ -25,7 +25,7 @@ Many lines cross. At a crossing the network can give only *one* direction, so it
 
 | Remedy | Idea |
 |---|---|
-| **Straightening again** (rectified flow) | Let the finished model generate pairs of noise and picture, and train on these. They cross less |
+| **Straightening again** (rectified flow)[^2209.03003] | Let the finished model generate pairs of noise and picture, and train on these. They cross less |
 | **Better pairs** (optimal transport) | Match each noise with the nearest picture in the batch |
 
 ### Fewer steps
@@ -36,7 +36,13 @@ Many lines cross. At a crossing the network can give only *one* direction, so it
 | Flow matching | 10 to 30 |
 | **Distilled** | 1 to 4 |
 | **Consistency models:** from every point of the path straight to the destination[^2303.01469] | 1 to 4 |
-| **Mean flow:** learn the *average* velocity over a stretch | 1 to 2 |
+| **Mean flow:** learn the *average* velocity over a stretch[^2505.13447] | 1 to 2 |
+| **Drifting:** shift the model's results towards the real ones *during training*[^2602.04770] | 1 |
+
+### One step without a teacher
+Distillation needs a finished slow model. Since 2025 several methods train a one-step model directly. **Mean flow** showed the way. **Drifting** followed in February 2026 and gives up the idea of a path altogether. In October 2026 a simpler recipe, **priming**, first practised plain noise removal and then compared whole groups of results with real ones. Its authors report the best one-step score so far on a standard test, for about a tenth of the computing[^2610.20331].
+
+These figures come from the authors and mostly from small pictures of 256 by 256.
 
 ### Where it's used
 [FLUX](model:flux-1) ([tool](tool:flux)) and Stable Diffusion 3, for which a large study compared the variants[^2403.03206]. Video models such as [Wan](model:wan-2.1). [Speech synthesis](topic:text-to-speech). [Robot control](topic:robotics-vla), where a movement arises from noise. And proteins.

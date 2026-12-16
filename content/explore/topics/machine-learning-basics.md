@@ -26,7 +26,7 @@ Watch: Keep measuring after launch, because the world changes.
 With little data, use **cross-validation**: split it into five or ten parts, train on all but one, test on the one left out, and rotate. For data over time, always train on the past and test on the future.
 
 ### Kinds of learning
-[Supervised](topic:supervised-learning) learning has answers. [Unsupervised and self-supervised](topic:unsupervised-learning) learning finds structure without them. **Semi-supervised** learning uses a few labels and many unlabelled examples. [Reinforcement learning](topic:reinforcement-learning) has rewards. **Transfer learning** starts from a model trained on something else, which is how nearly all language work is done now.
+[Supervised](topic:supervised-learning) learning has answers. [Unsupervised and self-supervised](topic:unsupervised-learning) learning finds structure without them. **Semi-supervised** learning uses a few labels and many unlabelled examples. **Online** learning updates with every new example, in place of training once. [Reinforcement learning](topic:reinforcement-learning) has rewards. **Transfer learning** starts from a model trained on something else, which is how nearly all language work is done now.
 
 ### Two ways to fail
 **Overfitting** is doing well in training and badly on new data. **Underfitting** is doing badly on both.
@@ -59,4 +59,4 @@ Bias is what a too-simple model can never get right. Variance is how much the an
 # wrong
 > A more complex model always overfits.
 
-It was the textbook view, and it holds for medium-sized models. Very large networks often generalise *better* than mid-sized ones, an effect called double descent. Size alone doesn't tell you. The held-out data does.
+It was the textbook view, and it holds for medium-sized models. Very large networks often generalise *better* than mid-sized ones, an effect called double descent[^1912.02292]. Size alone doesn't tell you. The held-out data does.

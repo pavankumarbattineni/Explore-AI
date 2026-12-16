@@ -20,7 +20,9 @@ Hobbyists fill whole leaderboards with such mixtures. Large laboratories use the
 | **Evolutionary merging** | Let an algorithm try thousands of mixing ratios |
 | **Averaging over time (EMA)** | Average the states of *one* training run |
 
-[mergekit](tool:mergekit) supports most of them.
+[mergekit](tool:mergekit) supports most of them. Cohere describes merging as part of how its model [Command A](model:cohere-command-a) was made[^2504.00698].
+
+Some makers now take a detour: they let one model learn from several specialists by [on-policy distillation](topic:on-policy-distillation). That costs training, but the specialists needn't lie close together.
 
 ### What it's good for
 - **Combining skills:** one model for a language and one for mathematics.

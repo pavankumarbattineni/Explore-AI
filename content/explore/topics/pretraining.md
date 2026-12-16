@@ -31,10 +31,14 @@ Evaluate: Test the checkpoints and pass the best one on.
 | **Remove noise** | Uncover a masked page | [Diffusion language models](topic:diffusion-language-models) |
 
 ### Settings that matter
-- **Optimiser:** AdamW is the standard, Muon is gaining ground. See [optimisers](topic:optimizers).
+- **Optimiser:** AdamW was the standard for years. Several large open models of 2026 use Muon for most of their weights, among them [Kimi K3](model:kimi-k3), [DeepSeek-V4.1-Flash](model:deepseek-v4.1-flash) and [Inkling](https://thinkingmachines.ai/news/introducing-inkling/). See [optimisers](topic:optimizers).
 - **Schedule:** warm-up, then a slow decline along a cosine or in a straight line.
 - **Batch size:** as large as still helps.
+- **Text length:** begin with short pieces and lengthen them late, because long ones are expensive.
 - **Settings that transfer:** with μP you tune a small model and take the values over to the large one[^2203.03466].
+
+### A real run
+DeepSeek has published the settings of V4.1-Flash[^2609.19969]. It read 45 trillion tokens, with about 100 million in each batch. That makes some 447,000 steps. The learning rate rose over the first 2,000 steps, stayed level until 28 trillion tokens, then fell to a tenth. The text pieces had 64,000 tokens at first and up to a million for the last quarter.
 
 ### When it goes wrong
 **Spikes** in the loss: go back to a checkpoint, skip the bad batch, limit the size of gradients. **Plateaus:** often a problem in the data. **Slow divergence:** usually [precision](topic:low-precision-training) or normalisation. Teams keep a logbook, and some have published theirs.

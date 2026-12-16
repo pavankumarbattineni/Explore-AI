@@ -1,5 +1,5 @@
 # plain
-Guess. See how wrong you were. Work out who was responsible. Adjust a little. Then do it again, a few million times.
+Guess. See how wrong you were. Work out who was responsible. Adjust a little. Then do it again, hundreds of thousands of times.
 
 That is the whole training of a language model, and this page goes through it once, slowly. A single round begins with a piece of text and ends with every weight in the network changed by a hair's breadth.
 
@@ -26,7 +26,7 @@ Clear: Reset the gradients and take the next batch.
 |---|---|---|
 | Forward | 1 part | Keeps the results of every layer |
 | Backward | About 2 parts | Uses them up again |
-| Update | Very little | Two extra numbers per weight with Adam |
+| Update | Very little | Two extra numbers per weight with Adam, one with [Muon](topic:optimizers) |
 
 The stored results usually fill the memory first.
 
@@ -67,7 +67,7 @@ Push the first score down, the second up, the third slightly down. The three add
 **Update** the scores directly with a learning rate of $1$:
 
 $$
-z'=(1.335,\;1.755,\;-0.090),\qquad p'=(0.361,\;0.550,\;0.087)
+z'=(1.335,\;1.755,\;-0.090),\qquad p'=(0.362,\;0.551,\;0.087)
 $$
 
 The loss falls from $1.408$ to $-\ln0.551=0.596$.

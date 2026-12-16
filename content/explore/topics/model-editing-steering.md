@@ -29,13 +29,18 @@ Apply: Add the direction while the model writes, or remove it.
 | **ROME** | Find the layer that stores a fact, and change its matrix minimally[^2202.05262] |
 | **MEMIT** | The same for thousands of facts at once |
 | **With a memory** | Leave the model alone and keep corrections in a separate list |
-| **Unlearning** | Remove knowledge on purpose, for example about weapons |
+| **Unlearning** | Remove knowledge on purpose, for example about weapons. It tends to come back. Leaving such texts out *before* training held much better in an experiment[^2508.06601] |
 
 ### How to judge an edit
 1. **Does it work?** The new answer comes.
 2. **Does it generalise?** Also when the question is worded differently.
 3. **Does it stay local?** Everything else unchanged.
 4. **Do the consequences follow?** If the capital has moved, where do the ministers work? Most methods fail here.
+
+Be careful with reported success. Under realistic conditions one study measured 38.5% where papers had reported 96.8%, and after 1,000 edits in a row the methods failed badly[^2502.11177].
+
+### Steering or simply asking?
+In a comparison on two smaller models, a good instruction steered better than every method that reaches inside, and fine-tuning came second. For *recognising* what a model is dealing with, the directions were the best[^2501.17148].
 
 ### When to use what
 | Goal | Today's best way |

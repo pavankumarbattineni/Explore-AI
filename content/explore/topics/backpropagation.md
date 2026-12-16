@@ -38,6 +38,11 @@ Keeping every intermediate result is what makes training need so much more memor
 - **Gradient accumulation** adds up several small batches before one step.
 - **[Mixed precision](topic:low-precision-training)** stores most numbers in 16 bits or fewer.
 
+### Where it comes from
+The method of sweeping backwards was described in 1970 by Seppo Linnainmaa, [without mentioning neural networks](https://arxiv.org/abs/1404.7828). A paper of 1986 by Rumelhart, Hinton and Williams showed that networks trained this way build useful features of their own[^10.1038/323533a0].
+
+People keep looking for a way without the backward sweep, partly because brains don't seem to have one. Geoffrey Hinton's **forward-forward** method uses two forward passes, and worked on small problems[^2212.13345]. [Evolution strategies](topic:evolutionary-computation) need only a score. Neither has replaced backpropagation for training large models from scratch.
+
 ### Checking by hand
 Nudge one weight by a tiny amount, see how the loss changes, and compare with the computed gradient. It is slow and reliable, and a good test for any new operation.
 # maths

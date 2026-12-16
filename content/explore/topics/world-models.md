@@ -13,8 +13,8 @@ Many researchers believe that language alone isn't enough to understand the worl
 | Kind | What's predicted | Examples |
 |---|---|---|
 | **In the hidden space** | A compact inner state, no pictures | [DreamerV3](model:dreamerv3)[^2301.04104], [V-JEPA 2](model:v-jepa-2)[^2506.09985] |
-| **As video** | Realistic pictures of possible futures | [Cosmos 3](model:cosmos-3)[^2501.03575] |
-| **Interactive** | A world that answers every key press | [Genie 4](model:genie-4)[^2402.15391] |
+| **As video** | Realistic pictures of possible futures | [Cosmos 3](model:cosmos-3)[^2606.02800] |
+| **Interactive** | A world that answers every key press | [Genie 4](model:genie-4), whose first version came in 2024[^2402.15391] |
 
 Recently language models too have been trained to predict the reaction of computers and web pages, as a practice world for [agents](topic:agents)[^2606.24597].
 
@@ -28,13 +28,16 @@ Learn: Improve the behaviour on these dreams.
 Return: Try it out in the real world and collect new experience.
 ```
 
-The idea goes back to a paper from 2018 in which an agent learned in its own dream[^1803.10122]. DreamerV3 was the first to find diamonds in Minecraft without human examples.
+The idea goes back to a paper from 2018 in which an agent learned in its own dream[^1803.10122]. DreamerV3 was the first to find diamonds in Minecraft without human examples. Its successor, Dreamer 4, did it the other way round: it learned from recordings alone, never touched the real game, and practised only in its dream[^2509.24527].
 
 ### Two schools
 | | **Predict pixels** | **Predict meaning** (JEPA) |
 |---|---|---|
 | Advantage | You can look at it, and use it as a simulator | Ignores what can't be predicted, such as leaves in the wind |
 | Disadvantage | Very costly, wastes effort on details | Hard to examine |
+
+### Where it stands
+As of December 2026 you can talk to such a world while it runs. [Genie 4](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/) adds sound and dialogue, but only trusted testers have it so far, and Google itself says that things still shift and drift in longer sessions. Alibaba offers developers [HappyOyster](https://www.alibabacloud.com/help/en/model-studio/happyoyster-overview), where you explore a world, direct it or play a part. Tencent's [Hy-Nomas](model:hy-nomas) has open weights and runs on a single strong graphics card.
 
 ### What for?
 [Robots](topic:robotics-vla) that plan before they reach out. [Cars](topic:autonomous-driving) that practise rare dangers. Games that arise while being played. Training for agents without any risk. And science, where experiments are expensive.
@@ -72,7 +75,7 @@ $$
 L=\big\lVert P(E(x),a)-\text{sg}[\bar E(y)]\big\rVert
 $$
 
-Without precautions the simplest solution would be to map *everything* to the same point: error zero, knowledge zero. The stopped gradient (sg) and the slow copy prevent that.
+Without precautions the simplest solution would be to map *everything* to the same point: error zero, knowledge zero. The stopped gradient (sg) and the slow copy prevent that. LeWorldModel (2026) does without both. It adds one term that keeps the points spread out like a bell curve, so they can't all collapse into one[^2603.19312].
 # wrong
 > Beautiful video means a good world model.
 

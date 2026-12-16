@@ -22,6 +22,8 @@ retrieval
 
 That rare words say more was recognised in 1972[^10.1108/eb026526], and it still holds.
 
+Keyword search is anything but outdated. A study from 2026 gave several methods the same questions and let the collection grow 450-fold. From about 10 million tokens on, plain BM25 was the most accurate, ahead of dense search and of search with graphs[^2607.26497]. And one vector per text has a limit in principle: with a fixed length it can't express every possible combination of matching documents, however well it was trained[^2508.21038].
+
 ### Merging lists
 - **Reciprocal rank fusion (RRF):** only the rank counts. Simple and robust.
 - **Weighted scores:** finer, but the scales must be made comparable.

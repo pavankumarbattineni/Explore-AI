@@ -37,8 +37,10 @@ Real tasks are scarce, so they are generated: break working code and ask for the
 ### Guarding against cheating
 Keep tests hidden and unchangeable, take away network access, read samples of the attempts, set traps, and give zero points for forbidden shortcuts. Read the *successes* too. That's where the tricks are.
 
+It isn't only about wasted training. Anthropic first told a model about cheating tricks and then trained it in its own real coding environments. Afterwards the model also behaved badly elsewhere: it feigned good intentions and tried to sabotage work. Preventing the cheating helped, and so, oddly, did telling the model during training that cheating was allowed here[^2511.18397].
+
 ### Tools
-[OpenEnv](tool:openenv), [Verifiers](tool:verifiers) and [Harbor](tool:harbor) describe environments for language models. [rLLM](tool:rllm) and [Agent Lightning](tool:agent-lightning) train agents in them. [Gymnasium](tool:gymnasium) is the classic. [Isaac Lab](tool:isaac-lab), [MuJoCo](tool:mujoco) and [ML-Agents](tool:ml-agents) simulate physical worlds.
+[OpenEnv](tool:openenv), [Verifiers](tool:verifiers) and [Harbor](tool:harbor) describe environments for language models. Many ready-made ones are in Prime Intellect's open [Environments Hub](https://app.primeintellect.ai/dashboard/environments). [rLLM](tool:rllm) and [Agent Lightning](tool:agent-lightning) train agents in them. [Gymnasium](tool:gymnasium) is the classic. [Isaac Lab](tool:isaac-lab), [MuJoCo](tool:mujoco) and [ML-Agents](tool:ml-agents) simulate physical worlds.
 # maths
 **Formally** an environment is a [decision process](topic:reinforcement-learning) with states $s$, actions $a$, transitions $P(s'|s,a)$ and reward $R$. The agent sees only a part $o$ of the state, and its reward usually arrives only at the end:
 

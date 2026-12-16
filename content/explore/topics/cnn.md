@@ -22,6 +22,7 @@ A filter, often 3 by 3, moves across the image. At each position it multiplies t
 | **Pooling** | Keeps the strongest or average value of a patch |
 | **1×1 convolution** | Mixes channels without looking sideways |
 | **Dilated** | Leaves gaps to see further at the same cost |
+| **Grouped** | Splits the channels into groups that don't mix |
 | **Depthwise separable** | Filters each channel alone, then mixes. Made for phones |
 | **Transposed** | Makes maps larger, for output images |
 
@@ -41,6 +42,8 @@ The **receptive field** is the part of the image a unit can see. Each layer wide
 
 ### CNN or vision transformer?
 A CNN has two assumptions built in: nearby pixels belong together, and a pattern means the same everywhere. With little data that is a great help. A [vision transformer](topic:vision-transformers) must learn both, so it needs more data or pretraining, but it connects distant parts of the picture from the first layer. Many systems combine them.
+
+The two also teach each other. Meta's [DINOv3](model:dinov3), a very large vision transformer trained without labels, was used in 2025 to teach a family of small ConvNeXt networks for devices with little computing power[^2508.10104].
 
 Convolutions also work on sound, text and any signal with neighbours. In practice you rarely start from nothing: take a pretrained network and fine-tune the last layers.
 # maths

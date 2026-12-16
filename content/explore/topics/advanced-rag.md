@@ -23,6 +23,8 @@ Every one of these tricks costs time and can itself go wrong. So don't install t
 | Long, structured documents | **Along the structure**: the model reads the table of contents and leafs through, as with [PageIndex](tool:pageindex) |
 | The answer may be wrong | **Check afterwards**: is every statement supported? |
 
+How much can one such technique bring? Anthropic [reports](https://www.anthropic.com/engineering/contextual-retrieval) for contextual retrieval, in its own tests: searches that missed the right passage fell from 5.7% to 2.9%, and with a reranker on top to 1.9%. That's a gain in *finding*, not yet in the answers.
+
 ### A sensible order for extending
 ```steps
 Measure: 50 real questions, and for each the passage that answers it.
@@ -36,7 +38,7 @@ Measure again: Keep it only if it helps noticeably.
 **Modular RAG** builds from exchangeable parts. **Adaptive RAG** chooses by the difficulty of the question: no search, one, or several. **Cache-augmented** puts small collections completely into the [cache](topic:cache-engineering) and does without any search.
 
 ### Tools
-[RAG Techniques](tool:rag-techniques) shows many of these methods as finished notebooks. [GraphRAG](tool:graphrag), [LightRAG](tool:lightrag) and [KAG](tool:kag) work with graphs, [RAG-Anything](tool:rag-anything) with mixed content, and [ColPali](tool:colpali-engine) with page images.
+[RAG Techniques](tool:rag-techniques) shows many of these methods as finished notebooks. [LightRAG](tool:lightrag), [KAG](tool:kag) and [GraphRAG](tool:graphrag) work with graphs (Microsoft now only [maintains](https://github.com/microsoft/graphrag) GraphRAG and no longer develops it), [RAG-Anything](tool:rag-anything) with mixed content, and [ColPali](tool:colpali-engine) with page images.
 # maths
 **Several wordings.** If a single search finds the right passage with probability $r$, and the searches were independent:
 

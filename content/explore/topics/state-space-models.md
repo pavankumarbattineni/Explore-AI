@@ -17,7 +17,8 @@ All of these update a fixed-size **state** and read the answer from it. They dif
 | **[RWKV](model:rwkv-4)** | A recurrent network with fading, trained like a Transformer[^2305.13048] |
 | **RetNet** | Attention with a fixed fade over distance[^2307.08621] |
 | **Linear attention** | Attention without softmax, so it can be summed up in one matrix |
-| **Gated DeltaNet** | Overwrites an old entry in place of adding on top[^2412.06464] |
+| **Mamba-3** (2026) | A more exact rule with a richer state, built for fast writing[^2603.15569] |
+| **Gated DeltaNet** | Overwrites an old entry in place of adding on top[^2412.06464]. Used in [Qwen4](model:qwen4-35b) |
 | **Kimi Delta Attention** | The same with finer control, in very large models[^2510.26692] |
 
 ### Attention or summary?
@@ -29,10 +30,18 @@ All of these update a fixed-size **state** and read the answer from it. They dif
 | Endless streams, sound, sensors | Expensive | Natural |
 
 ### Hybrids are winning
-Mix the two, for example three or more linear layers for each full attention layer. [Jamba](model:jamba) did it early[^2403.19887]. [Nemotron 3 Ultra](model:nemotron-3-ultra), [Kimi K3](model:kimi-k3) and [Qwen4](model:qwen4-35b) do it in 2026. Most of the saving remains, and the few full layers provide exact recall.
+Mix the two, for example three or more linear layers for each full attention layer. [Jamba](model:jamba) did it early[^2403.19887]. Three large examples from 2026:
+
+| Model | Summary layers | Layers that look back |
+|---|---|---|
+| [Nemotron 3 Ultra](model:nemotron-3-ultra) | 48 Mamba-2 | 12 full attention |
+| [Kimi K3](model:kimi-k3) | 69 Kimi Delta Attention | 24 full attention, compressed notes |
+| [Qwen4-35B](model:qwen4-35b) | 30 Gated DeltaNet | 10 [sparse attention](topic:long-context) |
+
+Most of the saving remains, and the few other layers provide exact recall. There is a second route to the same goal. [DeepSeek-V4.1-Flash](model:deepseek-v4.1-flash) has no such summary at all and relies on sparse attention alone.
 
 ### Open questions
-- The state can drift over very long texts. Later work studies how to keep it stable[^2611.34051].
+- The state can grow out of control when training on long texts. A study of 2026 traced this to the way old entries are erased, and shows a rule that limits the growth[^2611.34051].
 - [Prefix caching](topic:cache-engineering) is harder: a state can't be cut off in the middle, so systems store snapshots.
 - Tools and hardware have been tuned for attention for years.
 

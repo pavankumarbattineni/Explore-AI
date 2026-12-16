@@ -29,15 +29,16 @@ For training the intermediate results are calculated again on the way back, and 
 ### The relatives
 | Technique | For |
 |---|---|
-| **FlashAttention 2 to 4** | Better division of labour, and adaptation to newer chips |
+| **FlashAttention 2 to 4** | Better division of labour, and adaptation to newer chips. Version 4 (2026) is for NVIDIA's Blackwell, where the softmax had become the bottleneck[^2603.05451] |
 | **Paged attention** | A [cache](topic:kv-cache) scattered over memory |
 | **Sparse or sliding windows** | Only nearby words: this *changes* the model |
+| **Kernels for sparse attention** | First find the entries that matter, then calculate only those: also *changes* the model. See [long context](topic:long-context) |
 | **Grouped queries (GQA), MLA** | Smaller cache: changes the model |
 | **[FlashInfer](tool:flashinfer)** | A collection of fast kernels for running models |
 | **Fused operations** | Several steps without an intermediate stop, see [compilers](topic:ai-compilers) |
 
 ### How to use it
-Usually you already are. PyTorch chooses a suitable version in `scaled_dot_product_attention`, and [vLLM](tool:vllm) and [SGLang](tool:sglang) bring their own. [FlashAttention](tool:flash-attention) itself is available as a library. If your program writes attention out by hand, replacing it is often the easiest speed-up there is.
+Usually you already are. PyTorch chooses a suitable version in `scaled_dot_product_attention`, and [vLLM](tool:vllm) and [SGLang](tool:sglang) bring their own. [FlashAttention](tool:flash-attention) itself is available as a library. If your program writes attention out by hand, replacing it is often the easiest speed-up there is. New kinds of attention need new kernels, so the makers of a new model now often publish their kernels with it.
 
 ### The wider lesson
 Before optimising, measure whether your program waits for *arithmetic* or for *memory*. With AI it's surprisingly often memory.

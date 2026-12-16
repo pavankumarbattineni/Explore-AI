@@ -37,7 +37,9 @@ Show: Result, query and assumptions together.
 | **BIRD** (2023) | Larger, with dirty values and needed background knowledge[^2305.03111] |
 | **Spider 2.0** (2024) | Real company systems with hundreds to thousands of columns and long queries[^2411.07763] |
 
-On the first, good systems solve nearly everything. On the last, success was far lower when it appeared. Judge offers by *your own* database.
+On the first, good systems solve nearly everything. On the last, success was far lower when it appeared. By December 2026 the best entry on [its list](https://spider2-sql.github.io/) reaches 97% in one of three variants.
+
+But look twice. Experts checked samples in January 2026 and found mistakes in about half of the tasks examined from BIRD and in over 60% of those from Spider 2.0: wrong model answers or ambiguous questions. After corrections, systems moved up or down by as many as nine places[^2601.08778]. The makers of BIRD have since [repaired part of their test](https://bird-bench.github.io/). So judge offers by *your own* database.
 
 ### Beyond SQL: data agents
 Many jobs need more: load, clean, calculate in Python, draw a chart, write two sentences about it. Such agents work in a [sandbox](topic:agent-sandboxes), step by step, and look at intermediate results.

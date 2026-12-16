@@ -19,6 +19,8 @@ Strengthen: These judgements train the reward for reinforcement learning.
 
 The first published version was trained for harmlessness without any human labels, while helpfulness still came from people[^2212.08073]. It's the basis of the [Claude models](model:claude-1).
 
+Since then the rules themselves have changed. In January 2026 Anthropic replaced its list of single principles with [a long text](https://www.anthropic.com/constitution) that gives the reasons for each aim. The thinking behind it: whoever knows why a rule exists copes better with cases nobody foresaw. [By the company's account](https://www.anthropic.com/news/claude-new-constitution) it's used at several stages of training, and anyone may reuse it. How far a model really keeps to it has to be tested separately.
+
 ### The family
 | Technique | Idea |
 |---|---|

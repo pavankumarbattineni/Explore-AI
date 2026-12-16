@@ -1,13 +1,13 @@
 # plain
 Making an assistant takes several stages, and each leaves a different mark.
 
-First comes **reading**. The model works through trillions of words and learns to predict what comes next. This takes most of the money and gives it most of its knowledge. What comes out is not an assistant. Ask it a question and it may reply with more questions.
+First comes **reading**. The model works through trillions of words and learns to predict what comes next. This gives it most of its knowledge, and for a long time it took nearly all the money. What comes out is not an assistant. Ask it a question and it may reply with more questions.
 
 Then comes **school**. People write model conversations: a question, a good answer. The model learns the form of a helpful reply.
 
 Then comes **feedback**. It writes several answers, and people or other models say which is better. It learns judgement: how long, how careful, when to decline.
 
-Last comes **practice with a score**. For maths, code and tool use, an answer can be checked automatically. The model tries again and again and keeps what works. Today's reasoning models get much of their skill here.
+Last comes **practice with a score**. For maths, code and tool use, an answer can be checked automatically. The model tries again and again and keeps what works. Today's reasoning models get much of their skill here, and a growing share of the computing goes into it.
 # how
 ```figure
 pipeline
@@ -35,7 +35,7 @@ pipeline
 | **Making smaller** | [Quantization](topic:quantization), [pruning](topic:pruning-sparsity) |
 
 ### It isn't a straight line
-Labs mix and repeat stages. [Tülu 3](paper:2411.15124) describes one complete open recipe, and the [Llama 3](model:llama-3) report covers one at very large scale. [InstructGPT](model:instructgpt) is the classic three-stage version that came before ChatGPT.
+Labs mix and repeat stages. A pattern of 2026: train several specialists by practice, for example for coding, knowledge work and different amounts of thinking. Then one model learns from all of them by [on-policy distillation](topic:on-policy-distillation). [Kimi K3](model:kimi-k3) was made this way[^2607.24653]. Rounding to 4 bits can be part of the last stages too, see [quantization](topic:quantization). [Tülu 3](paper:2411.15124) describes one complete open recipe, and the [Llama 3](model:llama-3) report covers one at very large scale. [InstructGPT](model:instructgpt) is the classic three-stage version that came before ChatGPT.
 
 ### Which stage do you need?
 Rarely the first. Most teams begin with a finished open model and change little or nothing:

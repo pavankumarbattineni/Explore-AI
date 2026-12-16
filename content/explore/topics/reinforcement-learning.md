@@ -21,7 +21,7 @@ A **policy** chooses actions. A **value function** predicts how much reward is s
 | **Value-based** | How good each action is | Q-learning[^10.1007/BF00992698], [DQN](model:dqn)[^10.1038/nature14236] |
 | **Policy gradient** | The policy directly | REINFORCE[^10.1007/BF00992696] |
 | **Actor-critic** | Both: one acts, one judges | A2C, [PPO](topic:ppo), SAC[^1801.01290] |
-| **Model-based** | How the world responds, then plans in it | Dyna, MuZero, [world models](topic:world-models) |
+| **Model-based** | How the world responds, then plans in it | Dyna, [MuZero](model:muzero), [DreamerV3](model:dreamerv3), [world models](topic:world-models) |
 | **Offline** | From a fixed log, without acting | Conservative Q-learning, Decision Transformer[^2106.01345] |
 | **Bandits** | One choice at a time, no lasting effects | Adverts, A/B tests |
 
@@ -39,6 +39,10 @@ A **policy** chooses actions. A **value function** predicts how much reward is s
 - **Self-play** supplies an opponent that is always at your level. [AlphaGo](model:alphago) improved this way.
 - **Imitation learning** starts from human examples.
 - **Simulation** gives millions of cheap attempts.
+- **Several agents** learning at once, each part of the others' world, is a field of its own.
+
+### Rules found by machine
+People wrote all of these learning rules. In 2025 Google DeepMind reported one that was itself [found by machine](https://doi.org/10.1038/s41586-025-09761-x), from the experience of many agents in many worlds. By its authors' own account it beat the hand-made rules on Atari games.
 
 ### For language models
 The answer is the action. The reward comes from [human preferences](topic:rlhf) or from [checks a program can run](topic:grpo), such as tests that pass.

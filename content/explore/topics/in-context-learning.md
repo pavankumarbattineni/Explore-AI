@@ -1,5 +1,5 @@
 # plain
-Look at this: *moon → noom, star → rats, light → ▢*. You have never practised this game, and you already know the answer.
+Look at this: *moon becomes noom, star becomes rats, light becomes ▢*. You have never practised this game, and you already know the answer.
 
 Large language models can do that too. You show them a few examples in the prompt, and they carry on in the same way. Nothing in the network changes. They have not been trained for the task, and after the conversation it is gone again.
 
@@ -12,7 +12,7 @@ It changed how we use computers. A new task no longer needs a programmer or a tr
 | **Zero-shot** | Only the instruction |
 | **One-shot** | One example |
 | **Few-shot** | Usually 2 to 10 |
-| **Many-shot** | Hundreds, if the window allows it |
+| **Many-shot** | Hundreds or thousands, if the window allows it. Often clearly better than a few, and strong enough to overrule habits from training[^2404.11018] |
 
 [GPT-3](model:gpt-3) showed that the ability grows with the size of the model[^2005.14165].
 
@@ -39,7 +39,7 @@ They don't exclude each other, and which one dominates depends on the model and 
 | Situation | Better |
 |---|---|
 | Recent models with clear tasks | A precise [instruction](topic:prompt-engineering), no examples |
-| Thousands of examples | [Fine-tuning](topic:supervised-fine-tuning) |
+| Thousands of examples, used every day | [Fine-tuning](topic:supervised-fine-tuning) |
 | Missing knowledge | [Retrieval](topic:rag) |
 | The same examples in every call | Keep them, and [cache](topic:cache-engineering) them |
 # maths

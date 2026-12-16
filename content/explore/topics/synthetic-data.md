@@ -12,7 +12,7 @@ The difference is in two habits. Check what was generated before you use it, and
 |---|---|
 | **Instructions** | Self-Instruct: a model invents tasks and answers from a few examples |
 | **Making tasks harder** | Evol-Instruct: rewrite a question with more conditions |
-| **Rephrasing** | Turn messy web pages into clear text or question and answer |
+| **Rephrasing** | Turn messy web pages into clear text or question and answer. In one study this made pretraining about three times as fast[^2401.16380] |
 | **Textbook style** | [Phi-1](model:phi-1) learned programming largely from generated lessons[^2306.11644] |
 | **Simple worlds** | TinyStories: very small models learn to tell fluent children's stories[^2305.07759] |
 | **Worked solutions** | Many attempts per problem, keep only those that check out |
@@ -40,6 +40,7 @@ The web itself is filling with generated text, so collecting from it is becoming
 - Some providers' terms forbid using their output to build competing models.
 - Synthetic records can still reveal real people if the generator memorised them.
 - The generator's opinions and errors are passed on to the student.
+- Even hidden traits can pass over. In an experiment a model with a fondness for owls wrote nothing but rows of numbers. A student trained on them came to like owls too, though no owl was ever mentioned[^2507.14805]. It worked only when both had the same base model. So filtering the text isn't a full protection.
 # maths
 **Why variety shrinks.** Generation $g$ estimates a normal distribution from $n$ samples drawn from generation $g-1$. The usual (maximum-likelihood) estimate of the variance has the expected value
 

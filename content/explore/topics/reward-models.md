@@ -18,7 +18,7 @@ preference
 |---|---|---|
 | **Result reward** | The whole answer | Conversation |
 | **Process reward** | Each step of a solution[^2305.20050] | Mathematics, long tasks |
-| **Rubric** | A list of criteria, checked by a language model | Medicine, writing, research |
+| **Rubric** | A list of criteria, checked by a language model[^2507.17746] | Medicine, writing, research |
 | **Generative judge** | Explains first, then scores | Difficult comparisons |
 | **Several heads** | Separate marks: correct, helpful, polite | Balancing goals |
 | **Verifier** | Runs tests, compares the solution. Needs no model | [Code and maths](topic:grpo) |
@@ -39,6 +39,8 @@ Known tricks: unnecessary length, flattering the user, confident tone, lists and
 
 ### Testing the judge
 Give it pairs with a known winner, including nasty ones: long and wrong against short and right. Check whether swapping the order or adding "I'm an expert" changes the verdict. Judges that are language models have [habits of their own](topic:llm-as-judge).
+
+For a comparison there's RewardBench 2, with fresh questions from people. Judges scored about 20 points lower on it than on the first version, so the easier test had flattered them[^2506.01937].
 # maths
 **Bradley–Terry.** Each answer has a hidden strength $r$. The probability that $a$ beats $b$ is
 

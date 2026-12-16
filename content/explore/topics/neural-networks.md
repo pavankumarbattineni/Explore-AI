@@ -29,6 +29,7 @@ Each layer computes a weighted sum and then bends the result with a non-linear *
 - **[Recurrent](topic:rnn)**: carries a memory along a sequence.
 - **[Graph](topic:graph-neural-networks)**: passes messages along connections.
 - **[Transformer](topic:transformer)**: every position looks at every other.
+- **Kolmogorov-Arnold**: learns the shape of the bend on every connection[^2404.19756]. A comparison at equal size found ordinary networks better at nearly everything except fitting formulas[^2407.16674].
 
 ### Why depth helps
 Features are built from features. A deep network reuses "edge" in a thousand shapes. A shallow one has to describe every shape from the beginning.
@@ -71,4 +72,4 @@ No single line can separate these four points, but the hidden layer moves them t
 # wrong
 > Neural networks work like the brain.
 
-They were inspired by neurons in the 1940s and have gone their own way since. Real neurons send spikes over time, learn in ways we only partly understand and run on about 20 watts.
+They were inspired by neurons in the 1940s and have gone their own way since. Real neurons send spikes over time and learn in ways we only partly understand. And a whole brain runs on about 20 watts.

@@ -30,6 +30,8 @@ Audit: Draw samples, measure agreement, correct errors.
 ### For language models
 Comparing two answers, writing model answers, marking single mistakes, drawing up [rubrics](topic:reward-models), and deliberately trying to lead the model astray. For *which is better?* quality matters more than quantity.
 
+And more and more experts no longer label single answers. They build whole practice tasks with a check, which agents then learn from. See [RL environments](topic:rl-environments).
+
 ### Tools
 | | |
 |---|---|
@@ -37,10 +39,10 @@ Comparing two answers, writing model answers, marking single mistakes, drawing u
 | Images and video | [CVAT](tool:cvat), [FiftyOne](tool:fiftyone) |
 | Finding errors | [Cleanlab](tool:cleanlab) |
 | Writing rules | [Snorkel](tool:snorkel) |
-| As a service | [Labelbox](tool:labelbox), [Scale AI](tool:scale-ai) |
+| As a service | [Labelbox](tool:labelbox), [Scale AI](tool:scale-ai) (Meta has been a major investor [since 2025](https://scale.com/blog/scale-ai-announces-next-phase-of-company-evolution)) |
 
 ### The people behind it
-Fair pay, clear instructions and psychological support for disturbing material aren't a luxury. Ask providers about them. Who labels also matters for the content: what counts as an insult differs between regions and groups.
+Fair pay, clear instructions and psychological support for disturbing material aren't a luxury. Ask providers about them. Much of this work is done through online platforms. In June 2026 the International Labour Organization adopted [the first worldwide agreement](https://www.ilo.org/resource/article/new-ilo-convention-decent-work-platform-economy-key-questions-answered) on platform work. It also covers online work and the self-employed, but it binds only countries that ratify it. Who labels also matters for the content: what counts as an insult differs between regions and groups.
 # maths
 **Agreement beyond chance (Cohen's kappa).** With observed agreement $p_o$ and the agreement $p_e$ expected by chance:
 

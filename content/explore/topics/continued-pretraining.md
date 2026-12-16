@@ -31,7 +31,10 @@ Measure again: New abilities gained, old ones kept?
 - **Freezing** parts, or training only [LoRA](topic:lora) at a high rank.
 - **Merging:** average the old and the new model. See [model merging](topic:model-merging).
 - **Adding new layers** and training only those.
-- **Chat vector:** add the difference between the old chat model and the old base model to the new base model. That brings much of the instruction tuning back without training.
+- **Chat vector:** add the difference between the old chat model and the old base model to the new base model. That brings much of the instruction tuning back without training[^2310.04799].
+
+### When the library is small
+A model has to meet a fact in many wordings before it sticks. If there are only a few documents, another model can first write many different texts about their contents, and the model then reads those. In a study this worked, and it worked best together with [looking up](topic:rag)[^2409.07431]. But any mistake the writing model makes is learned along with the rest.
 
 ### New words for the vocabulary
 A language the [tokenizer](topic:tokenization) hardly knows costs three to five times as many tokens. New tokens help. Start their vectors at the average of the pieces they replace, not at random values.

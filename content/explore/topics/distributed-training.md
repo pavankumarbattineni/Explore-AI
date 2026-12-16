@@ -19,7 +19,7 @@ parallelism
 | **Tensor parallel** | Every single matrix[^1909.08053] | Within one machine with very fast links |
 | **Pipeline parallel** | The layers, like an assembly line[^1811.06965] | Between machines |
 | **Sequence parallel** | Long texts | Millions of tokens |
-| **Expert parallel** | The experts of a [mixture](topic:mixture-of-experts) | Large expert models |
+| **Expert parallel** | The experts of a [mixture](topic:mixture-of-experts). Busy experts get copies on other machines, so that nobody waits | Large expert models |
 
 Large runs combine several of them: tensor within a machine, pipeline between neighbours, data across everything.
 
@@ -33,7 +33,7 @@ Large runs combine several of them: tensor within a machine, pipeline between ne
 Save the state often and in the background, keep spare machines, detect slow ones, and restart automatically. Silent calculation errors are the nastiest: a faulty chip that returns a wrong number without any message.
 
 ### Across distant places
-**DiLoCo** and similar methods let groups work on their own for hundreds of steps and only then compare. So data centres far apart, or even volunteers, can train together.
+**DiLoCo** and similar methods let groups work on their own for hundreds of steps and only then compare. So data centres far apart, or even volunteers, can train together[^2311.08105]. In 2026 Google [trained](https://deepmind.google/blog/decoupled-diloco/) a model with 12 billion parameters across four regions of the United States, over links of 2 to 5 gigabits per second. The groups no longer wait for each other: if one fails, the rest carry on[^2604.21428]. The largest models are still trained in one place or a few closely linked ones, as far as is known.
 
 ### Tools
 [DeepSpeed](tool:deepspeed), [Megatron-LM](tool:megatron-lm), [TorchTitan](tool:torchtitan), [MaxText](tool:maxtext) and [Colossal-AI](tool:colossalai) divide the model. [Accelerate](tool:accelerate) makes the beginning easy. [Slurm](tool:slurm), [Ray](tool:ray) and [SkyPilot](tool:skypilot) distribute jobs.

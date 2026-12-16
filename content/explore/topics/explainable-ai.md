@@ -1,5 +1,5 @@
 # plain
-A bank refuses someone a loan. "The computer said so" is not an answer, and in many places it isn't a legal one.
+A bank refuses someone a loan. "The computer said so" is not an answer, and in the European Union, for one, it isn't enough in law.
 
 **Explainable AI** tries to say which facts pushed a decision, and how hard. Your income helped. The two late payments hurt more.
 
@@ -31,9 +31,14 @@ Counterfactuals are often what people want: "with 3,000 more in income, it would
 
 ### Traps
 - Correlated inputs share credit in arbitrary ways.
-- Two methods can disagree about the same case.
-- Some saliency maps hardly change when the network's weights are randomised. Test yours that way.
+- Two methods can disagree about the same case, and practitioners often have no agreed way to settle it[^2202.01602].
+- Some saliency maps hardly change when the network's weights are randomised[^1810.03292]. Test yours that way.
 - A model can give a pleasant explanation and decide for another reason. This holds for a language model describing [its own reasoning](topic:chain-of-thought) too.
+
+- An explanation can make people surer without making them better. In a study of 2026 with professional fraud analysts and 3,735 case reviews, no variant of Shapley values improved their decisions, but explanations did raise their confidence[^2604.22662].
+
+### What the law asks
+In February 2025 the European Court of Justice decided the case of a customer who was refused a phone contract after an automatic credit check. People may demand to know [which of their data were used and how](https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf), in a form they can understand. Handing over the algorithm isn't enough. Saying how different data would have changed the result may be, which is exactly a counterfactual. More under [AI policy](topic:ai-policy).
 
 ### What good practice looks like
 Decide who the explanation is for: the customer, the engineer or the auditor. Check that it is *faithful*, meaning that it predicts what the model does when the input changes. [SHAP](tool:shap) and [Captum](tool:captum) have tested implementations.

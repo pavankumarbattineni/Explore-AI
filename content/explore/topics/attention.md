@@ -41,8 +41,10 @@ One set of Q, K and V can follow one kind of relation. Real models run many **he
 | **Cross-attention** | One sequence at another, such as a picture at its description | [Translation](topic:encoder-decoder-models), [image generation](topic:image-generation) |
 | **[Multi-head, grouped, latent](topic:multi-head-attention)** (MHA, MQA, GQA, MLA) | The same, with shared or compressed keys and values | Nearly all large models |
 | **Sliding window** | Only at neighbours | Long texts |
-| **Sparse** | At selected tokens | Newer long-context models |
-| **Linear** | Through a fixed-size summary | [State space models](topic:state-space-models) |
+| **Sparse** | At selected tokens | [DeepSeek-V3.2](model:deepseek-v3.2), [MiniMax M3](model:minimax-m3), [Qwen4](model:qwen4-35b), see [long context](topic:long-context) |
+| **Compressed** | At short summaries, each standing for several neighbouring tokens | [DeepSeek-V4](model:deepseek-v4-pro) |
+| **Linear** | Through a fixed-size summary | [State-space models and hybrids](topic:state-space-models) |
+| **Gated** | As before, but a gate can turn the result down[^2505.06708] | Qwen4, [Kimi K3](model:kimi-k3) |
 
 [FlashAttention](topic:efficient-attention-kernels) isn't a kind of its own: it calculates the same result with less traffic between memory and chip.
 

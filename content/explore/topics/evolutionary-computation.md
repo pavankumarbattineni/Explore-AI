@@ -30,7 +30,11 @@ Replace: The new generation takes over, and the best survive unchanged.
 **NEAT** grew networks from small to large, weights and structure together[^10.1162/106365602320169811]. Later, plain evolution strategies[^1703.03864] and genetic algorithms[^1712.06567] trained networks for games about as well as reinforcement learning, because the work spreads so easily over thousands of machines.
 
 ### Language models as the source of change
-Random changes to a program nearly always break it. A language model proposes changes that make sense. **AlphaEvolve** keeps a database of programs, asks a model to improve them, runs the results, and keeps what scores higher. It found better algorithms for several known problems[^2506.13131]. The same loop can improve prompts. See [self-improving agents](topic:self-improving-agents).
+Random changes to a program nearly always break it. A language model proposes changes that make sense. **AlphaEvolve** keeps a database of programs, asks a model to improve them, runs the results, and keeps what scores higher. It found better algorithms for several known problems[^2506.13131]. On a list of 67 problems in mathematics it mostly found the best known answer again, and improved on it in several cases[^2511.02864]. [OpenEvolve](tool:openevolve) is an open program of the same kind.
+
+How much of this is due to evolution? Perhaps less than it seems. A study of 2026 set two very simple methods against the well-known systems, with the same language models. They did as well or better in every area tested. What mattered more was how the problem was posed: which programs are allowed, and what the prompt already knows[^2602.16805].
+
+The same loop can improve prompts. See [self-improving agents](topic:self-improving-agents).
 
 ### Keeping it healthy
 - If everyone becomes alike, progress stops. Keep several separate islands, or reward being different.
@@ -45,7 +49,9 @@ $$
 
 $F$ can be anything: a game, a simulator, a program. Nothing has to be differentiated.
 
-**Why it needs so many tries.** Each score says something about a single direction. In $d$ dimensions you need on the order of $d$ of them to learn what one backward pass reveals at once. For a model with a billion weights that settles the matter.
+**Why it needs so many tries.** Each score says something about a single direction. In $d$ dimensions you need on the order of $d$ of them to learn what one backward pass reveals at once. So for training a large model from scratch, the slope wins by far.
+
+Fine-tuning a finished model is a surprise. In 2025 researchers adjusted *all* the weights of language models with billions of them this way, with only 30 versions per round, and reported better results than reinforcement learning[^2509.24372]. Two later comparisons found the two about equal. But evolution changed the models far more, and in one of them they forgot more of what they knew[^2601.20861][^2604.01499]. Why so few tries are enough isn't settled. Perhaps a trained model has only few directions that matter.
 
 **Why combining works.** Say a solution has 100 yes-or-no parts that each add one point. Two parents with 70 points each, right in different places, have a child that takes each part from either at random. On average it scores 70 too, but it varies, with a spread of about $\tfrac12\sqrt{m}$ where $m$ is the number of places in which the parents differ. With $m=42$ that is about 3 points. Selection then keeps the 75s and discards the 65s.
 

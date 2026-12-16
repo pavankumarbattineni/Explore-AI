@@ -21,7 +21,7 @@ Fifty good questions with the right passages are enough to begin with. An aftern
 | **Faithfulness** | Is every statement supported by the passages? |
 | **Relevance** | Does it answer *this* question? |
 | **Correctness** | Does it match the model answer? |
-| **Completeness** | Is anything missing? |
+| **Completeness** | Is anything missing? Write down the key facts beforehand and count how many appear. In a trial, counting by a model agreed well with counting by people[^2411.09607] |
 | **Quotations** | Do the references really say that? |
 | **Refusal** | Does it say "not stated" when nothing is there? |
 

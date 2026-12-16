@@ -5,7 +5,7 @@ A language model reads more in a few weeks than a thousand people could in their
 
 So the most important work happens before any training starts. Teams throw away most of what was collected, remove copies, and decide how much of each kind the model should read. How much code? How much Hindi? How many textbooks?
 
-These choices shape what the model will be good at, how it speaks and whom it overlooks. Companies talk gladly about the size of their models and very little about their data.
+These choices shape what the model will be good at, how it speaks and whom it overlooks. Companies talk gladly about the size of their models and very little about their data. In the EU they now have to say at least a little.
 # how
 ```steps
 Collect: Web crawls such as Common Crawl, plus books, code, papers, forums and licensed archives.
@@ -28,17 +28,20 @@ Mix: Decide the share of each source, and how it changes during training.
 | **Mixing** | Fixed shares, or shares learned from small test runs |
 | **Order** | Harder or cleaner material towards the end |
 
-[FineWeb](tool:hf-datasets) and DCLM published complete recipes[^2406.17557][^2406.11794]. They show that better filtering can be worth as much as several times the computing power. The Pile[^2101.00027] and Dolma[^2402.00159] are earlier open collections.
+[FineWeb](tool:hf-datasets) and DCLM published complete recipes[^2406.17557][^2406.11794]. They show that better filtering can be worth as much as several times the computing power. The Pile[^2101.00027] and Dolma[^2402.00159] are earlier open collections. The Common Pile holds 8 terabytes of text that is in the public domain or openly licensed. Two models with 7 billion parameters trained on it keep up with Llama 1 and 2 of that size, as its authors report[^2506.05209].
 
 ### Tools
 [Common Crawl](tool:common-crawl) supplies raw web pages, [Trafilatura](tool:trafilatura) extracts the text, and [olmOCR](tool:olmocr) reads PDFs. [datatrove](tool:datatrove), [NeMo Curator](tool:nemo-curator) and [Data-Juicer](tool:data-juicer) run whole pipelines.
+
+### What makers must disclose
+In the EU, providers of general-purpose models have had to publish a [summary of their training content](https://digital-strategy.ec.europa.eu/en/faqs/template-general-purpose-ai-model-providers-summarise-their-training-content) on a fixed form since August 2025. Since August 2026 the EU's AI Office can impose fines. Models released before the rule have until August 2027. See [AI policy](topic:ai-policy).
 
 ### Where it gets difficult
 - **Contamination.** If the exam questions were in the reading material, the exam proves nothing. See [benchmarks](topic:llm-evaluation).
 - **Filters have taste.** They may throw out dialects, informal language and small communities.
 - **Consent and copyright** are argued in court in several countries. See [copyright](topic:copyright-consent).
-- **Supply is finite.** One estimate expects the stock of good public text to be used up within this decade[^2211.04325].
-- **Poisoning.** Anyone can put a web page online, hoping that a model reads it.
+- **Supply is finite.** One estimate from 2024 expects that models will have used the whole stock of public human text at some point between 2026 and 2032[^2211.04325].
+- **Poisoning.** Anyone can put a web page online, hoping that a model reads it. In experiments, 250 prepared documents were enough to plant a hidden trigger, however large the rest of the data was. The models tested had up to 13 billion parameters, and the planted trigger was a simple one[^2510.07192].
 # maths
 **How alike are two texts?** Cut both into overlapping groups of words, sets $A$ and $B$. The Jaccard similarity is
 

@@ -22,9 +22,9 @@ Order has to be supplied separately, because attention alone treats the text as 
 ### The parts, and what can be used for each
 | Part | Job | Choices |
 |---|---|---|
-| **[Attention](topic:multi-head-attention)** | Exchange between words | MHA, GQA, MLA, sparse, linear |
+| **[Attention](topic:multi-head-attention)** | Exchange between words | MHA, GQA, MLA, sparse, compressed, linear |
 | **[Feed-forward](topic:feed-forward)** | Work on each word | ReLU, GELU, SwiGLU, [mixture of experts](topic:mixture-of-experts) |
-| **[Position](topic:positional-encoding)** | Order | Fixed, learned, ALiBi, RoPE |
+| **[Position](topic:positional-encoding)** | Order | Fixed, learned, relative, ALiBi, RoPE, none |
 | **[Normalisation](topic:layer-norm)** | Keep the numbers in range | LayerNorm, RMSNorm, before or after the step |
 | **[Residual connections](topic:residual-connections)** | Keep what was there | Simple addition, newer variants with several paths |
 | **[Embeddings](topic:embeddings)** | Into the model and out again | Shared or separate tables |
@@ -38,6 +38,8 @@ Order has to be supplied separately, because attention alone treats the text as 
 
 ### What changed since 2017
 The outline is the same; most parts have been swapped. Normalisation moved in front of each step. Rotary positions replaced fixed ones. SwiGLU replaced ReLU. Heads share keys and values, so the [cache](topic:kv-cache) is smaller. Many large models replace the feed-forward network with a mixture of experts, where only a few parts work on each token.
+
+The newest step concerns attention itself. In 2026 several large open models use full attention in only part of their layers. [Kimi K3](model:kimi-k3) follows three layers of [linear attention](topic:state-space-models) with one of full attention[^2607.24653]. [Nemotron 3 Ultra](model:nemotron-3-ultra) has 12 attention layers beside 48 [Mamba](model:mamba) layers. [DeepSeek-V4.1-Flash](model:deepseek-v4.1-flash) lets each token look at a [small selection](topic:long-context) of the text[^2609.19969]. The frame of blocks and additions is still the one from 2017.
 
 To read a real one, open the model code in [Hugging Face Transformers](tool:transformers), or the short teaching version in [nanoGPT](tool:nanogpt).
 # maths

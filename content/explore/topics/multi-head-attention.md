@@ -14,8 +14,8 @@ The word vector is split into $h$ smaller parts. Each head has its own queries, 
 |---|---|---|---|
 | **MHA**, multi-head | Each head has its own | 1× | The first Transformers |
 | **MQA**, multi-query | One set for *all* heads[^1911.02150] | 1/h | Falcon, PaLM |
-| **GQA**, grouped-query | One set per group of heads[^2305.13245] | A quarter or an eighth | Llama, Qwen, Mistral |
-| **MLA**, latent | One compressed note, expanded when needed[^2405.04434] | Often less than GQA | [DeepSeek-V2](model:deepseek-v2) and later |
+| **GQA**, grouped-query | One set per group of heads[^2305.13245] | Often a quarter or an eighth | Llama, Qwen3, gpt-oss, [MiniMax M3](model:minimax-m3) |
+| **MLA**, latent | One compressed note, expanded when needed[^2405.04434] | Often less than GQA | [DeepSeek-V2](model:deepseek-v2) to V3.2, Kimi, [GLM-5](model:glm-5) |
 
 ```bars
 title: Numbers stored per token and layer (dimensions as in DeepSeek-V2: 128 heads of size 128)
@@ -28,10 +28,11 @@ MQA: 256
 MQA is the smallest but can cost quality. GQA is the simple compromise. MLA keeps quality close to MHA at a size near MQA, and is more complicated.
 
 ### Other ideas in the same place
-- **Sharing across layers:** neighbouring layers use the same notes.
+- **Sharing across layers:** several layers use the same notes. In the smallest [Gemma 4](model:gemma-4), 20 of 35 layers keep none of their own.
+- **Sharing across tokens:** one note for several neighbouring tokens. [DeepSeek-V4](model:deepseek-v4-pro) gave up MLA for this. Its successor combines it with sharing across layers and 4-bit notes, and needs [890 bytes](topic:kv-cache) per token for the whole text[^2609.19969].
 - **Sliding-window layers:** most layers see only the last few thousand words. See [long context](topic:long-context).
 - **QK-norm:** normalise queries and keys, so that scores can't explode.
-- **Gated attention:** let a head say "nothing here".
+- **Gated attention:** let a head say "nothing here"[^2505.06708].
 - **Linear attention:** replace the notes by a running summary. See [state-space models](topic:state-space-models).
 
 ### What do heads do?

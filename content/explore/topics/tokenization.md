@@ -14,7 +14,7 @@ A tokenizer is built once, before training, and never changes afterwards. The us
 3. Join the most frequent pair into one new piece.
 4. Repeat until the vocabulary is full, often 50,000 to 250,000 pieces.
 
-To tokenize new text, apply the same merges in the order they were learned. Because the base is bytes, nothing is ever "unknown".
+To tokenize new text, apply the same merges in the order they were learned. Because the base is bytes, nothing is ever "unknown". Before this, most tokenizers cut the text at spaces, digits and punctuation with a fixed rule, so that no piece runs across a word boundary.
 
 ```lab
 tokenizer
@@ -30,6 +30,7 @@ tokenizer
 | **BPE** | Frequent pairs | Most language models |
 | **WordPiece** | Pairs that raise the likelihood | BERT and relatives |
 | **Unigram** | The most likely split of all | Many multilingual models |
+| **SuperBPE** | Also pieces that span several words, such as "by the way"[^2503.13423] | Fewer tokens for the same text |
 | **Bytes, without a tokenizer** | Raw bytes | Research, robust against typing errors |
 
 **Special tokens** mark the beginning, the end and who's speaking. They must never be accepted from user text. **Chat templates** put them in the right place, and each model has its own. **BPE dropout** varies the split at random in training, which makes a model sturdier. **Extending a vocabulary** helps a new language, but the new rows have to be trained, see [continued pretraining](topic:continued-pretraining).
@@ -39,7 +40,7 @@ tokenizer
 - **Numbers are awkward.** "12345" may be split in a way that has nothing to do with place value. Several models therefore split digits singly or in threes.
 - **The tokenizer belongs to the model.** Counting tokens for one model with another's tokenizer gives the wrong answer. [tiktoken](tool:tiktoken) and [Hugging Face Tokenizers](tool:tokenizers) load the right one.
 
-Researchers also try to remove the step. The Byte Latent Transformer reads raw bytes and groups them by how predictable they are[^2412.09871].
+Researchers also try to remove the step. The Byte Latent Transformer reads raw bytes and groups them by how predictable they are[^2412.09871]. H-Net learns where to cut while it trains, together with the rest of the model[^2507.07955]. By its authors' own account it beats a comparable model with BPE tokens and copes much better with typing errors. The large models you can use today still have a tokenizer.
 # maths
 Let the corpus be a sequence of symbols and $f(a,b)$ the number of times $a$ is directly followed by $b$. One step of BPE picks
 

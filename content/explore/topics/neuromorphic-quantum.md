@@ -16,7 +16,7 @@ Both are fascinating, and both attract big promises. So it's worth being sober: 
 | Learning | Backpropagation | Substitute slopes, or local rules |
 | Good for | Nearly everything | Sensors, hearing, movement, constant watching |
 
-Known research chips include Intel's Loihi, IBM's TrueNorth and NorthPole, and SpiNNaker in Manchester and Dresden. An overview of the field appeared in *Nature*[^10.1038/s41586-019-1677-2]. An **event camera** fits well: each pixel reports only when something changes.
+Known research chips include Intel's Loihi, IBM's TrueNorth, and SpiNNaker in Manchester and Dresden. IBM's newer NorthPole keeps memory next to the arithmetic but works without pulses. In a small study a language model of 370 million parameters ran on Loihi 2, with about half the energy of a small graphics chip. The authors call the results preliminary[^2503.18002]. An overview of the field appeared in *Nature*[^10.1038/s41586-019-1677-2]. An **event camera** fits well: each pixel reports only when something changes.
 
 ### Quantum
 | Approach | Idea | State |
@@ -26,7 +26,7 @@ Known research chips include Intel's Loihi, IBM's TrueNorth and NorthPole, and S
 | **Linear algebra (HHL)** | Solve systems of equations faster | Proven, with strict conditions |
 | **Chemistry and materials** | Simulate quantum systems with quantum systems | The most promising field |
 
-An overview describes the early ideas[^1611.09347]. Progress with **error correction** is real, but large error-free machines don't exist yet.
+An overview describes the early ideas[^1611.09347]. Progress with **error correction** is real. In 2024 Google showed that a protected unit of information gets *more* reliable as more qubits are added[^2408.13687]. Large error-free machines don't exist yet. IBM [plans](https://www.ibm.com/quantum/blog/large-scale-ftqc) one with 200 such protected units for 2029.
 
 ### Three hurdles for quantum AI
 1. **Loading data.** Ordinary data must first be brought into quantum states. That can eat up the entire advantage.

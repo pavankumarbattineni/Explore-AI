@@ -19,7 +19,8 @@ Learn: Classify, cluster or search with the result.
 ### The techniques
 | Technique | What it does |
 |---|---|
-| **Stemming, lemmatisation** | "running" and "ran" become "run" |
+| **Stemming** | Cuts off endings: "running" becomes "run" |
+| **Lemmatisation** | Looks up the base form: "ran" becomes "run" too |
 | **Bag of words, n-grams** | Counts words, or short runs of words |
 | **TF-IDF** | Weighs a word by how rare it is elsewhere[^10.1108/eb026526] |
 | **BM25** | TF-IDF refined; still the standard for [keyword search](topic:retrieval) |
@@ -31,7 +32,7 @@ Learn: Classify, cluster or search with the result.
 | **Conditional random fields** | Label a sequence while respecting neighbours |
 | **[Word vectors](topic:word-embeddings)** | Put similar words close together |
 
-A typical strong system around 2016 joined word vectors, an [LSTM](topic:lstm-gru) and a conditional random field to find names in text[^1603.01360].
+A typical strong system around 2016 joined word vectors, an [LSTM](topic:lstm-gru) and a conditional random field to find names in text[^1603.01360]. Today a small [encoder](topic:encoder-models) usually does that job. Some, such as GLiNER, find any kind of name you describe, without training for it[^2311.08526].
 
 ### Small pipeline or large model?
 | Choose the small pipeline when | Choose a large model when |

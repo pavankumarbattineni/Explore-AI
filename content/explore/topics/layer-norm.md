@@ -3,7 +3,7 @@ Imagine a row of a hundred musicians, each playing along with the one before, al
 
 Deep networks have this problem. Numbers pass through dozens of layers, and a small drift multiplies. **Normalisation** puts someone at the volume control. Before each layer, the numbers are brought back to a standard size.
 
-It is a tiny calculation and hardly anyone talks about it. Yet without it, large language models would not train at all. Even *where* you put it, before or after a layer, decided for years whether a deep model could be trained calmly or exploded after a few hundred steps.
+It is a tiny calculation and hardly anyone talks about it. Yet without it, or something that does the same job, large language models hardly train at all. Even *where* you put it, before or after a layer, decided for years whether a deep model could be trained calmly or exploded after a few hundred steps.
 # how
 For each word separately, take its list of numbers, bring it to a standard size, and then apply a learned scale[^1607.06450].
 
@@ -13,17 +13,17 @@ For each word separately, take its list of numbers, bring it to a standard size,
 | **LayerNorm** | Subtract the mean, divide by the spread, scale and shift | The original |
 | **RMSNorm** | Divide by the root mean square only[^1910.07467] | Cheaper, works as well. The usual choice now |
 | **[Batch norm](topic:regularization)** | Uses statistics over the batch | For images, unsuited to text of varying length |
-| **QK-norm** | Normalises queries and keys | Keeps attention scores in check |
+| **QK-norm** | Normalises queries and keys | Keeps attention scores in check. Gemma 4, Olmo 3, [MiniMax M3](model:minimax-m3) |
 | **Adaptive LayerNorm** | Scale and shift come from a condition, such as the time step | [Diffusion](topic:diffusion) Transformers |
-| **DyT** | A learned squashing function in place of normalising | Research |
+| **DyT** | A learned squashing function in place of normalising[^2503.10622] | Research. By its authors' own account as good as normalising |
 
 ### Where to put it
 | Placement | Order | Effect |
 |---|---|---|
 | **Post-norm** | Layer, add, *then* normalise | The 2017 design. Needs a careful warm-up |
 | **Pre-norm** | Normalise, layer, add | The main path stays clean. Trains reliably[^2002.04745] |
-| **Sandwich** | Before *and* after the layer | Gemma 2 and 3 |
-| **Reordered post-norm** | Normalise the layer's output, then add | OLMo 2 |
+| **Sandwich** | Before *and* after the layer | Gemma 2 to 4, [LFM3](model:lfm3-1.7b) |
+| **Reordered post-norm** | Normalise the layer's output, then add | OLMo 2, [Olmo 3](model:olmo-3) |
 
 With pre-norm one more normalisation is needed at the very end, before the words are scored.
 
@@ -31,7 +31,7 @@ With pre-norm one more normalisation is needed at the very end, before the words
 Attention scores stay in the range in which softmax still reacts. Learning rates can be higher. And layers become independent of how loud their predecessors happen to be.
 
 ### Practical detail
-The small number $\epsilon$ in the division matters in [16-bit training](topic:low-precision-training). If it is too small it rounds to zero, and the division can blow up.
+The small number $\epsilon$ in the division matters in [16-bit training](topic:low-precision-training). In FP16 everything below about $6\times10^{-8}$ becomes zero, and then the division can blow up. With bfloat16, the usual format today, very small values are no problem.
 # maths
 For one word with features $x_1,\dots,x_d$:
 

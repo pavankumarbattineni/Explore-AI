@@ -46,13 +46,20 @@ In the middle: *one* network with intermediate results that can be looked at. Un
 Some rely on all three, others almost entirely on cameras. A dispute that only accident statistics will settle.
 
 ### New techniques
-[World models](topic:world-models) generate rare dangers for practice. Language models explain an unusual scene ("the road is closed for a marathon"). Maps are drawn while driving. And the fleet reports difficult moments automatically.
+[World models](topic:world-models) generate rare dangers for practice. Language models explain an unusual scene ("the road is closed for a marathon"). In EMMA a single [vision-language model](topic:vision-language-models) turns the camera pictures straight into a path[^2410.23262]. Nvidia's open [Alpamayo](model:alpamayo-r1-10b) models write down a reason along with the path[^2511.00088]. That makes them easier to check, but a good-sounding reason needn't be the real one. Maps are drawn while driving. And the fleet reports difficult moments automatically.
 
 ### Trying it out
 [CARLA](tool:carla) is a free simulator with a whole city. [openpilot](tool:openpilot) is an open driver assistance system for many cars, level 2.
 
+### Rules
+Since June 2026 there are [worldwide rules](https://news.un.org/en/story/2026/06/1167797) for cars that drive entirely by themselves. A UN body adopted them. Such a system must drive at least as safely as a competent human, the maker must show how it ensures that, and the car must record what happens. Each country still decides for itself what it allows on its roads.
+
 ### How is safety proved?
 Simulation, replaying real journeys with variations, test tracks, then real roads with supervision, then without. And a comparison with human drivers on the *same* roads. Operators' figures aren't always comparable: city or motorway? Which accidents count? How often did someone take over remotely?
+
+The largest public comparison comes from [Waymo itself](https://waymo.com/safety/impact/). By June 2026 its cars had driven 271 million miles (437 million km) without a driver. It reports 82% fewer crashes with injuries than human drivers would have had in the same places. The raw reports are public, so others can recalculate it. Snow hardly occurs in these figures.
+
+An average can hide single weaknesses, though. In Texas, Waymo cars [drove past stopped school buses](https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx) while children were getting on, which is forbidden there. The US accident investigators opened a case.
 # maths
 **How far do you have to drive?** If a fatal accident happens once per 160 million km, then for 95% certainty that the car is *no worse*, it has to drive without one for
 
@@ -82,4 +89,4 @@ with $w_1$ far above the rest. With several possible futures $k$ of probability 
 # wrong
 > It says "self-driving", so the car is responsible.
 
-Look at the level. At level 2 *you* are the driver and liable, whatever the advertising calls it.
+Look at the level. At level 2 *you* are the driver and liable, whatever the advertising calls it. Tesla's "Full Self-Driving (Supervised)" is such a system. For Europe it had to be [renamed "Assisted Driving"](https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/) before the EU countries voted for it on 15 December 2026.

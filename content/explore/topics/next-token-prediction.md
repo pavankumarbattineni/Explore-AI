@@ -26,7 +26,7 @@ During training the true text is known, so the model predicts the second token f
 | **Masked** | Hidden pieces in the middle | [Encoders](topic:encoder-models) |
 | **Repairing a text** (span corruption) | Missing passages | [T5 and relatives](topic:encoder-decoder-models) |
 | **Fill in the middle** | The gap between beginning and end | [Coding models](topic:code-generation) |
-| **Several tokens at once** | The next two to four | Some large models, also for faster writing |
+| **Several tokens at once** | The next two to four | [DeepSeek-V3](model:deepseek-v3), [Nemotron 3](model:nemotron-3-ultra) and others, also for [faster writing](topic:speculative-decoding) |
 | **Removing noise** | The whole text, from coarse to fine | [Diffusion language models](topic:diffusion-language-models) |
 
 **Label smoothing** asks for 90% certainty in place of 100%, which prevents overconfidence. **Loss masking** leaves out tokens that the model shouldn't learn, such as the question in [fine-tuning](topic:supervised-fine-tuning).
@@ -35,7 +35,7 @@ During training the true text is known, so the model predicts the second token f
 A model trained only this way continues text; it does not answer. Asked a question, it may write three more questions, because lists of questions exist on the web. The rest of the [training pipeline](topic:training-pipeline) turns the predictor into something like [ChatGPT](tool:chatgpt) or [Claude](tool:claude-app).
 
 ### The limit to remember
-The target is *likely* text. Likely and true overlap a great deal, but not always, and this is where confident mistakes come from.
+The target is *likely* text. Likely and true overlap a great deal, but not always, and this is one source of confident mistakes. Tests that reward a guess more than an honest "I don't know" are another[^2509.04664]. See [hallucination](topic:hallucination).
 # maths
 The chain rule of probability splits a text into next-token predictions, with no approximation:
 

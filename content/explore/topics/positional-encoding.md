@@ -15,11 +15,11 @@ position
 |---|---|---|
 | **Sinusoidal** | Add waves of different speeds to each word | The first Transformer |
 | **Learned** | A trained vector for each place | BERT, GPT-2, GPT-3. Can't go beyond the last one |
-| **Relative** | A learned bonus for each distance | T5 |
+| **Relative** | Something learned for each distance: a vector[^1803.02155] or a simple bonus | T5, and again [Inkling](model:inkling) in 2026 |
 | **ALiBi** | Lower the score in proportion to distance[^2108.12409] | [BLOOM](model:bloom) |
 | **RoPE** | Rotate queries and keys by their place[^2104.09864] | Nearly all recent language models |
 | **2D and 3D RoPE** | Separate turns for height, width and time | Images, video |
-| **None** | Order leaks in through the [mask](topic:attention) alone | Experiments |
+| **None** (NoPE) | Order comes in through the [mask](topic:attention)[^2305.19466], or through neighbouring [linear layers](topic:state-space-models) that read in sequence | [Kimi K3](model:kimi-k3)[^2607.24653], [Nemotron 3](model:nemotron-3-ultra)[^2512.20856] |
 
 ### RoPE, step by step
 ```steps
@@ -29,7 +29,10 @@ Vary: The first pairs turn fast, the last ones very slowly.
 Compare: In the dot product only the difference of the angles remains.
 ```
 
-Fast pairs tell neighbours apart. Slow pairs tell the start of a book from its end. The values aren't rotated, only queries and keys.
+Fast pairs tell neighbours apart. Slow pairs tell the start of a book from its end. The values aren't rotated, only queries and keys. Several recent models turn only a part of each vector, such as a quarter or a half, and leave the rest free of position.
+
+### Is RoPE the last word?
+It is still the most common choice. But in 2026 some large models leave it out. Kimi K3 and Nemotron 3 mix attention with layers that read in order anyway, so they need no separate positions. NVIDIA's reason: without trained angles there are no unfamiliar angles in longer texts. Inkling uses learned distances, which by its makers' [own account](https://thinkingmachines.ai/news/introducing-inkling/) worked better than RoPE and stretched better to long texts.
 
 ### Stretching a model to longer text
 | Technique | Idea |
@@ -39,7 +42,7 @@ Fast pairs tell neighbours apart. Slow pairs tell the start of a book from its e
 | **YaRN** | Treat each pair by its speed and adjust the sharpness of attention[^2309.00071] |
 | **A larger base from the start** | 1,000,000 in place of 10,000 |
 
-All of these are cheap compared with training again, and all need at least a short training on long texts afterwards. See [long context](topic:long-context).
+All of these are cheap compared with training again. Rescaling alone already helps a little. For good results a short training on long texts follows. See [long context](topic:long-context).
 # maths
 **The need.** Self-attention without positions treats order as irrelevant: shuffle the input and the output is the same, shuffled. (The causal mask breaks this a little.)
 

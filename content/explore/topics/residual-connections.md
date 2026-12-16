@@ -16,6 +16,8 @@ In 2015 this let [ResNet](model:resnet-152) reach 152 layers and win the main im
 - **Starting is easy.** At first $F$ is small and the whole network is close to "do nothing".
 - **Many paths.** The network behaves like a crowd of shallower networks that share layers.
 
+The reasons are still discussed. The inventors themselves thought that fading gradients were *not* the main problem, because their deep networks without shortcuts had healthy gradients too. They suspected that such networks simply learn extremely slowly[^1512.03385].
+
 ### Variants
 | Variant | Idea |
 |---|---|
@@ -31,7 +33,7 @@ Every attention and feed-forward block reads from one running sum and writes bac
 
 ### Newer designs
 The whiteboard has a fixed size and every layer gets the same copy. Recent work loosens that:
-- **Hyper-connections** keep several streams and learn how to mix them. A constrained version, mHC, keeps the mixing stable at large scale[^2512.24880], and later work studies how to balance it[^2611.27193].
+- **Hyper-connections** keep several streams and learn how to mix them. A constrained version, mHC, keeps the mixing stable at large scale[^2512.24880]. [DeepSeek V4](model:deepseek-v4-pro) uses it, and later work studies how to balance it[^2611.27193].
 - **Attention residuals** let a layer *look back* and choose which earlier layers to read, in place of taking the sum[^2603.15031].
 # maths
 **The gradient.** For $y=x+F(x)$:

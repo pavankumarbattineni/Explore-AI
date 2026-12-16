@@ -26,16 +26,20 @@ The [Vision Transformer](model:vit) appeared in 2020[^2010.11929].
 | Very much data | Good | Better |
 | Together with text | Awkward | Natural |
 
-Hybrids such as **Swin** look in shifted windows and combine both.
+**Swin** looks in windows that shift from layer to layer, and so brings some of the CNN's habits back[^2103.14030].
 
 ### Learning without labels
 | Method | Exercise |
 |---|---|
 | **MAE** | Hide 75% of the patches and reconstruct them |
-| **DINO** | Two sections of the same picture should get the same description |
+| **DINO** | Two sections of the same picture should get the same description[^2104.14294] |
 | **[DINOv2](model:dinov2)** | The same on a large scale, with features for nearly everything[^2304.07193] |
-| **[CLIP](topic:vision-language-models)** | Match pictures with their captions |
+| **[DINOv3](model:dinov3)** (2025) | Larger again, up to 7 billion weights, and with sharper features for single patches[^2508.10104] |
+| **[CLIP](topic:vision-language-models)** | Match pictures with their captions. [SigLIP 2](model:siglip-2) adds exercises like those above[^2502.14786] |
 | **JEPA** | Predict the *meaning* of the hidden parts, not the pixels. See [world models](topic:world-models) |
+
+### A curious flaw
+Large vision transformers turned some dull patches, such as plain sky, into scratch paper for their own calculations. That left bright specks in their maps of the picture. The cure is simple: give the network a few spare tokens, called **registers**, to write on[^2309.16588].
 
 ### What it's used for
 | Task | Example |
@@ -49,7 +53,7 @@ Hybrids such as **Swin** look in shifted windows and combine both.
 More on the tasks under [computer vision](topic:computer-vision-tasks).
 
 ### Practical tips
-With a few hundred pictures of your own: freeze a finished model such as DINOv2 and train only a small classifier on top. That's quick and usually surprisingly good. Small objects need high resolution or cutting into tiles. Keep the ratio of height to width. And test with pictures from *your* camera, not from the internet.
+With a few hundred pictures of your own: freeze a finished model such as DINOv2 or DINOv3 (mind their different licences) and train only a small classifier on top. That's quick and usually surprisingly good. Small objects need high resolution or cutting into tiles. Keep the ratio of height to width. And test with pictures from *your* camera, not from the internet.
 # maths
 **How many patches?** For height $H$, width $W$ and patch side $P$:
 
@@ -81,4 +85,4 @@ and at the same time the exercise becomes harder and more instructive.
 # wrong
 > Vision Transformers see the way we do.
 
-They compare patches. A sticker with the right pattern can turn a banana into a "toaster" for them, while a person would only laugh. See [robustness](topic:adversarial-robustness).
+They compare patches. In 2017 a printed sticker made convolutional networks call a banana a "toaster", while a person [would only laugh](https://arxiv.org/abs/1712.09665). Vision transformers have the same kind of weakness: changing a single patch in the right way can be enough[^2203.08392]. See [robustness](topic:adversarial-robustness).

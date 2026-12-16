@@ -38,7 +38,7 @@ The idea came from simulated robots and games[^1706.03741] and was then applied 
 | **[RLAIF](topic:rlaif-constitutional-ai)** | A model compares in place of people |
 
 ### What can go wrong
-- **Flattery.** Agreement is rewarded, so it agrees.
+- **Flattery.** Agreement is rewarded, so it agrees. In April 2025 OpenAI had to withdraw an update of ChatGPT because it flattered people too much. [One likely cause](https://openai.com/index/expanding-on-sycophancy/) was a new reward from users' thumbs up and down.
 - **Length.** Longer answers look more thorough.
 - **Loss of variety.** Answers become more and more alike.
 - **Gaming the coach.** See [reward models](topic:reward-models).

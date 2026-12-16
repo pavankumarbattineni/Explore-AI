@@ -5,7 +5,7 @@ A **decision tree** is one of those guessers. It asks simple questions, "is the 
 
 Tree **ensembles** use hundreds of them. There are two ways to do it. Let many trees vote independently, or let each new tree concentrate on what the earlier ones got wrong.
 
-For data in rows and columns, the kind in every company's database, this is still the method to beat.
+For data in rows and columns, the kind in every company's database, this has been the method to beat for twenty years. Only lately has it met serious rivals.
 # how
 A single tree splits the data again and again, choosing the question that separates the answers best. Grown to the end, it memorises the training set. Ensembles fix that in two different ways.
 
@@ -34,7 +34,9 @@ A single tree splits the data again and again, choosing the question that separa
 Start with a learning rate of about 0.05 and let **early stopping** on a validation set choose the number of trees. Then try depth (4 to 8), rows and columns per tree, and the minimum size of a leaf.
 
 ### Where trees stop
-They can't predict beyond the range they have seen: a forest trained on prices up to 100 will never say 120. Raw images, sound and text belong to neural networks. For small tables, look at [pretrained tabular models](topic:tabular-time-series) too.
+They can't predict beyond the range they have seen: a forest trained on prices up to 100 will never say 120. Raw images, sound and text belong to neural networks.
+
+And for small and medium tables, [pretrained tabular models](topic:tabular-time-series) have caught up or gone past. In the first edition of TabArena, a public comparison, they led on small tables, while boosted trees stayed strong contenders overall[^2506.16791]. The makers of newer ones claim the lead on large tables as well[^2605.13986]. Trees keep their advantages in speed, cost and plain tools, so try both.
 # maths
 **Why averaging helps.** Take $n$ trees, each with variance $\sigma^2$ and correlation $\rho$ with the others. The average has variance
 
@@ -62,4 +64,4 @@ $\lambda$ calms small leaves and $\gamma$ is the price of one more leaf. If the 
 # wrong
 > Deep learning beats everything now.
 
-Not on ordinary business tables. Boosted trees match or beat neural networks there with a fraction of the effort, train in minutes and run on a laptop.
+Not on ordinary business tables. Boosted trees remain hard to beat there, train in minutes and run on a laptop. Pretrained tabular models have changed the picture, above all for small tables, but which one wins depends on the data. Test both on yours.

@@ -27,13 +27,15 @@ Start with noise, let the network guess, subtract a part, repeat. At every step 
 | Technique | Idea |
 |---|---|
 | **Noise schedule** | How fast is noise added? |
-| **What is predicted** | The noise, the clean picture or a mixture ("v") |
+| **What is predicted** | The noise, the clean picture or a mixture ("v"). Predicting the clean picture lets a plain Transformer work directly on large pixel patches[^2511.13720] |
+| **The network** | First a U-Net, now mostly a **diffusion Transformer**[^2212.09748] |
 | **Guidance** | Calculate with and without the prompt and exaggerate the difference[^2207.12598] |
 | **Negative prompt** | Push away from something: "not blurred" |
 | **Latent** | Calculate in a compressed space, many times cheaper. [Stable Diffusion](model:stable-diffusion) |
 | **Faster samplers** | DDIM, DPM-Solver: 20 steps in place of 1,000 |
 | **[Flow matching](topic:flow-matching)** | Straighter paths |
-| **Distilling** | 1 to 4 steps |
+| **Distilling** | A student learns to do it in 1 to 4 steps |
+| **One step from the start** | Trained without a teacher. See [flow matching](topic:flow-matching) |
 | **Image to image** | Start with a lightly noisy picture in place of pure noise |
 | **Filling in** | Regenerate only one area |
 
@@ -58,7 +60,7 @@ $$
 x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon,\qquad\varepsilon\sim\mathcal N(0,I)
 $$
 
-The squares of the two factors add up to 1, so the total spread stays the same.
+The squares of the two factors add up to 1. If the data are scaled to a spread of 1, the total spread therefore stays the same.
 
 **Example.** One pixel $x_0=2$, noise $\varepsilon=-1$, $\bar\alpha=0.5$: $x_t=0.707\cdot2-0.707\cdot1=0.707$. If the network guesses $\varepsilon$ exactly, the original follows:
 
@@ -92,4 +94,4 @@ With $\varepsilon_\varnothing=0.2$, $\varepsilon_c=0.5$ and $w=7.5$: $\hat\varep
 # wrong
 > It looks for suitable pieces in existing pictures.
 
-It starts from pure noise and follows learned patterns. There are no stored pictures to take anything from. Very often repeated originals may nevertheless be reproduced.
+It starts from pure noise and follows learned patterns. There are no stored pictures to take anything from. But some originals can be reproduced nevertheless, above all those that were repeated often in training. Researchers got more than a thousand training pictures back out of such models[^2301.13188].

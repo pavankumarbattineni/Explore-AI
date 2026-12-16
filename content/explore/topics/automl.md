@@ -25,8 +25,14 @@ Bayesian optimisation and early stopping work well together, as in BOHB. [Optuna
 ### Searching for more than settings
 - **Pipeline search** picks the cleaning steps, the features and the model together, as [TPOT](tool:tpot) and [H2O](tool:h2o) do.
 - **Ensembling** trains several good model families and stacks them, with little search. [AutoGluon](tool:autogluon) showed how strong this is[^2003.06505].
+- **Pretrained tabular models** need hardly any tuning. They [predict from your table at once](topic:tabular-time-series).
 - **Neural architecture search** designs the network itself. The first versions trained thousands of networks[^1611.01578]. Later ones share weights between candidates (one-shot, DARTS) and cost far less.
-- **Agents** now write and run the experiments themselves. The same rules apply, and the danger of fooling yourself is greater.
+- **Agents** now write and run the experiments themselves.
+
+### Can a language model tune better?
+For plain settings, not on its own. A study of 2026 gave classical methods and agents the same computing budget for tuning a small language model. The classical ones won, even against the best models of the time. Agents lost track of what they had already tried. Best of all was a mixture: the classical method keeps the books, and a language model suggests some of the trials[^2603.24647].
+
+Agents are stronger where the search has no fixed dials. In a test of December 2026 with 48 open research questions, they found methods that beat the best published ones on nearly every task. Experts who read the results saw a few new ideas, but mostly a broad use of known ones, without asking why the older methods fell short[^2612.03329]. The rules below apply to agents too, and the danger of fooling yourself is greater.
 
 ### Doing it sensibly
 1. Search on a **log scale** for rates and penalties: 0.0001, 0.001, 0.01.

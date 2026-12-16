@@ -19,9 +19,18 @@ Nobody computes the slope over all the data. Each step uses a small random **bat
 | **AdamW** | Adam with weight decay kept separate[^1711.05101]. The usual default |
 | **Lion, Adafactor** | Less memory per weight |
 | **Shampoo, SOAP** | Learn how directions interact |
+| **Schedule-free** | Averages the weights, so no decay plan is needed |
 | **Muon** | Treats a weight matrix as a whole and evens out its directions[^2502.16982] |
 
-Adam stores two extra numbers for every weight, so optimiser state takes more memory than the weights themselves. Muon needs one, and has been used to train several large open models since 2025. It is meant for weight matrices; embeddings and biases stay with AdamW.
+Adam stores two extra numbers for every weight, so optimiser state takes more memory than the weights themselves. Muon needs one. It is meant for weight matrices; embeddings and biases stay with AdamW.
+
+### Is Muon better?
+Muon was [published by Keller Jordan](https://kellerjordan.github.io/posts/muon/) in 2024. Moonshot AI then used it for a large model and reported needing about half the computing of AdamW[^2502.16982]. [Kimi K2](model:kimi-k2)[^2507.20534] and [DeepSeek V4](model:deepseek-v4-pro) were trained with it, and it is [built into PyTorch](https://docs.pytorch.org/docs/2.9/generated/torch.optim.Muon.html). Independent tests are more careful:
+- With every optimiser well tuned, the gain shrank from 1.4 times to 1.1 times as models grew to 1.2 billion weights[^2509.02046].
+- In larger runs at NVIDIA, Muon and an improved SOAP beat AdamW, most clearly with very large batches[^2607.20548].
+- A study of November 2026 found that after fine-tuning AdamW can come out ahead, if there was enough pretraining data[^2611.03633].
+
+So the choice is open again after years of AdamW, and the answer depends on size, batch and what comes after.
 
 ### The learning rate is the main dial
 - **Warm-up** starts small for the first few hundred or thousand steps.
@@ -64,6 +73,14 @@ $$
 On the first step $\hat m_1=g$ and $\hat v_1=g^2$, so every weight moves by about $\eta$, whatever the size of its gradient.
 
 **AdamW** adds $-\eta\lambda\theta_{t-1}$ outside the fraction. Inside it, the decay would be divided by $\sqrt{\hat v_t}$, and weights with large gradients would hardly decay at all.
+
+**Muon** takes the averaged gradient $M$ of a whole weight matrix and writes it as $M=U\Sigma V^\top$. It then steps along
+
+$$
+UV^\top
+$$
+
+All the strengths in $\Sigma$ are replaced by 1, so weak directions move as far as strong ones. A few matrix multiplications approximate this, without computing $U$, $\Sigma$ and $V$.
 
 **Too large a step.** On the curve $L=\frac12a\theta^2$, one step gives $\theta\leftarrow(1-\eta a)\theta$. It shrinks only if $\eta<2/a$. The steepest direction sets the limit, and the flattest direction then moves slowly. Adaptive methods exist to even out that difference.
 # wrong

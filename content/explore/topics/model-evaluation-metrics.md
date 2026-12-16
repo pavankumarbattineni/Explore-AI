@@ -20,9 +20,11 @@ Everything starts with four counts, the **confusion matrix**:
 | **Recall** | Of the real ones, how many were found? | Easy to raise by flagging everything |
 | **F1, F-beta** | A balance of the two | Hides which one is weak |
 | **ROC curve, AUC**[^10.1016/j.patrec.2005.10.010] | How well does it rank, at any threshold? | Looks too good for rare events |
-| **Precision-recall curve** | The same, for rare events | Depends on how rare they are |
+| **Precision-recall curve** | How many alarms are real, at any threshold? | Depends on how rare they are |
 | **Matthews correlation** | One number that uses all four counts | Less familiar |
 | **Log loss, Brier score** | Are the probabilities good? | Harder to explain |
+
+For rare events you often read that the precision-recall curve is simply the better one. That isn't so in general: its area can favour improvements for groups in which the event is more common[^2401.06091]. Show both, and the numbers at the threshold you will use.
 
 With several classes, a **macro** average counts every class equally and a **micro** average every case.
 
@@ -33,12 +35,13 @@ With several classes, a **macro** average counts every class equally and a **mic
 A model gives a score. You decide where "yes" begins. If a miss costs ten times a false alarm, the line belongs lower. Choose it on validation data, with the real costs written down.
 
 ### Calibration
-Of all cases given 70%, about 70% should be true. Draw a **reliability diagram** and compute the **expected calibration error**. Modern networks tend to be over-confident, and dividing the scores by one fitted number, **temperature scaling**, repairs much of it[^1706.04599].
+Of all cases given 70%, about 70% should be true. Draw a **reliability diagram** and compute the **expected calibration error**. Many networks are over-confident, though [not all](topic:supervised-learning), and dividing the scores by one fitted number, **temperature scaling**, repairs much of it[^1706.04599].
 
 ### Before you celebrate
 - Report a confidence interval. The **bootstrap** gives one for any metric.
 - Split the results by group. A good average can hide a group for whom the model fails.
 - Compare with a trivial baseline.
+- Compare two models on the *same* cases, and count where only one of them is right. That shows small differences far better than two separate scores.
 
 [scikit-learn](tool:scikit-learn) has all of these ready.
 # maths

@@ -15,7 +15,7 @@ An LSTM carries two things forward: a **cell state**, the long-term note, and a 
 | **Input** | Which new facts do I write? |
 | **Output** | What of the note do I reveal now? |
 
-Every gate looks at the current input and the last hidden state and returns numbers between 0 and 1, one for each slot of the memory.
+Every gate looks at the current input and the last hidden state and returns numbers between 0 and 1, one for each slot of the memory. The first version of 1997 had no forget gate. It was [added in 2000](https://mlanthology.org/neco/2000/gers2000neco-learning), because a note that is never erased fills up.
 
 ### The GRU
 The **gated recurrent unit** came in 2014[^1406.1078]. It has only two gates and no separate cell state: an *update* gate decides how much to renew, a *reset* gate how much of the past to use. It has fewer weights, and on many tasks it does about as well.
@@ -27,7 +27,7 @@ The **gated recurrent unit** came in 2014[^1406.1078]. It has only two gates and
 | **Bidirectional LSTM** | Reads forwards and backwards; long the standard for labelling text |
 | **ConvLSTM** | Keeps images as memory, for rain forecasts and video |
 | **LSTM with attention** | Looks back at all earlier steps. It led to the Transformer |
-| **xLSTM** (2024) | Exponential gates and a matrix memory |
+| **xLSTM** (2024) | Exponential gates and a matrix memory[^2405.04517]. A version with 7 billion weights kept up with language models of its size, by its authors' account[^2503.13427] |
 
 ### Practical habits
 - Start the forget gate's bias at 1, so that the network remembers by default.
@@ -68,4 +68,4 @@ For $n=m=256$ that is $4\cdot(256\cdot512+256)=525{,}312$. A GRU has three block
 # wrong
 > LSTMs solved the problem of long memory.
 
-They moved the limit from perhaps ten steps to some hundreds. The memory still has a fixed size, so over thousands of words something has to give.
+They moved the limit a long way. But an LSTM trained on language made use of only about 200 words of context, and knew the order of only the last 50[^1805.04623]. The memory has a fixed size, so over thousands of words something has to give.

@@ -20,8 +20,11 @@ kv-cache
 | Idea | How | Seen in |
 |---|---|---|
 | Share keys and values between heads (GQA) | Groups of query heads use one set | [Llama 3](model:llama-3), many others |
-| Compress them (MLA) | Store a short vector and expand it when needed | [DeepSeek-V2](model:deepseek-v2) |
-| Lower precision | 8 or 4 bits per number | Serving engines |
+| Compress them (MLA) | Store a short vector and expand it when needed | [DeepSeek-V2](model:deepseek-v2), [GLM-5](model:glm-5) |
+| Join neighbouring tokens | One entry for several tokens | [DeepSeek-V4](model:deepseek-v4-pro) |
+| Share between layers | Several layers read the same notes | [Gemma 4](model:gemma-4), [DeepSeek-V4.1-Flash](model:deepseek-v4.1-flash) |
+| Use fewer layers with a list | The others keep a [summary of fixed size](topic:state-space-models) | [Nemotron 3](model:nemotron-3-ultra), [Kimi K3](model:kimi-k3), [Qwen4](model:qwen4-35b) |
+| Lower precision | 8 or 4 bits per number | Serving engines. DeepSeek-V4.1-Flash was trained for 4 bits |
 | Keep a window | Forget, or store elsewhere, what is far back | Long-context models |
 
 ### Using it better
@@ -55,7 +58,9 @@ $$
 2\cdot32\cdot8\cdot128\cdot131{,}072\cdot2=17{,}179{,}869{,}184\ \text{bytes}=16\ \text{GiB}
 $$
 
-With 32 key-value heads, so without sharing, it is 64 GiB for the same single request. The model's own weights, 8 billion at 2 bytes, take about 15 GiB.
+That is 128 KiB per token. With 32 key-value heads, so without sharing, it is 64 GiB for the same single request. The model's own weights, 8 billion at 2 bytes, take about 15 GiB.
+
+**How far it has shrunk.** DeepSeek-V4.1-Flash, a much larger model, reports 890 bytes per token for the part that grows with the text[^2609.19969]. That is about 147 times less than the 131,072 bytes above. Its makers put it at 437 times less than in their own first model.
 
 **What it saves.** Without a cache, writing $n$ tokens processes $1+2+\dots+n=\frac{n(n+1)}{2}$ positions. With it, $n$. For $n=1000$ that is 500,500 against 1,000.
 

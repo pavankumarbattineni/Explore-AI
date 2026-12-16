@@ -37,13 +37,14 @@ A **repetition penalty** lowers every token already used. A **frequency penalty*
 | **Stop sequences** | End at an agreed sign or length |
 
 ### Why top-p came after top-k
-Sometimes one token is certain ("New York **City**") and sometimes fifty are reasonable. A fixed $k$ is too generous in the first case and too strict in the second. Top-p adapts: a confident prediction keeps few tokens, an open one keeps many[^1904.09751]. Min-p adapts too, by comparing each token with the best one[^2407.01082].
+Sometimes one token is certain ("New York **City**") and sometimes fifty are reasonable. A fixed $k$ is too generous in the first case and too strict in the second. Top-p adapts: a confident prediction keeps few tokens, an open one keeps many[^1904.09751]. Min-p adapts too, by comparing each token with the best one[^2407.01082]. Its authors reported better and more varied texts. A re-examination of their data found no advantage over the older methods when all are tuned with equal care[^2506.13681].
 
 ### In practice
 - Change temperature *or* top-p, not both at once, or you will not know which one helped.
 - For output that a program reads, constrain the format instead of lowering the temperature.
+- Start with the settings the maker recommends. They differ by model and mode: for [Qwen4](model:qwen4-35b), [its page](https://huggingface.co/Qwen/Qwen4-35B-A3B) gives temperature 1.0 and top-p 0.95 with thinking, 0.7 and 0.80 without.
 - Many reasoning models ignore or fix these settings. Check the documentation of [OpenAI](tool:openai-platform), [Anthropic](tool:claude-platform) or whichever service you use.
-- Temperature 0 does not promise identical answers. Parallel arithmetic on graphics cards can differ in the last digits, and a tie can fall the other way.
+- Temperature 0 does not promise identical answers. The main reason is the other users: the server calculates your request together with a changing number of others, and that alters the last digits. [Thinking Machines](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) showed this in 2025 and how to prevent it.
 # maths
 Given logits $z$ and temperature $T>0$:
 

@@ -45,6 +45,9 @@ Notes can be **merged** into the weights, and then they cost nothing extra. Or t
 ### Tools
 [PEFT](tool:peft) is the standard library, [bitsandbytes](tool:bitsandbytes) supplies the 4 bits, [Unsloth](tool:unsloth) makes it fast on small hardware, and [Tinker](tool:tinker) offers it as a service.
 
+### Is it as good as full fine-tuning?
+Often yes. Thinking Machines [compared the two](https://thinkingmachines.ai/blog/lora/) in 2025. With data sets of the size usual after pretraining, LoRA reached the same quality, provided it sits beside all layers and not only attention. For [reinforcement learning](topic:grpo) even a small rank was enough. With very large data sets it fell behind. The company also sells training with LoRA, so it isn't neutral.
+
 ### Limits
 It suits behaviour and style best. For a whole new language or a large body of knowledge, [continued pretraining](topic:continued-pretraining) is better. And an adapter only fits the exact model it was made for.
 # maths

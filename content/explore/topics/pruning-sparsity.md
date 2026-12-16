@@ -14,6 +14,7 @@ There's a catch, though. If you delete single connections here and there, you ge
 | **In a pattern** | For example 2 of every 4 numbers | Yes, on chips that support the pattern |
 | **Structured** | Heads, units, channels | Yes |
 | **Layers** | Entire floors | Yes, the most |
+| **Experts** | Rarely used parts of a [mixture of experts](topic:mixture-of-experts) | Saves mainly memory, since few run at a time anyway |
 | **Dynamic** | Decided for every input: early exit, [experts](topic:mixture-of-experts) | Yes |
 
 ### How to find what's superfluous
@@ -23,6 +24,7 @@ There's a catch, though. If you delete single connections here and there, you ge
 | **Wanda** | Weight times the strength of its input. No retraining[^2306.11695] |
 | **SparseGPT** | Removes and makes up for the error in the remaining weights. 50% in one go[^2301.00774] |
 | **Gradual** | A little more each time during training |
+| **REAP** | Experts that the router seldom chooses and that contribute little[^2510.13999] |
 | **By similarity** | Layers that change almost nothing |
 | **Learned** | Small switches that are trained along |
 
@@ -35,13 +37,16 @@ Check: Quality, and real speed on the target hardware.
 Combine: Finally quantise.
 ```
 
-The combination *prune, then [distil](topic:distillation)* has produced many small models from large ones.
+The combination *prune, then [distil](topic:distillation)* has produced many small models from large ones. NVIDIA made models with 8 and 4 billion parameters from one with 15 billion. It needed up to 40 times fewer training tokens than starting afresh, by its own account[^2407.14679].
+
+### Removing experts
+With today's large expert models this is the most useful kind of pruning. The authors of REAP removed half of the experts from models with up to a trillion parameters and report almost no loss in programming. Check your own field first: an expert that looks idle on code may matter for another language.
 
 ### The lottery ticket
 In 2018 a study showed that a large network contains small subnetworks which, trained alone from the same start, become just as good[^1803.03635]. They won the lottery with their starting values. The difficulty is that you find them only after training the large one.
 
 ### What should you use?
-Try [quantisation](topic:quantization) first. It's less trouble and usually saves more. Structured pruning pays off if you need a permanently smaller model. [LLM Compressor](tool:llm-compressor), [ModelOpt](tool:nvidia-modelopt) and [torchao](tool:torchao) offer both.
+Try [quantisation](topic:quantization) first. It's less trouble and usually saves more. Structured pruning pays off if you need a permanently smaller model. [LLM Compressor](tool:llm-compressor), [ModelOpt](tool:nvidia-modelopt) and [torchao](tool:torchao) offer both, and LLM Compressor includes REAP.
 # maths
 **Which weight can go?** Near a trained optimum the gradient is almost zero, so the loss when changing by $\delta$ is
 

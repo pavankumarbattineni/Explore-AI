@@ -12,9 +12,10 @@ So the skill is to know *where* rounding is harmless. The big multiplications ca
 |---|---|---|---|
 | **FP32** | 32 | 1, 8, 23 | Exact, the old standard |
 | **FP16** | 16 | 1, 5, 10 | Fine steps, small range |
-| **bfloat16** | 16 | 1, 8, 7 | Coarse steps, range of FP32. Today's standard |
+| **bfloat16** | 16 | 1, 8, 7 | Coarse steps, range of FP32. Still the usual choice |
 | **FP8** | 8 | 1, 4, 3 or 1, 5, 2 | Used for much of [DeepSeek-V3](model:deepseek-v3) |
-| **NVFP4** | 4, plus scales | 1, 2, 1 | Shared scale for every 16 numbers. Used for [Nemotron 3](model:nemotron-3-ultra)[^2512.20856] |
+| **NVFP4** | 4, plus scales | 1, 2, 1 | Shared scale for every 16 numbers. Used for the two larger [Nemotron 3](model:nemotron-3-ultra) models[^2512.20856] |
+| **MXFP4** | 4, plus scales | 1, 2, 1 | Open standard, one scale for every 32 numbers. Common for [finished models](topic:quantization) |
 
 The **exponent** decides how large or small a number can be, the **fraction** how finely it is graded.
 
@@ -23,7 +24,13 @@ The **exponent** decides how large or small a number can be, the **fraction** ho
 - **Loss scaling:** with FP16, small gradients become zero. Multiply the loss by 1,024, and divide again at the end.
 - **Block scales:** a group of numbers shares one scale, so that 4 bits cover the range they really need.
 - **Stochastic rounding:** round 2.3 up in 30% of cases. On average it's right.
+- **Random rotation:** mix the numbers of a block before rounding, so that single large values spread out.
 - **Leave sensitive parts alone:** norms, the softmax, the first and last layer and the optimiser state keep more bits.
+
+### 4 bits in practice
+NVIDIA trained Nemotron 3 Super and Ultra with 4 bits for weights, activations and gradients. In its own tests with smaller models, the error differed by less than 1% from training in 16 bits, and the gap shrank as the model grew. But not everything had 4 bits. The last 15% of the network, the attention and some sensitive Mamba layers kept 8 or 16.
+
+There are [scaling laws](topic:scaling-laws) for this too. One study of 2026 concludes that the more computing power you have, the more bits are worthwhile[^2610.17637].
 
 ### What breaks
 | Symptom | Probable cause |
@@ -55,7 +62,7 @@ $$
 
 That fits. Before the step, divide by $S$ in FP32.
 
-**Memory for NVFP4.** For every 16 numbers of 4 bits there is a scale of 8 bits:
+**Memory for NVFP4.** For every 16 numbers of 4 bits there is a scale of 8 bits (and one more for the whole matrix, which hardly counts):
 
 $$
 4+\frac{8}{16}=4.5\text{ bits per number}

@@ -30,7 +30,7 @@ Record: Save every step as code, with the version of the data.
 Trees don't care about scale. Linear models, nearest neighbours and neural networks do.
 
 ### When one class is rare
-Try **class weights** first. Other choices are **undersampling** the common class, **oversampling** the rare one, or **SMOTE**, which invents points between rare neighbours[^1106.1813]. Resample only the training part. Often it is enough to move the decision [threshold](topic:model-evaluation-metrics).
+Try **class weights** first. Other choices are **undersampling** the common class, **oversampling** the rare one, or **SMOTE**, which invents points between rare neighbours[^1106.1813]. Resample only the training part. A large comparison found that such balancing helps weak models, but not strong ones such as boosted trees[^2201.08528]. Often it is enough to move the decision [threshold](topic:model-evaluation-metrics).
 
 ### Leakage: how it gets in
 - A column that is filled in only *after* the outcome, such as "reason for cancellation".
@@ -38,7 +38,7 @@ Try **class weights** first. Other choices are **undersampling** the common clas
 - The same patient in training and test. Split by patient, not by picture.
 - Random splits of data over time.
 
-If a result looks too good, suspect leakage before you celebrate.
+It happens to professionals as well. A survey found leakage errors in 17 fields of science, affecting 329 papers[^2207.07048]. If a result looks too good, suspect leakage before you celebrate.
 
 ### Tools
 [DuckDB](tool:duckdb) queries large files on a laptop, and [Spark](tool:spark) and [Dask](tool:dask) spread work over many machines. [Great Expectations](tool:great-expectations) tests data as you would test code, [DVC](tool:dvc) keeps versions, and [Cleanlab](tool:cleanlab) finds labels that are probably wrong.

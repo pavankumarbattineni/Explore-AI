@@ -36,7 +36,8 @@ Introduced for mathematics[^2402.03300], made famous by [DeepSeek-R1](model:deep
 |---|---|
 | **DAPO** | Doesn't cap rare tokens too strictly, drops groups without information, corrects for length[^2503.14476] |
 | **GSPO** | Judges whole answers and not single tokens. Steadier for [expert models](topic:mixture-of-experts)[^2507.18071] |
-| **Dr. GRPO** | Removes a bias towards longer wrong answers |
+| **SAPO** | Weakens outliers gently where GRPO and GSPO cut them off hard[^2511.20347] |
+| **Dr. GRPO** | Removes a bias towards longer wrong answers[^2503.20783] |
 | **RLOO, REINFORCE++** | Simple relatives with a similar effect |
 
 ### What to watch
@@ -46,7 +47,9 @@ Introduced for mathematics[^2402.03300], made famous by [DeepSeek-R1](model:deep
 - **Time.** Most of it goes into *writing* the attempts. Fast [inference](topic:inference) decides.
 
 ### Does it create new abilities?
-That is disputed. Some studies find that it mostly makes a base model's existing abilities dependable. Others see new solutions after long training.
+That is disputed. One much-noticed study finds that it mostly makes a base model's existing abilities dependable: given enough attempts, the untrained model solved even more[^2504.13837]. Another sees new solutions after long training, also where the base model failed at every attempt[^2505.24864].
+
+A large series of experiments with over 400,000 GPU hours adds that many of these details mainly change how *fast* a model learns, and less how good it becomes in the end[^2510.13786].
 
 ### Tools
 [TRL](tool:trl) for getting started, [verl](tool:verl), [slime](tool:slime) and [AReaL](tool:areal) for large runs, [ART](tool:art) for agents.

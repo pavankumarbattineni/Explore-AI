@@ -26,7 +26,15 @@ Log: Record what was shown, not only what was clicked.
 | **Wide and deep** | Remembers rules and also generalises[^1606.07792] | Needs many features |
 | **Large embedding models** | Huge tables of vectors for every category[^1906.00091] | Memory |
 | **Sequence models** | Your history is a sentence, the next item is the next word | Needs long histories |
-| **Generative** | Produces the identifier of the next item directly[^2305.05065] | Young |
+| **Generative** | Writes the identifier of the next item, piece by piece[^2305.05065] | Costly; new items need identifiers first |
+
+### From ranking to writing
+Since 2024 the largest platforms have been rebuilding their systems in the manner of language models. Each item gets a short code made from its content, a **semantic ID**, so that similar items have similar codes. A Transformer reads your history and writes the code of what comes next.
+- **Meta** reported that such models keep improving as they grow, much as [language models do](topic:scaling-laws)[^2402.17152].
+- **Kuaishou**'s OneRec puts retrieval and ranking into one model. In June 2025 it handled a quarter of the requests in the company's apps[^2506.13695].
+- **YouTube** starts from a ready language model and teaches it the codes of its videos[^2510.07784].
+
+All of this is the companies' own account, and the gains they report in live tests are often below one percent of time spent. At that scale it still pays. Most systems keep the steps above and use the new model for one of them.
 
 ### Signals
 **Explicit** feedback is a rating: clear and rare. **Implicit** feedback is a click, a pause, a purchase: plentiful and ambiguous. Not clicking may mean "no" or "never saw it".
@@ -39,6 +47,8 @@ Log: Record what was shown, not only what was clicked.
 
 ### Is it any good?
 Offline, compare recall@k and NDCG on later data than you trained on. Then run a live **A/B test**, because the two often disagree. Think hard about the goal: a system that maximises clicks will find clickbait.
+
+In the European Union, very large platforms must offer at least one version of each recommender that [doesn't rely on profiling you](https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-38/).
 
 [RecBole](tool:recbole) compares many published methods, and [Recommenders](tool:recommenders) has worked examples.
 # maths

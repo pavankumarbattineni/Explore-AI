@@ -39,6 +39,8 @@ Expectations ran far ahead of results and money was withdrawn twice, in the 1970
 
 ### Neuro-symbolic systems
 Many strong systems now pair the two. A neural network proposes and a symbolic part checks: a language model writes a proof and a proof checker verifies it, or a model writes code and a compiler rejects what doesn't fit. Learning supplies the ideas, logic supplies the guarantee.
+
+At the 2024 International Mathematical Olympiad, Google DeepMind's AlphaProof wrote its proofs in a formal language, in which a program checks every step. Together with a geometry system it [solved four of the six problems](https://doi.org/10.1038/s41586-025-09833-y), though it took days where pupils have hours. More in [AI for maths](topic:ai-for-maths).
 # maths
 **One rule of inference does most of the work.** *Modus ponens*: from $A$ and $A\Rightarrow B$, conclude $B$. An inference engine applies it until nothing new appears.
 

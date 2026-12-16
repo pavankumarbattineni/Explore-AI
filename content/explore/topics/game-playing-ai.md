@@ -19,7 +19,7 @@ But the world isn't a game. The rules aren't written down, and you often have on
 | 2019 | All of them plus Atari | [MuZero](model:muzero): learns even the effect of the rules[^1911.08265] |
 | 2019 | Poker, StarCraft II, Dota 2 | Hidden information, long plans, teams |
 | 2022 | Diplomacy | Negotiating in words with people |
-| since 2023 | Minecraft and many others | Agents with language and pictures |
+| since 2023 | Minecraft and many others | Agents with language and pictures. [SIMA 2](model:sima-2) follows instructions in 3D games it has never seen[^2512.04797] |
 
 ### How AlphaZero learns
 ```steps
@@ -44,7 +44,8 @@ The trick is the mutual lifting: search improves the network, and the network im
 ### What came of it?
 Planning with a learned judgement is in many systems today: in [reasoning models](topic:reasoning-models) that practise on checkable tasks, in the search for better algorithms, in the control of data centres. AlphaGo's descendants help with [protein folding](topic:ai-for-science) and [mathematics](topic:ai-for-maths).
 
-And games remain useful as a test. Arenas in which language models play chess or solve puzzle games show quickly where planning fails.
+And games remain useful as a test. In the [Game Arena](https://www.kaggle.com/benchmarks/kaggle/game-arena) language models play chess, poker and the bluffing game Werewolf against each other. They don't search through millions of positions as a chess program does. They rely on patterns, a bit like a person.
+[ARC-AGI-3](https://arcprize.org/blog/astra) consists of small puzzle games without instructions. In March 2026 the best models solved less than 1% of it, by September nearly all. How much depended on the program around the model: with a simpler one the same model reached only 63%.
 
 ### Trying it yourself
 [OpenSpiel](tool:open-spiel) contains dozens of games with algorithms, [Gymnasium](tool:gymnasium) the classic training environments, and [Unity ML-Agents](tool:ml-agents) lets figures learn in worlds of your own.

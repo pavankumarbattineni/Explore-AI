@@ -42,7 +42,7 @@ Repeat: Use the same weights for the next item.
 - **Encoder-decoder** pairs read one sequence and write another. Squeezing a whole sentence through one vector was their bottleneck, and [attention](topic:attention) was invented to remove it.
 
 ### Why Transformers took over, and what came back
-Each step waits for the one before, so a GPU's thousands of workers stand idle. The [Transformer](topic:transformer) reads everything at once. Its cost grows with length, though, while a recurrent network needs the same small memory for ever. [State-space models](topic:state-space-models) and [linear attention](topic:state-space-models) aim for both: trained in parallel, run step by step.
+Each step waits for the one before, so a GPU's thousands of workers stand idle. The [Transformer](topic:transformer) reads everything at once. Its cost grows with length, though, while a recurrent network needs the same small memory for ever. [State-space models](topic:state-space-models) and [linear attention](topic:state-space-models) aim for both: trained in parallel, run step by step. Even the old designs can be rebuilt that way. A study of 2024 stripped LSTM and GRU down until they trained in parallel, and found them competitive with recent models on a range of smaller tasks[^2410.01201].
 # maths
 **One step.**
 

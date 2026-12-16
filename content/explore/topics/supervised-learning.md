@@ -35,7 +35,7 @@ Labels cost money and carry the habits of whoever made them. Ways to need fewer:
 - **Transfer learning** starts from a pretrained model and needs far fewer.
 
 ### Can you trust the probability?
-A score of 0.9 should be right nine times out of ten. If it is, the model is **calibrated**. Often it isn't, and Platt scaling, isotonic regression or temperature scaling corrects it afterwards. See [measuring a model](topic:model-evaluation-metrics).
+A score of 0.9 should be right nine times out of ten. If it is, the model is **calibrated**. Often it isn't, and Platt scaling, isotonic regression or temperature scaling corrects it afterwards. **Conformal prediction** goes a different way and returns a *set* of answers that contains the right one with a chosen frequency. See [measuring a model](topic:model-evaluation-metrics).
 # maths
 **Logistic regression, from start to finish.** Turn a weighted sum into a probability:
 
@@ -65,8 +65,8 @@ $$
 \min_{w,b}\ \tfrac12\lVert w\rVert^2+C\sum_i\max\big(0,\,1-y_i(w^\top x_i+b)\big)
 $$
 
-Only points on or inside the margin add to the sum. They are the *support vectors*, and the rest could be deleted without changing the answer. Because the solution uses only dot products, a **kernel** can replace them and bend the boundary.
+Only points on the edge of the margin, inside it or on the wrong side shape the solution. They are the *support vectors*, and the rest could be deleted without changing the answer. Because the solution uses only dot products, a **kernel** can replace them and bend the boundary.
 # wrong
 > The model says 90%, so it is right nine times out of ten.
 
-Only if it is calibrated, and many aren't. Large neural networks in particular tend to be too sure of themselves. Compare the stated probabilities with what really happened.
+Only if it is calibrated, and many aren't. A well-known study of 2017 found the neural networks of its day too sure of themselves[^1706.04599]. A later one found newer image models among the best calibrated[^2106.07998]. So don't assume either way: compare the stated probabilities with what really happened.

@@ -16,6 +16,7 @@ This is slower than the methods that only return an answer. It is worth it when 
 | **Kalman filter** | The same with smooth states and bell-shaped noise | GPS, tracking, robots |
 | **Bayesian network** | Causes and effects as a graph | Diagnosis, risk |
 | **Gaussian process** | A probability over whole functions | Few, expensive measurements |
+| **Normalising flow** | A simple bell, bent step by step into the shape of the data | Exact probabilities, physics |
 | **Hierarchical model** | Groups are different but related | Schools, shops, clinical trials |
 
 ### Finding the answer
@@ -27,7 +28,7 @@ Exact answers exist only for simple cases. Otherwise:
 - **Variational inference** fits a simple distribution to the complicated one. Faster, less exact.
 
 ### Two kinds of not knowing
-**Aleatoric** uncertainty is in the world: the next throw of a die. More data doesn't remove it. **Epistemic** uncertainty is in you, and more data does. Ensembles, Bayesian networks and [conformal prediction](topic:tabular-time-series) try to tell them apart.
+**Aleatoric** uncertainty is in the world: the next throw of a die. More data doesn't remove it. **Epistemic** uncertainty is in you, and more data does. Ensembles of models and Bayesian *neural* networks try to tell them apart: where the members disagree, knowledge is missing. [Conformal prediction](topic:tabular-time-series) doesn't separate the two. It gives a range that covers both.
 
 ### Cause and effect
 Correlation is not enough to decide what to *do*. **Causal** models draw which variable influences which, so that you can ask what would happen if you intervened. Randomised experiments remain the cleanest way to find out.

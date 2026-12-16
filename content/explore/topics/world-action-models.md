@@ -19,7 +19,7 @@ It's a very young field. The ideas are convincing, the proof is still thin.
 |---|---|
 | **First picture, then movement** | Generate a short video of success, then read off which movement would lead to it |
 | **Both together** | Remove noise from picture and movement in *one* process |
-| **Predicting only in training** | The future serves as an exercise. In use only the movement is calculated, so it's fast |
+| **Predicting only in training** | The future serves as an exercise. In use only the movement is calculated, so it's fast. EponaX does this for cars[^2611.35081] |
 | **One model with switches** | Given any of picture, action and future, fill in what's missing. [Cosmos 3](model:cosmos-3) works this way[^2606.02800] |
 
 ### How one comes into being
@@ -31,7 +31,10 @@ Adapt: Fine-tune for this robot and this task.
 Speed up: Distil into a few steps so that it's fast enough.
 ```
 
-EponaX describes such recipes for training and use in detail[^2611.35081].
+### First results
+- **[DreamZero](model:dreamzero)** (Nvidia, February 2026) did more than twice as well as VLAs on new tasks and in new places, by its authors' own account, on real robots. It manages seven decisions a second[^2602.15922].
+- **A comparison** of both kinds under disturbances such as other light or other wording came out less clearly. World-action models were robust. A good VLA trained on varied data was sometimes just as robust, and the others needed at least 4.8 times as long per calculation[^2603.22078].
+- **[FLUX 3 Action](model:flux-3-action)** (September 2026) has open weights. Its makers report 38% of tasks solved in a simulated test, against 28% for the best open VLA. So both still fail most of the time.
 
 ### What it might be good for
 - **Little robot data:** knowledge about movement comes from videos.
@@ -44,7 +47,7 @@ EponaX describes such recipes for training and use in detail[^2611.35081].
 Video models are heavy. A robot needs a decision every 20 to 50 milliseconds. Much computing goes into background details that don't matter for the grasp. And a video may be plausible although the arm could never move like that.
 
 ### How to judge reports
-Compared with a VLA of the *same* size and the same data? On real robots, with how many trials? Does prediction still help when there's *plenty* of robot data? So far only a few papers answer all of these.
+Compared with a VLA of the *same* size and the same data? On real robots, with how many trials? Does prediction still help when there's *plenty* of robot data? So far only a few papers answer all of these, and many comparisons take place only in simulation.
 # maths
 **One distribution for both.** With observation $o$, instruction $\ell$, future pictures $v$ and actions $a$:
 
@@ -78,4 +81,4 @@ A second of video has perhaps 4,000 tokens, the action 50 steps of 7 values. Wit
 # wrong
 > It's just a VLA with a new name.
 
-The difference is that predicting the future is part of the training, so that videos *without* actions can teach too. How much that brings in practice is being investigated.
+The difference is that predicting the future is part of the training, so that videos *without* actions can teach too. How much that brings in practice is being investigated: the first comparisons look promising, but not clear-cut.

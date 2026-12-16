@@ -19,6 +19,8 @@ The rule that nearly always helps is simple: a piece should make sense to someon
 | **By a model** | where a language model thinks it sensible | Expensive |
 | **By page** | one page, one piece | For slides and forms |
 
+A comparison of eight methods from 2026 came to a sober result: the costly ones rarely brought a steady gain over simple cutting, and which one won changed with the collection and the embedding model[^2608.16586].
+
 ### Giving pieces their context back
 | Technique | Idea |
 |---|---|

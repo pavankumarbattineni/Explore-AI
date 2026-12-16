@@ -28,9 +28,11 @@ The aim is low energy on real data and high energy elsewhere. "Elsewhere" is the
 **Gibbs sampling** updates one unit after another. **Langevin dynamics** rolls downhill with a little random shaking, which keeps it from getting stuck in the first hollow.
 
 ### Where the idea lives today
-- [Diffusion models](topic:diffusion) learn the slope of a log-probability at many noise levels and follow it down.
+- [Diffusion models](topic:diffusion) learn the slope of a log-probability at many noise levels and follow it to more likely places. That means uphill in probability, downhill in energy.
 - [Attention](topic:attention) is one step of a modern Hopfield network: the query is the hint, the keys are the memories.
 - **JEPA** models in [world modelling](topic:world-models) score how well two views fit together, without rebuilding every pixel.
+- **Equilibrium matching** (2025) makes pictures by rolling down *one* fixed landscape, without the noise levels of diffusion[^2510.02300].
+- **Energy-based Transformers** (2025) score how well a possible answer fits the question, and improve the answer step by step until the score is good. They did well in their authors' tests, on small models[^2507.02092]. [Reasoning](topic:reasoning-models) by verifying is the hope behind them.
 # maths
 **Hopfield energy.** For units $s_i=\pm1$ with symmetric weights $w_{ij}$ and $w_{ii}=0$:
 

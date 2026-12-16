@@ -21,15 +21,20 @@ Even then, the model's attention isn't even. It tends to use the beginning and t
 | **Global and local layers** | Most layers local, every sixth or so sees everything |
 | **Attention sinks** | Always keep the first few words, or the model becomes unstable[^2309.17453] |
 | **Learned sparse attention** | Cheaply find the blocks that matter, then look only there. NSA[^2502.11089], DSA in [DeepSeek-V3.2](model:deepseek-v3.2)[^2512.02556], MSA in [MiniMax M3](model:minimax-m3)[^2606.13392] |
+| **Compression** | Join several neighbouring tokens into one entry. [DeepSeek-V4](model:deepseek-v4-pro) uses groups of 4 and of 128 in alternate layers |
 | **Linear attention, state-space** | Keep a running summary. See [that topic](topic:state-space-models) |
 | **Ring attention** | Doesn't save work, but passes it around a ring of machines[^2310.01889] |
 
 [Gemini 1.5](model:gemini-1.5) made one million tokens widely known in 2024[^2403.05530]. It is now offered by many models.
 
+### A model from 2026 in numbers
+[DeepSeek-V4.1-Flash](model:deepseek-v4.1-flash) combines several of these ideas[^2609.19969]. Each token sees its last 128 neighbours in full. From everything earlier, a small search picks 512 entries. Layers share their notes, and these are stored with 4 bits. By its makers' own account, a step with a million tokens in view takes only a quarter more arithmetic than one with 4,000.
+
 ### Testing it honestly
 - **Needle in a haystack:** hide one sentence, ask for it. Easy, and nearly solved.
 - **Several needles**, or facts that must be combined: much harder.
 - **Counting and tracking**, such as "who has the key now?"
+- **The same question with more filler.** Researchers kept the task equal and only lengthened the text. Five models got worse even when they found every relevant passage[^2510.05381]. A [study of 18 models](https://research.trychroma.com/context-rot) from 2025 saw the same on simple tasks.
 - **Real work** on a whole code base or file.
 
 A model may pass the first at a million tokens and fail the last at fifty thousand.
@@ -53,7 +58,7 @@ $$
 2\cdot8\cdot128\cdot80\cdot2=327{,}680\ \text{bytes}
 $$
 
-One million tokens therefore take 328 GB, far more than any single GPU holds. That, and not the arithmetic, is usually the limit.
+One million tokens therefore take 328 GB, more than nearly any single GPU holds. That, and not the arithmetic, is usually the limit. DeepSeek reports 890 bytes per token for the part of its notes that covers the whole text. A million tokens then need only 0.89 GB.
 
 **What reading costs in time.** Suppose a server reads 10,000 tokens per second for you. A million tokens then take 100 seconds before the first word of the answer appears, unless they are already in the cache.
 # wrong

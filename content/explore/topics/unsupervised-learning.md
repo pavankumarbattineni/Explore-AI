@@ -11,11 +11,11 @@ This is called **self-supervised learning**, and it is how every large language 
 | Family | Methods | Answers |
 |---|---|---|
 | **Clustering** | k-means, hierarchical, DBSCAN, Gaussian mixtures | Which items belong together? |
-| **Reducing dimensions** | PCA, t-SNE, UMAP, autoencoders | Which few directions say most? |
+| **Reducing dimensions** | PCA, matrix factorisation, t-SNE, UMAP, autoencoders | Which few directions say most? |
 | **Density and anomalies** | Kernel density, isolation forest | What is unusual? |
 | **Association** | Market-basket rules | What appears together? |
 
-**k-means** repeats two steps: give every point to its nearest centre, move every centre to the average of its points. You choose the number of groups. **DBSCAN** grows groups from dense areas, finds odd shapes and calls the rest noise. **Hierarchical** clustering builds a family tree you can cut at any height.
+**k-means** repeats two steps: give every point to its nearest centre, move every centre to the average of its points. You choose the number of groups. **DBSCAN** grows groups from dense areas, finds odd shapes and calls the rest noise. **HDBSCAN** does the same when some groups are denser than others. **Hierarchical** clustering builds a family tree you can cut at any height.
 
 **PCA** finds the directions in which the data varies most. **t-SNE** and **UMAP** draw maps in two dimensions. Neighbours on such a map are meaningful. Distances between far groups and the size of a group mostly aren't.
 
@@ -25,10 +25,11 @@ This is called **self-supervised learning**, and it is how every large language 
 | **Next-token prediction** | Guess what comes next | GPT models |
 | **Masked prediction** | Fill in what was hidden | BERT; masked autoencoders for images[^2111.06377] |
 | **Contrastive** | Two views of one item belong together, others apart | SimCLR[^2002.05709], CLIP |
-| **Self-distillation** | Match a slow-moving copy of yourself | [DINOv2](model:dinov2)[^2304.07193] |
+| **Self-distillation** | Match a slow-moving copy of yourself | [DINOv2](model:dinov2)[^2304.07193], [DINOv3](model:dinov3)[^2508.10104] |
+| **Predicting the description** | Guess the *representation* of a hidden part, not its pixels | I-JEPA[^2301.08243], [V-JEPA 2](model:v-jepa-2) |
 | **Autoencoding** | Squeeze the input through a bottleneck and rebuild it | VAE[^1312.6114] |
 
-Each exercise is only an excuse. Nobody needs a machine that fills gaps in photos. What counts is the **representation** learned on the way, which makes later tasks easy with few labels. See [embeddings](topic:embeddings).
+Often the exercise is only an excuse. Nobody needs a machine that fills gaps in photos. What counts is the **representation** learned on the way, which makes later tasks easy with few labels. See [embeddings](topic:embeddings).
 
 ### Is the structure real?
 Clustering always returns clusters, even in random data. Check that they survive a different random start, a different sample and another method. Then ask whether anyone can do something useful with them.

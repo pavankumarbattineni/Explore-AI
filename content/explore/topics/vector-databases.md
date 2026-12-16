@@ -22,7 +22,7 @@ Do you need one? Less often than sellers say. For a few hundred thousand entries
 | **Half precision** | 16 bits | Nearly no loss |
 | **8-bit integers** | 8 bits | Usually good |
 | **Product quantisation** | Under 1 bit | Split the vector, and note the nearest pattern for each part[^10.1109/TPAMI.2010.57] |
-| **Binary** | 1 bit | Only the sign, then check the best exactly |
+| **Binary** | 1 bit | Only the sign, then check the best exactly. RaBitQ turns the vectors at random first and can say how large the error is at most[^2405.12497] |
 | **[Matryoshka](topic:embedding-models)** | | Shorter vectors |
 
 Usual pattern: coarse and small for searching, exact for re-sorting the best hundred.
@@ -41,7 +41,7 @@ Filters while searching, hybrid search with keywords, changing and deleting, sep
 | Full-text search already there | [Elasticsearch](tool:elasticsearch), [OpenSearch](tool:opensearch), [Vespa](tool:vespa) |
 | Document database already there | [MongoDB](tool:mongodb-vector), [Redis](tool:redis) |
 
-Keep the original texts and the name of the embedding model somewhere else as well. Then you can move at any time.
+Keep the original texts and the name of the embedding model somewhere else as well. Then you can move at any time. This isn't only theory: Chroma's hosted service [stops on 22 December 2026](https://www.trychroma.com/pricing), while the open-source database goes on. Its makers are [joining Replit](https://www.trychroma.com/blog/chroma-joins-replit).
 # maths
 **How much memory?** $n$ vectors with $d$ numbers of $b$ bytes:
 

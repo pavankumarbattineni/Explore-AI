@@ -36,17 +36,22 @@ title: Model with 70 billion parameters, in GB
 | **AWQ** | Protect weights that meet large activations[^2306.00978] |
 | **SmoothQuant** | Shift outliers from activations into the weights, so that both fit into 8 bits[^2211.10438] |
 | **Rotation** (QuaRot, SpinQuant) | Turn the space so that outliers spread out |
+| **Codebooks** (AQLM, QuIP#) | Replace small groups of numbers by the nearest entry in a list. Strong at 2 to 3 bits, slower to make |
+| **Online, for cache and vectors** (TurboQuant) | Rotate at random, then round. Needs no sample data, so it works while the model runs[^2504.19874] |
 | **GGUF levels** | Mixed precision by layer: Q4_K_M, Q5_K_M… |
 | **Quantisation-aware training** | The model practises with rounding. Best at 4 bits and below |
 
-### What can be quantised?
+### Delivered in 4 bits
+Many large open models are no longer shrunk afterwards. They practise with rounding in the last stage of training and are published with 4-bit weights where most of the numbers sit, in the [experts](topic:mixture-of-experts). Examples are [gpt-oss](model:gpt-oss), [DeepSeek-V4](model:deepseek-v4-pro) and [Kimi K3](model:kimi-k3)[^2607.24653]. Sensitive parts such as the router keep more bits. Quantising these models again gains little.
+
+The usual 4-bit formats on servers are **MXFP4**, an open standard, and **NVFP4** from NVIDIA. Both are tiny floating-point numbers with a shared scale for every 32 or 16 values. See [low precision](topic:low-precision-training).
 **Weights** almost always. **Activations** too, for fast 8-bit arithmetic. The **[KV cache](topic:kv-cache)**, to fit more users into memory. Embeddings in [search](topic:vector-databases). Critical layers, such as the first and the last, usually keep more bits.
 
 ### Choosing
 | Where does it run? | Format |
 |---|---|
 | Laptop, Mac, CPU | [GGUF](tool:gguf) with [llama.cpp](tool:llama-cpp) |
-| NVIDIA server | FP8, or 4 bits with AWQ or GPTQ, made by [LLM Compressor](tool:llm-compressor) or [ModelOpt](tool:nvidia-modelopt) |
+| NVIDIA server | FP8, NVFP4 on newer chips, or 4 bits with AWQ or GPTQ, made by [LLM Compressor](tool:llm-compressor) or [ModelOpt](tool:nvidia-modelopt) |
 | For fine-tuning | NF4 with [bitsandbytes](tool:bitsandbytes), see [LoRA](topic:lora) |
 | PyTorch generally | [torchao](tool:torchao) |
 

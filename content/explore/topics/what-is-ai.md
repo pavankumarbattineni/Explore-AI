@@ -29,7 +29,7 @@ Real products mix them. A self-driving car learns to see, searches for a path an
 A **narrow** system is strong at the tasks it was built for and useless outside them. A chess engine can't order a taxi. Large language models are broader than anything before, because so many tasks can be put into words. **Artificial general intelligence** would match people at nearly all mental work. There is no agreed definition and no agreed test, so be careful with claims that it has or hasn't arrived.
 
 ### The Turing test
-In 1950 Alan Turing proposed replacing the question "can machines think?" with a game: can a judge tell the machine from a person by conversation alone[^10.1093/mind/LIX.236.433]? It remains a useful thought experiment. As a measurement it is weak, because it rewards seeming human more than being right. Today's systems are judged with [benchmarks](topic:llm-evaluation) and real tasks.
+In 1950 Alan Turing proposed replacing the question "can machines think?" with a game: can a judge tell the machine from a person by conversation alone[^10.1093/mind/LIX.236.433]? It remains a useful thought experiment. As a measurement it is weak, because it rewards seeming human more than being right. In a 2025 study with chats of five minutes, judges took GPT-4.5 for the person 73% of the time, though only when it had been told to play a human character[^2503.23674]. Today's systems are judged with [benchmarks](topic:llm-evaluation) and real tasks.
 
 ### Four questions for any "AI"
 1. What was it trained on?

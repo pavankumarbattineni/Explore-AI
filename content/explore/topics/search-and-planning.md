@@ -14,6 +14,7 @@ Every search problem has the same four parts: a **state**, the **actions** possi
 |---|---|---|
 | **Breadth-first** | Try everything one step away, then two | Fewest steps, small spaces |
 | **Depth-first** | Follow one path to its end, then back up | Little memory |
+| **Iterative deepening** | Depth-first to depth 1, then 2, then 3 | Fewest steps *and* little memory |
 | **Dijkstra** | Always extend the cheapest path so far | Roads with different costs |
 | **A\*** | Cheapest so far *plus* an estimate of the rest | Maps, games, robots |
 | **Beam search** | Keep only the best few at each step | Translation, speech |
@@ -25,7 +26,7 @@ Every search problem has the same four parts: a **state**, the **actions** possi
 Chess fell to large-scale search: Deep Blue examined many millions of positions per second in 1997[^10.1016/S0004-3702(01)00129-1]. Go has far too many moves for that. [AlphaGo](model:alphago) joined Monte Carlo tree search to neural networks that suggest moves and judge positions, so it searched less and chose better.
 
 ### Planning
-- **Classical planning** describes each action by what must be true before it and what becomes true after. A planner chains them from start to goal.
+- **Classical planning** describes each action by what must be true before it and what becomes true after. A planner chains them from start to goal. The usual language for such descriptions is called PDDL.
 - **Hierarchical planning** breaks "make dinner" into smaller tasks, then plans those.
 - **Replanning** accepts that the world changes. Plan, act, look, plan again. Robots and [AI agents](topic:planning-reasoning-agents) work this way.
 
@@ -61,3 +62,5 @@ Here $w_i/n_i$ is the success rate of move $i$, $n_i$ how often it was tried and
 > Deep learning replaced search.
 
 The strongest game programs use both, and so do many reasoning systems. A network gives good guesses. Search checks them, and gets better with more time.
+
+A network alone can go far: one Transformer played online blitz chess at grandmaster level without looking ahead. But it had learned from the verdicts of Stockfish, a program that searches, and it didn't fully match its teacher[^2402.04494].

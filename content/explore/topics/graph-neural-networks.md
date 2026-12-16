@@ -32,7 +32,7 @@ Repeat: After k rounds it has heard from nodes k steps away.
 - **About the whole graph:** is this molecule toxic? The node vectors are *pooled* into one.
 
 ### Where it is used
-Chemistry and materials, traffic, fraud, [recommendation](topic:recommender-systems) and chip design. [GraphCast](model:graphcast) places a mesh of points around the globe and predicts the weather ten days ahead.
+Chemistry and materials, traffic, fraud, [recommendation](topic:recommender-systems) and chip design. [GraphCast](model:graphcast) places a mesh of points around the globe and predicts the weather ten days ahead. A company's database is a graph too, when rows point to rows in other tables. [Learning on that graph directly](topic:tabular-time-series) can save building features by hand[^2407.20060].
 
 ### Known limits
 | Problem | What helps |
@@ -40,6 +40,9 @@ Chemistry and materials, traffic, fraud, [recommendation](topic:recommender-syst
 | **Over-smoothing:** after many rounds all nodes look alike | Few layers, residual connections |
 | **Over-squashing:** too much news through one narrow link | Extra edges, attention across the graph |
 | **Size:** neighbours of neighbours multiply quickly | Sampling, splitting the graph |
+
+### Newer isn't always better
+Graph transformers were often reported to beat the older networks. A careful comparison in 2024 tuned GCN, GraphSAGE and GAT properly, and they matched or beat the newer ones on 17 of 18 datasets[^2406.08993]. In 2025 a group of researchers warned that the field's tests are too narrow and too far from real use to show progress[^2502.14546]. So tune a simple network well before you reach for a complicated one.
 
 [PyTorch Geometric](tool:pyg) has ready layers and datasets, and [NetworkX](tool:networkx) is handy for exploring small graphs.
 # maths

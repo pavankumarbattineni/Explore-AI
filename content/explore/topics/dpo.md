@@ -28,7 +28,6 @@ preference
 - **KTO** needs only a thumbs up or down, not pairs[^2402.01306].
 - **ORPO** joins fine-tuning and preferences in one stage and needs no reference model[^2403.07691].
 - **SimPO** also drops the reference and corrects for length[^2405.14734].
-
 - **CPO** pushes away from translations and answers that are good but not perfect.
 - **Step-DPO** compares single steps of a calculation, not whole answers.
 - **Online and iterative DPO** let the current model write new pairs, so that it can explore after all.

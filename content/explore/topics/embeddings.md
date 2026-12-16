@@ -30,6 +30,9 @@ The row for "bank" is the same in "river bank" and "bank loan". This is a **stat
 ### Making them smaller
 **Matryoshka** training puts the most important information first, so that you can simply cut a vector off. **Quantization** stores each number in 8 bits or 1. **Factorisation** splits the big table into two thin ones. All three trade a little quality for much less memory.
 
+### More than one table
+Some recent models look things up more than once. The small [Gemma 4](model:gemma-4) models give every layer a short extra vector for each token[^2607.02770]. The tables are large, but they can stay in slower memory, which suits phones. [Qwen4](model:qwen4-35b) and [DeepSeek-V4.1-Flash](model:deepseek-v4.1-flash) also keep vectors for groups of two to four tokens. See [conditional memory](topic:conditional-memory).
+
 ### The other end of the model
 At the end, the model compares its final vector with every token's vector to score the next token. Some models use the same table for both jobs. This is **weight tying**, and it saves hundreds of millions of weights.
 

@@ -33,6 +33,8 @@ Batch norm behaves differently in training and in use: while training it uses th
 
 **Where it sits matters.** *Pre-norm* normalises before each block and trains deep stacks reliably. *Post-norm* does it after, and needs careful warm-up.
 
+**Do you need it?** A study of 2025 replaced the normalisers in Transformers by a simple squashing function with a learned scale, and did as well or better in its own tests[^2503.10622]. Normalisation is still the rule in practice.
+
 ### What large language models do
 They see most of their text only once or a few times, so there is little to memorise by repetition. They use weight decay, little or no dropout, and careful [removal of duplicates](topic:training-data). When fine-tuning on a small set, dropout and early stopping become useful again.
 

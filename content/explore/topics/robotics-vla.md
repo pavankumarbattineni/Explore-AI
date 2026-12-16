@@ -21,12 +21,20 @@ Correct: After a part of it, look again and calculate anew.
 | Way | Idea | Example |
 |---|---|---|
 | **As words** | Each joint value becomes one of 256 "words" | [RT-2](model:rt-2)[^2307.15818], [OpenVLA](model:openvla)[^2406.09246] |
-| **From noise** | [Flow matching](topic:flow-matching) generates a smooth path | π0[^2410.24164] |
+| **From noise** | [Flow matching](topic:flow-matching) generates a smooth path | π0[^2410.24164] and its successors |
 | **In blocks** (chunks) | Many steps at once, so it doesn't jerk | Nearly all today |
 | **Two speeds** | A slow model thinks, a fast one moves | Many humanoid robots |
 | **With a [world model](topic:world-action-models)** | Predict the future as well | Newest direction |
 
 [Gemini Robotics-ER 2](model:gemini-robotics-er-2) is an example of a model that does the thinking: recognising, pointing, planning.
+
+### Where it stands
+As of December 2026 the makers report these steps, and mostly nobody else has checked them:
+
+- **Combining skills.** [π0.7](model:0.7-pi-0.7) folded laundry with a robot for which it had no laundry data. Its makers call this first signs, and with a new kitchen appliance it did much better when someone talked it through step by step.
+- **Learning on the job.** Its predecessor practised on real robots and learned from corrections. On some of the hardest tasks that roughly halved the failures[^2511.14759].
+- **The whole body.** [Gemini Robotics 2](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) controls a complete humanoid, not only its arms. The model that thinks is open to developers, the ones that move only to selected partners.
+- **At home.** 1X takes orders for its household robot [NEO](https://www.1x.tech/neo). For chores it doesn't know, you book a person who guides it remotely.
 
 ### Where do the data come from?
 | Source | Advantage | Disadvantage |
@@ -40,10 +48,12 @@ Correct: After a part of it, look again and calculate anew.
 **From simulation to reality:** vary everything at random there, such as light, colours, friction and mass, so that reality is only one more variation.
 
 ### Tools
-[LeRobot](tool:lerobot) is the easiest way to start, even with an inexpensive arm. [openpi](tool:openpi) contains the π models. Simulators: [MuJoCo](tool:mujoco), [Isaac Lab](tool:isaac-lab), [Genesis](tool:genesis), [Gazebo](tool:gazebo), [Habitat](tool:habitat), [Newton](tool:newton). Around them: [ROS 2](tool:ros2) connects everything, [MoveIt](tool:moveit) and [Drake](tool:drake) plan paths, and [Rerun](tool:rerun) makes it visible.
+[LeRobot](tool:lerobot) is the easiest way to start, even with an inexpensive arm. [openpi](tool:openpi) contains the π models up to π0.5. The newer ones are offered only [as a service](https://www.pi.website/blog). Simulators: [MuJoCo](tool:mujoco), [Isaac Lab](tool:isaac-lab), [Genesis](tool:genesis), [Gazebo](tool:gazebo), [Habitat](tool:habitat), [Newton](tool:newton). Around them: [ROS 2](tool:ros2) connects everything, [MoveIt](tool:moveit) and [Drake](tool:drake) plan paths, and [Rerun](tool:rerun) makes it visible.
 
 ### Reading demonstrations critically
-How many attempts for this video? At what speed? Remotely controlled? A new room and new objects, or the training kitchen? One paper suggests levels for physical intelligence[^2612.05701], which makes such claims easier to compare.
+How many attempts for this video? At what speed? Remotely controlled? A new room and new objects, or the training kitchen? In RoboArena, testers at several universities let two controls compete on real robots without knowing which is which[^2506.18123].
+
+And does the robot keep learning once it's in use? One paper suggests six levels for that. It looked at 24 systems, and for none was there public proof of lasting improvement by itself[^2612.05701].
 
 ### Safety
 A language model says something wrong, a robot *does* something wrong. So below the AI there must always be simple, tested limits: force, speed, forbidden areas, an emergency stop.

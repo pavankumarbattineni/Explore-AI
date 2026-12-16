@@ -29,7 +29,10 @@ Run: Keep the result, so that the next call starts immediately.
 [tinygrad](tool:tinygrad) is a framework small enough to read in order to understand the entire path.
 
 ### CUDA in brief
-CUDA is NVIDIA's platform: a language for programs on the graphics chip, plus libraries for matrices, networks and communication. **Triton**, which came from research[^10.1145/3315508.3329973] and is developed by OpenAI, makes kernels possible in a language like Python. It handles much of the memory management for you, and also runs on other makers' chips.
+CUDA is NVIDIA's platform: a language for programs on the graphics chip, plus libraries for matrices, networks and communication. **Triton**, which came from research[^10.1145/3315508.3329973] and is developed by OpenAI, makes kernels possible in a language like Python. It handles much of the memory management for you, and also runs on other makers' chips. In the same spirit NVIDIA now offers [CUDA Tile](https://developer.nvidia.com/cuda/tile): you describe work on tiles in Python, and the compiler does the rest.
+
+### Who owns the translators?
+The layer between model and chip has become a prize. Qualcomm [bought Modular](https://www.qualcomm.com/news/releases/2026/07/qualcomm-completes-acquisition-of-modular), the maker of [Mojo](tool:mojo), in July 2026. Soon after, Mojo [became open source](https://www.modular.com/blog/mojo-open-source). Both moves aim at code that runs on chips from many makers.
 
 ### The techniques
 Fusing, loop tiling, unrolling, vectorising, reordering axes, constant folding, reusing buffers, and automatically trying out variants.
@@ -38,7 +41,7 @@ Fusing, loop tiling, unrolling, vectorising, reordering axes, constant folding, 
 - `torch.compile(model)` is often the best first step. Expect a slow first run.
 - **Changing shapes** lead to recompiling. Pad to a few fixed lengths.
 - **Branches in Python** that depend on data break the graph apart.
-- For important kernels such as [attention](topic:efficient-attention-kernels) people still win.
+- For important kernels such as [attention](topic:efficient-attention-kernels) hand-tuned code still wins. [Coding agents](topic:coding-agents) now help to write it.
 # maths
 **What fusing saves.** Calculate $y=\text{relu}(a\cdot b+c)$ for long vectors. Step by step, each operation reads from slow memory and writes back:
 

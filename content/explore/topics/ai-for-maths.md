@@ -3,7 +3,7 @@ In mathematics "nearly right" is the same as "wrong". A single faulty step, and 
 
 For language models, which like to be *plausible*, that's the hardest test of all. And at the same time the most honest. Nobody can talk their way out of it.
 
-A few years ago they failed at primary school problems. In 2024 a system reached the level of a silver medal at the International Mathematical Olympiad, in 2025 gold. Since then mathematicians have been using them as conversation partners: for an idea, a counter-example, a tedious intermediate step.
+A few years ago they failed at primary school problems. In 2024 a system reached the level of a silver medal at the International Mathematical Olympiad, in 2025 gold. Mathematicians use them as conversation partners: for an idea, a counter-example, a tedious intermediate step. And in 2026 models began to settle questions that people had been stuck on for decades.
 
 A second development makes it really interesting. There are languages in which proofs are written so precisely that a *computer* can check every step. If an AI writes its proof in such a language, you no longer have to trust it. The checker says yes or no.
 # how
@@ -39,10 +39,20 @@ It's an ideal case for [reinforcement learning](topic:grpo), because the reward 
 | Area | State |
 |---|---|
 | **School and university tasks** | Largely solved by strong [reasoning models](topic:reasoning-models) |
-| **Olympiad** | Gold level since 2025 |
-| **FrontierMath:** new problems by experts | From 2% at the start in 2024 much further, but not solved[^2411.04872] |
-| **Open problems** | Individual contributions, mostly together with people |
+| **Olympiad** | Gold level since 2025. In 2026 two Chinese companies [reported full marks](https://www.standardmedia.co.ke/business/sci-tech/article/2001553533/ai-catches-up-with-humans-to-score-100pc-at-top-maths-contest), and an open model reached gold too[^2609.10712] |
+| **FrontierMath:** new problems by experts | From 2% at the start in 2024[^2411.04872] to nearly everything in late 2026. In June 2026 [42% of the problems](https://epoch.ai/benchmarks/frontiermath-tier-4-v2) turned out to contain errors and were corrected |
+| **Open problems** | Solved in individual cases, some without human help |
 | **New theories** | Remain human work |
+
+### Open problems
+- **January 2026:** a problem by Paul Erdős is regarded as the first of his that an AI system solved by itself, with a proof in Lean[^2601.07421].
+- **May 2026:** an OpenAI model [disproved](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) an 80-year-old assumption about distances between points. Outside mathematicians checked the proof.
+- **May 2026:** a system by Google DeepMind solved 9 of 353 open Erdős problems by itself[^2605.22763]. So it failed at 344.
+- **December 2026:** OpenAI published [a disproof](https://github.com/openai/math/blob/main/lean/docs/381.md) of a famous conjecture about four-dimensional spheres, with a Lean proof. If experts confirm it, it's the biggest result so far. As of mid-December they are still examining it.
+
+Epoch AI keeps [a list of 50 open problems](https://epoch.ai/frontiermath/open-problems) that a program can check. It counts 8 as solved by AI and 5 by people and AI together, the conjecture from December included, although its own program hasn't checked that one.
+
+A Lean proof shows that the *formal* statement holds. Whether that statement says what people meant still has to be read by a person.
 
 ### Techniques for everyday use
 - For **calculating**, use a program or a [tool](topic:tool-calling), not the model's head.

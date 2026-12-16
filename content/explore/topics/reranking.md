@@ -31,11 +31,11 @@ Arrange: The best at the front or the end of the prompt, not in the middle.
 - **How many candidates?** Start with 50 to 100. More helps only if the right one is often missing.
 - **The threshold** matters as much as the order. It allows the answer "nothing suitable".
 - **Variety (MMR):** don't choose five almost identical passages.
-- **Length:** many rerankers read only 512 words or so. The rest is cut off silently.
+- **Length:** older rerankers read only about 512 tokens and silently cut off the rest. Current ones from [Cohere](https://docs.cohere.com/docs/rerank) and [Voyage](https://docs.voyageai.com/docs/reranker) take 32,000. Check it for yours.
 - **Your own data:** a few thousand examples of question, right and nearly right text improve one noticeably.
 
 ### Tools
-Open: [FlagEmbedding](tool:flagembedding) with the BGE rerankers, [Sentence Transformers](tool:sentence-transformers), [RAGatouille](tool:ragatouille) for ColBERT, and [rerankers](tool:rerankers) as a common interface. As a service: [Cohere](tool:cohere-rerank), [Voyage](tool:voyage) and [Jina](tool:jina-embeddings).
+Open: [FlagEmbedding](tool:flagembedding) with the BGE rerankers, [Sentence Transformers](tool:sentence-transformers), [RAGatouille](tool:ragatouille) for ColBERT, and [rerankers](tool:rerankers) as a common interface. As a service: [Cohere](tool:cohere-rerank), [Voyage](tool:voyage) and [Jina](tool:jina-embeddings). Jina's weights can be downloaded too, but [not for commercial use](https://huggingface.co/jinaai/jina-reranker-v3). Some newer ones also follow an instruction such as "prefer the most recent contract".
 
 ### Limits
 It costs tens to hundreds of milliseconds. And it can only sort what the search found. If the right passage isn't among the hundred, the best reader is no help.
