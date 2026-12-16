@@ -3,11 +3,11 @@ Every few weeks somebody announces the best AI model in the world. Each announce
 
 All of these charts can be honest at once. Each company picks the tests, the rivals and the settings. It's like a sports day at which every school chooses the events.
 
-"The frontier" means the handful of most capable models at a given moment. At the end of 2026 it includes closed models, which you reach only through their makers, and open-weight models, which you can download. They have become alike in many ways: they read a million words or so at once, see pictures, use tools, and let you choose how long they think.
+"The frontier" means the handful of most capable models at a given moment. At the end of 2026 it includes closed models, which you reach only through their makers, and open-weight models, which you can download. They have become alike in many ways: most can read hundreds of thousands of words at once, see pictures, use tools, and let you choose how long they think.
 
 This page ages quickly. What stays useful is knowing how to read the next announcement.
 # how
-### Recent flagships, as of 15 December 2026
+### Recent flagships, as of 16 December 2026
 A list of releases, not a ranking.
 
 | Lab | Model | Released | Access |
@@ -15,27 +15,29 @@ A list of releases, not a ranking.
 | OpenAI | [GPT-6.3 Astra](model:gpt-6.3-astra) | 11 December | Closed |
 | Anthropic | [Claude Fable 5.2](model:claude-fable-5.2) | 9 November | Closed |
 | Google DeepMind | [Gemini 4 Carbon](model:gemini-4-carbon) | 10 November | Closed |
-| xAI | Grok 4.7 | 21 September | Closed |
+| SpaceXSI, formerly xAI | Grok 4.7 | 21 September | Closed |
 | Amazon | [Ergo](model:amazon-ergo) | 1 December | Open weights, restricted |
 | Meta | [Muse Spark Open](model:muse-spark-open) | 15 October | Open weights, restricted |
 | Mistral | [Mistral Large 4](model:mistral-large-4) | 6 October | Open weights, restricted |
-| Moonshot | [Kimi K3](model:kimi-k3), later K3.1 Pro | 16 July | Open weights, own licence[^2607.24653] |
-| DeepSeek | [V4.1-Flash](model:deepseek-v4.1-flash) | 9 September | Open weights, MIT[^2609.19969] |
+| Moonshot | Kimi K3.1 Pro, after [K3](model:kimi-k3)[^2607.24653] | 24 October | Open weights, own licence |
+| MiniMax | M4 | 3 December | API; weights promised, held back for safety checks |
+| Z.ai | GLM-5.4 | 23 November | API; GLM-5.3 has open weights |
+| DeepSeek | [V4.1-Flash](model:deepseek-v4.1-flash)[^2609.19969], version 1214 | 14 December, first version 10 September | Open weights, MIT |
 
 ### What they have in common
 - **[Mixture of experts](topic:mixture-of-experts)**, wherever the design is published.
 - **Long context**, up to about a million tokens.
 - **Adjustable thinking**, from instant to several minutes.
 - **[Tools](topic:tool-calling)** and long independent work as [agents](topic:agents).
-- **Images as input**, and increasingly sound and video.
+- **Images as input** in most of them, and increasingly sound and video.
 - **[Cheaper memory](topic:cache-engineering)** through hybrid or sparse attention.
-- **Levels of access.** The same model may exist in a restricted version for vetted cyber or biology experts.
+- **Levels of access.** The same model may exist in a version for vetted cyber or biology experts only. Claude Fable and Mythos are one model with different safeguards, and MiniMax limits M4's codebreaking skills to vetted researchers.
 
 ### Reading a launch chart
 | Ask | Because |
 |---|---|
 | Which *version* of the test? | Two versions with the same name aren't comparable |
-| Which thinking setting? | Maximum effort may cost twenty times as much |
+| Which thinking setting? | Maximum effort can cost many times as much as low |
 | Which harness and tools? | The program around the model can decide the result |
 | How many attempts? | "Best of 32" isn't what you will get |
 | Who ran it? | Independent beats self-reported |
