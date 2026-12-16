@@ -25,6 +25,12 @@ There is a hidden cost as well. Many models chop text into pieces that were chos
 
 **NLLB** translates between about 200 languages and showed how much careful data matters for the rare ones[^2207.04672]. **BLOOM** was planned for 46 languages from the beginning[^2211.05100].
 
+### How far it reaches today
+- **Translation:** Meta's *Omnilingual MT* (2026) covers more than 1,600 languages. Its models with 1 to 8 billion parameters match or beat a general model with 70 billion[^2603.16309].
+- **Reading:** mmBERT learned from over 1,800 languages and added most of them only in the last phase of training[^2509.06888].
+- **Writing** is the hard part. The same translation study found that general models often *understand* a rare language but can't write it faithfully.
+- **Open models** made for many languages include [Aya](model:aya-expanse-32b), [Apertus](model:apertus-v1.5-70b) and [Prelude 9B](model:openeurollm-prelude-9b).
+
 ### The cost of a sentence
 ```bars
 title: Typical tokens for the same sentence, relative to English (older tokenizers)
@@ -34,7 +40,7 @@ Hindi: 4
 Burmese: 10
 ```
 
-Recent tokenizers have narrowed this gap a lot. The exact numbers depend on the model, so measure yours. It matters three times over: in price, in speed and in how much fits into the [context](topic:context-engineering).
+A study of 2023 found differences of up to 15 times for the same text[^2305.15425]. Recent tokenizers have narrowed this gap a lot. The exact numbers depend on the model, so measure yours. It matters three times over: in price, in speed and in how much fits into the [context](topic:context-engineering).
 
 ### Testing honestly
 1. Don't rely on tests translated from English. They ask about English-speaking life, in stiff sentences.

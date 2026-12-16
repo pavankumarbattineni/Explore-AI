@@ -1,7 +1,7 @@
 # plain
 A chatbot waits until you open it. A **personal agent** is always there. You write to it in your messaging app like a friend: "Remind me when the train is late", and it watches. In the morning it sends you what matters today. It knows your calendar, your lists and the way you like to write.
 
-In early 2026 this suddenly became a movement, when free projects appeared that anyone could run on their own computer. Hundreds of thousands tried them.
+In early 2026 this suddenly became a movement, when free projects took off that anyone could run on their own computer. By the autumn the large providers had their own.
 
 The attraction is easy to understand: at last an assistant that *does* something, not only talks.
 
@@ -22,8 +22,11 @@ Note: It writes down what it should know next time.
 |---|---|---|
 | **Open, on your own computer** | [OpenClaw](tool:openclaw), [Hermes Agent](tool:hermes-agent) | At home or on a rented server |
 | **Small and easy to understand** | [nanobot](tool:nanobot), [NanoClaw](tool:nanoclaw) | Likewise, less code to check |
-| **In large chat apps** | [ChatGPT](tool:chatgpt), [Gemini](tool:gemini-app), [Claude](tool:claude-app), [Copilot](tool:microsoft-copilot), [Meta AI](tool:meta-ai) | With the provider |
+| **From the large providers** | [ChatGPT](tool:chatgpt) (dots), [Claude](tool:claude-app) (Duet), [Gemini](tool:gemini-app) (Gemini agent), [Grok](tool:grok) (Grok Bot), [Meta AI](tool:meta-ai) (Muse), [Copilot](tool:microsoft-copilot) (Autopilot, preview). [Compare them](/explore/assistants) | On a computer in the provider's cloud |
 | **For finished jobs** | [Manus](tool:manus), [Genspark](tool:genspark) | With the provider |
+
+### What happened in 2026
+[OpenClaw](tool:openclaw) began as one developer's weekend project and spread within weeks. Its founder joined OpenAI. Since July the project belongs to a [non-profit foundation](https://openclaw.ai/blog/introducing-openclaw-foundation) and stays free under the MIT licence. In the autumn the providers followed. OpenAI's dots have been [available worldwide](https://openai.com/index/introducing-dots/) on paid plans since 14 December, and Claude Duet opened to paying users on 10 December, though not in the EEA, the UK or Switzerland.
 
 ### What's new compared with a chatbot
 - **Always on:** it gets in touch of its own accord.
@@ -35,7 +38,7 @@ Note: It writes down what it should know next time.
 Sorting and summarising mail, preparing appointments, reminding, researching, tidying files, controlling the home, small programming tasks at night. Anything that's a nuisance, can be undone and doesn't matter much if it goes wrong once.
 
 ### The real risks
-All the [dangerous three](topic:agent-security) come together: private data, strangers' messages, and the power to act. Added to this are extensions from strangers. Researchers found skills with malicious code in public collections, and many installations open to the internet.
+All the [dangerous three](topic:agent-security) come together: private data, strangers' messages, and the power to act. Added to this are extensions from strangers. Early in 2026 researchers found hundreds of skills with malicious code in OpenClaw's public collection. It now scans what is uploaded, yet five more [slipped through](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/) by May. Many installations were open to the internet.
 
 ### If you want to try one
 1. A separate computer, a virtual machine or a container. Not your work laptop.

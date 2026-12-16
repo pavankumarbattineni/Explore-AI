@@ -18,6 +18,7 @@ Later versions could see, hear and speak, and learned to think things over befor
 | [GPT-4o](model:gpt-4o) | 2024 | Text, sound and pictures in one network |
 | [o1](model:o1) | 2024 | Trained to [reason at length](topic:reasoning-models) |
 | [GPT-5](model:gpt-5) | 2025 | Quick and careful thinking in one system |
+| [GPT-6 Astra](model:gpt-6-astra) | Sep 2026 | Long work on a computer and in a browser; powers agents that [stay on](topic:personal-agents) |
 | [GPT-6.3 Astra](model:gpt-6.3-astra) | Dec 2026 | Perceives movement and sound directly |
 
 ### The ideas, in order
@@ -32,7 +33,7 @@ Later versions could see, hear and speak, and learned to think things over befor
 Google's PaLM[^2204.02311] and DeepMind's Gopher[^2112.11446] followed the same road at the same time, and Anthropic's Claude and Google's Gemini became equal rivals. Nearly every [open-weight model](topic:open-weight-movement) uses the decoder-only design as well.
 
 ### What isn't known
-OpenAI described GPT-1 to GPT-3 in detail. Since GPT-4 it publishes neither sizes nor training data. The numbers that circulate are estimates. OpenAI did release weights again in 2025 with [gpt-oss](model:gpt-oss).
+OpenAI described GPT-1 to GPT-3 in detail. Since GPT-4 it publishes neither sizes nor training data. The numbers that circulate are estimates. OpenAI did release the weights of a language model again in 2025, for the first time since GPT-2, with [gpt-oss](model:gpt-oss).
 # maths
 **The objective**, unchanged since 2018:
 
@@ -59,7 +60,7 @@ GPT-3 (2020): 175
 
 That is a factor of about 1,500 in two years. Later progress came as much from more data per parameter, [mixture of experts](topic:mixture-of-experts) and better training after the reading phase as from sheer size.
 
-**Was GPT-3 the right size?** It read about 300 billion tokens, $1.7$ per parameter. The [Chinchilla](model:chinchilla) study of 2022 recommended about 20. By that measure a model roughly a seventh of its size, with more text, would have been better for the same computing.
+**Was GPT-3 the right size?** It read about 300 billion tokens, $1.7$ per parameter. The [Chinchilla](model:chinchilla) study of 2022 recommended about 20. Computing grows with parameters times tokens. So the same budget would have paid for a model of about 50 billion parameters, less than a third of the size, reading about a trillion tokens: $175\cdot0.3\approx51\cdot1.03$. By that measure it would have been the better one.
 # wrong
 > ChatGPT was a completely new kind of model.
 

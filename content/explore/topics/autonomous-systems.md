@@ -33,7 +33,7 @@ Switch: Anyone responsible can stop it immediately.
 Fresh start with a handover note when the window is full. One agent for work and one for checking. Resuming after a crash with a [durable runtime](topic:agent-runtimes). Heartbeats that show it's still alive. And schedules: wake up, look, act or go back to sleep.
 
 ### How long can they manage?
-METR measures how long a person would need for tasks that an agent solves half of the time. For years this length doubled about every seven months[^2503.14499]. Harder and more recent collections, such as *Agents' Last Exam*, test whole professional jobs[^2606.05405].
+METR measures how long a person would need for tasks that an agent solves half of the time. For years this length doubled about every seven months[^2503.14499]. By METR's [update of November 2026](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) it is less than four, and the best public models stand at about 40 hours, with a range from 13 to over 2,000. Harder and more recent collections, such as *Agents' Last Exam*, test whole professional jobs[^2606.05405].
 
 **Read it properly:** "50% at 8 hours" doesn't mean you can leave an agent alone for 8 hours. It means it fails at *half* of such tasks. For 99% reliability the length is far shorter.
 

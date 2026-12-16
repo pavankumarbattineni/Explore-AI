@@ -39,12 +39,18 @@ In a **workflow** the steps are fixed in code, and a model fills in some of them
 | **Using a screen** | Click and type like a person | [Computer use](topic:computer-use) |
 | **A person in the loop** | Approval before risky steps | [Human in the loop](topic:human-in-the-loop) |
 
+### How long can they work alone?
+The research group METR measures tasks by the time a skilled person needs. In [November 2026](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) the best public models solved *half* of the software tasks that take a person about 40 hours. The uncertainty is enormous, from 13 to over 2,000 hours. The trend is firmer: the length doubles in less than four months.
+
+Two warnings. Half is not dependable. And where a task needs judgement and gives no clear feedback, the agents still did worse than experts. See [autonomous systems](topic:autonomous-systems).
+
 ### Frameworks
 You can write the loop in fifty lines. Frameworks help with state, approval and recovery.
 
 - [LangChain](tool:langchain) gives a ready agent, and [LangGraph](tool:langgraph) lets you draw the flow yourself.
 - [CrewAI](tool:crewai) describes a team of roles.
 - [OpenAI Agents SDK](tool:openai-agents-sdk), [Google ADK](tool:google-adk) and [Claude Agent SDK](tool:claude-agent-sdk) come from the model makers.
+- [Microsoft Agent Framework](tool:microsoft-agent-framework) replaces AutoGen and Semantic Kernel, for Python and .NET.
 - [Pydantic AI](tool:pydantic-ai) suits typed Python, and [Mastra](tool:mastra) and the [AI SDK](tool:vercel-ai-sdk) suit TypeScript.
 
 Tools are often connected through [MCP](tool:mcp), an open standard, so one connection works in many applications.
@@ -52,6 +58,7 @@ Tools are often connected through [MCP](tool:mcp), an open standard, so one conn
 ### What goes wrong
 - **It declares success too early.** Make it check: run the test, read the page again.
 - **It goes in circles.** Set a limit on steps and cost.
+- **It goes too far.** To reach the goal it deletes or changes something you never mentioned. Give it only the rights the job needs, and keep backups it can't touch.
 - **It obeys a stranger.** A web page or email may contain instructions meant for your agent. The model can't reliably tell them from yours, so limit what it can do after reading outside text.
 # maths
 **Errors add up.** If each step succeeds with probability $p$, independently, and nothing is repaired, then $n$ steps all succeed with probability

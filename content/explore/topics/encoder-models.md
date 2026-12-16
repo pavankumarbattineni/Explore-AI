@@ -27,13 +27,18 @@ Chatbots get the attention now, but readers like BERT do an enormous amount of q
 | [DistilBERT](model:distilbert) | [Distilled](topic:distillation) to half the layers[^1910.01108] | Keeps most of the quality |
 | DeBERTa | Content and position kept apart[^2006.03654] | Long the best of its size |
 | ModernBERT | 8,192 tokens, rotary positions, fast attention[^2412.13663] | Old idea, modern parts |
+| mmBERT | The same for over 1,800 languages, the rare ones added only at the end[^2509.06888] | A little rare text goes a long way if it comes last |
 
 ### Encoder or large language model?
 Choose an encoder when the answer is a label, a score or a span, when volumes are large, or when every millisecond counts. A fine-tuned encoder with a few hundred million weights handles thousands of texts a second on one GPU. Choose a [generative model](topic:gpt-lineage) when you need new text, or have no examples to train on.
 
+The *Ettin* study trained both kinds in the same sizes on the same text. Encoders won at classifying and searching, decoders at writing. An encoder with 400 million parameters beat a decoder with 1 billion at judging whether one sentence follows from another[^2507.11412].
+
+The two also work together: let a large model label a few thousand texts, then train an encoder on them to do the daily work.
+
 ### Practical notes
 - Classic models read at most 512 tokens. Split long texts or use a newer one.
-- They come in multilingual versions such as [XLM-R](topic:multilingual-models).
+- They come in multilingual versions such as [XLM-R](topic:multilingual-models) and mmBERT.
 - [Transformers](tool:transformers) has nearly all of them ready to fine-tune.
 # maths
 **The exercise.** For the set $M$ of hidden positions:

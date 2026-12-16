@@ -31,7 +31,7 @@ All of these methods rest on the **distributional hypothesis**: you know a word 
 Average the vectors of a text for a quick [classifier](topic:classical-nlp). Find synonyms by cosine similarity. Start a small network with them if you have little data. The same trick works for anything that comes in sequences: songs in playlists, products in baskets (item2vec), places in journeys, nodes in a graph (node2vec).
 
 ### What they absorb
-The vectors repeat the text's habits, including its prejudices. Early studies found "doctor" closer to "man" and "nurse" closer to "woman". Subtracting the direction hides some of it and doesn't remove it. See [bias](topic:bias-fairness).
+The vectors repeat the text's habits, including its prejudices. A well-known study of vectors made from news articles completed "man is to computer programmer as woman is to" with "homemaker"[^1607.06520]. Subtracting the direction hides some of it and doesn't remove it. See [bias](topic:bias-fairness).
 
 ### Their successors
 [Contextual embeddings](topic:contextual-embeddings) gave each *occurrence* its own vector. [Embedding models](topic:embedding-models) do it for whole sentences and documents. [Gensim](tool:gensim) still trains the classic kind in minutes.
@@ -56,7 +56,7 @@ $$
 u_o^\top v_c=\log\frac{P(o,c)}{P(o)\,P(c)}-\log K
 $$
 
-The first term is the *pointwise mutual information*: how much more often two words meet than chance would have it. So the clever network and the old counting table are two roads to the same place.
+The first term is the *pointwise mutual information*: how much more often two words meet than chance would have it. Levy and Goldberg [showed this in 2014](https://papers.nips.cc/paper/5477-neural-word-embedding-as-implicit-matrix-factorization). So the clever network and the old counting table are two roads to the same place.
 
 **Why analogies work at all.** If "king" meets a word $w$ as often compared with "queen" as "man" does compared with "woman", then the differences of logarithms are equal:
 

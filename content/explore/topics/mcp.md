@@ -22,7 +22,7 @@ Source: The actual system behind it.
 | **Resources** | The application | The content of a file |
 | **Prompts** | The person | "/weekly-report" |
 
-With extensions, a server can also ask the user something, hand back an interactive surface ([MCP Apps](tool:mcp-apps)) or carry out longer tasks in the background.
+A server can also ask the user something in the middle of a job. With **extensions** it can hand back an interactive surface ([MCP Apps](tool:mcp-apps)) or carry out longer tasks in the background.
 
 ### Two ways to run it
 | | Locally | Remotely |
@@ -34,6 +34,13 @@ With extensions, a server can also ask the user something, hand back an interact
 
 ### What changed in 2026
 The revision of 28 July 2026 made the protocol **stateless**. Formerly client and server agreed on a session first. Now each request stands alone, and a server describes itself when asked. That makes it much easier to run on many machines at once.
+
+- **Questions without a held line.** If a server needs something from you, it answers "I still need this", and the client sends the request again with the reply.
+- **Lists can be kept.** A server says how long its list of tools stays valid.
+- **On the way out:** *sampling*, where a server borrowed the client's model, *roots* and *logging*. They still work, but new servers shouldn't use them.
+
+### What comes next
+From now on there are two versions a year. The next is planned for [30 March 2027](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/). The [plan](https://blog.modelcontextprotocol.io/posts/mcp-roadmap/) names servers that report events by themselves, identities for agents that work without a person present, and servers that show their tools bit by bit. Moving files is [being tried out](https://blog.modelcontextprotocol.io/posts/exploring-file-uploads-and-downloads-in-mcp/).
 
 ### Building a good server
 - Think in tasks, not in interface endpoints: "free appointment", not fifteen calls.

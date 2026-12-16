@@ -31,6 +31,7 @@ The techniques it used to avoid forgetting are still around:
 ### The family tree
 | Year | Step |
 |---|---|
+| 2015 | Dai and Le first train an LSTM on unlabelled text, then fine-tune it as a classifier[^1511.01432] |
 | 2017 | CoVe borrows vectors from a translation model |
 | 2018, early | ELMo and ULMFiT |
 | 2018, June | [GPT-1](model:gpt-1): the same plan with a [Transformer](topic:transformer) |
@@ -67,4 +68,4 @@ With a rate of $0.01$ at the top, a layer three levels down learns with $0.01/2.
 # wrong
 > BERT invented pretraining for language.
 
-It made it popular and took it furthest. ULMFiT, ELMo and GPT-1 had all shown within the same year that reading first and specialising later works.
+It made it popular and took it furthest. The idea was tried in 2015, and ULMFiT, ELMo and GPT-1 had all shown earlier in the same year that reading first and specialising later works.

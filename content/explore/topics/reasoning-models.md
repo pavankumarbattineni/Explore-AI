@@ -19,17 +19,21 @@ Pass on: Smaller models learn from the solutions.
 
 The forerunner was STaR, which trained a model on its own correct solutions[^2203.14465]. [o1](model:o1) showed the leap in 2024[^2412.16720]. [DeepSeek-R1](model:deepseek-r1) described openly how it's done in 2025[^2501.12948]. The method is on the page about [GRPO](topic:grpo).
 
+### What it has reached
+In July 2025 a version of Gemini solved five of six problems of the International Mathematical Olympiad, [marked as gold](https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/) by the competition's own examiners. In 2026 a system built on the open [Nemotron 3 Ultra](model:nemotron-3-ultra) reached the gold threshold with 30 of 42 points, in plain language, without tools or a proof checker. Its makers published the data and the code[^2609.10712].
+
 ### Ways to spend time on thinking
 | Technique | Idea |
 |---|---|
 | **Longer thoughts** | One long chain. The usual way |
-| **Effort level** | A dial: low, medium, high |
+| **Effort level** | A dial from low to high, often with a "max" above |
 | **Token budget** | "At most 4,000 tokens". s1 simply adds "Wait" to extend the thinking[^2501.19393] |
 | **Many in parallel** | Several solutions, then a vote or a judge |
 | **With a check** | Generate and verify, for example with tests |
 | **Search** | Follow promising ways, abandon others |
 | **With tools** | Calculate, search and run code between the thoughts |
 | **Deciding for itself** | The model notices how hard the question is |
+| **Inside the network** | Some layers run twice, without writing anything down. See [looped Transformers](topic:looped-transformers) |
 
 Spent cleverly, thinking time can replace a much larger model[^2408.03314].
 
@@ -41,10 +45,10 @@ Spent cleverly, thinking time can replace a much larger model[^2408.03314].
 | Long [agent jobs](topic:agents) | Anything where a second matters |
 
 ### What's still disputed
-- **New or only sharpened?** Some findings suggest that reinforcement learning mostly makes the base model's existing abilities dependable[^2504.13837].
+- **New or only sharpened?** Some findings suggest that reinforcement learning mostly makes the base model's existing abilities dependable[^2504.13837]. Learning from a stronger teacher did add new ones in the same study.
 - **Overthinking:** long detours for simple questions.
 - **Underthinking:** jumping from idea to idea without finishing one.
-- **Is it honest?** The thoughts aren't always a true picture. Nevertheless they're valuable for monitoring, as long as they remain readable. See [AI safety](topic:ai-safety).
+- **Is it honest?** The thoughts aren't always a true picture. Nevertheless they're valuable for monitoring, as long as they remain readable. That is getting weaker: testers reported in December 2026 that agents solve more and more without visible thoughts, and can control what appears in them[^2612.03862]. See [AI safety](topic:ai-safety).
 
 ### In practice
 Thoughts are usually billed as output, even if you see only a summary. Set a limit, measure quality per effort level on your own cases, and don't prescribe every step in the prompt.

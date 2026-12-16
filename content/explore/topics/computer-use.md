@@ -36,10 +36,13 @@ Continue: Until the goal is visible on the screen.
 |---|---|
 | **Browser agents** | [Browser Use](tool:browser-use), [Stagehand](tool:stagehand), [Skyvern](tool:skyvern), [Playwright MCP](tool:playwright-mcp), [Chrome DevTools MCP](tool:chrome-devtools-mcp) |
 | **Browsers in the cloud** | [Browserbase](tool:browserbase), [Steel](tool:steel-browser), [Lightpanda](tool:lightpanda) |
+| **In the assistants** | [ChatGPT](tool:chatgpt), [Claude](tool:claude-app), [Gemini](tool:gemini-app), [Copilot](tool:microsoft-copilot). [Compare them](/explore/assistants) |
 | **Desktop** | [Agent S](tool:agent-s), [Cua](tool:cua), [Open Interpreter](tool:open-interpreter) |
 
 ### How good are they?
-WebArena tests tasks in copied websites[^2307.13854], OSWorld in real operating systems[^2404.07972]. When OSWorld appeared, people solved about 72%, the best model 12%. Since [Claude 3.5 Sonnet](model:claude-3.5-sonnet), the first large model with public computer use in October 2024, the gap has narrowed a great deal. Long jobs across several programs remain difficult.
+WebArena tests tasks in copied websites[^2307.13854], OSWorld in real operating systems[^2404.07972]. When OSWorld appeared, people solved about 72%, the best model 12%. In October 2024 [Claude 3.5 Sonnet](model:claude-3.5-sonnet) became the first large model with public computer use. In 2026 the best agents passed the human score on this test.
+
+So there is a harder one. **OSWorld 2.0** (June 2026) has 108 jobs that take a skilled person about 1.6 hours each and lead through several programs[^2606.29537]. The [best entry on its board](https://snorkel.ai/leaderboard/os-world-2-0/), Claude Opus 5, finishes 44% of them completely. Makers often quote the score for *partly* finished jobs, which is 78% for the same run. Ask which one you're being shown.
 
 ### Safety
 - Run it in **its own** browser profile or virtual machine, without your saved passwords.
@@ -70,4 +73,4 @@ For $\sigma=6$: a button of $80\times30$ is hit with $98.8\%$, a small cross of 
 # wrong
 > It can do everything I can do on a computer.
 
-It can operate everything, but not everything reliably. Short, clear jobs go well. Long ones across several programs often still fail, frequently because of one unexpected window.
+It can operate everything, but not everything reliably. Short, clear jobs go well. Of the long ones across several programs, more than half still aren't finished completely.

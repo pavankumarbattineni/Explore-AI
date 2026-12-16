@@ -5,7 +5,7 @@ Most AI models are like that, including most of the ones called "open". You rece
 
 A few groups publish everything: the text, the programs, the settings, the diary of the training, and copies saved along the way. With these, anyone can ask when exactly a skill appeared, or whether an answer was understood or memorised.
 
-They are seldom the strongest models. They are the ones from which everybody learns how models work.
+They are seldom the strongest models, though the gap has narrowed. They are the ones from which everybody learns how models work.
 # how
 ### The projects
 | Project | By | Special |
@@ -14,7 +14,11 @@ They are seldom the strongest models. They are the ones from which everybody lea
 | [BLOOM](model:bloom) | BigScience | 176 billion parameters, 46 human languages, over a thousand volunteers[^2211.05100] |
 | [OLMo](model:olmo) | Ai2 | Data, code, logs and stages[^2402.00838] |
 | [OLMo 3](model:olmo-3) | Ai2 | The same for a *reasoning* model, 7 and 32 billion[^2512.13961] |
-| SmolLM, Apertus | Hugging Face; Swiss universities | Small models; careful data rights and many languages |
+| [Olmicro](model:olmicro-2.7b) | Ai2 | November 2026: five small models, 275 million to 2.7 billion, with [checkpoints to study on modest hardware](https://allenai.org/blog/olmicro) |
+| [Apertus 1.5](model:apertus-v1.5-70b) | Swiss universities | 8 and 70 billion; respects opt-outs, over 1,000 languages in training |
+| [Prelude 9B](model:openeurollm-prelude-9b) | OpenEuroLLM | December 2026: first model of a European consortium of 20 partners |
+| [Instella-MoE](model:instella-moe-16b) | AMD | A [mixture of experts](topic:mixture-of-experts) with every training stage published[^2609.00791] |
+| [SmolLM3](model:smollm3-3b) | Hugging Face | 3 billion parameters, with the recipe |
 | DCLM, FineWeb | Many groups; Hugging Face | Open [training text](topic:training-data) and the way it was filtered |
 
 ### The parts of openness
@@ -35,6 +39,7 @@ The **Open Source AI Definition** (2024) asks for weights, code and enough infor
 - **When skills appear**, by testing the saved stages one by one.
 - **What a single document changes**, by training with and without it.
 - **Bias at its source**, not only in the answers.
+- **How a skill grows.** FM-Pochi-32B, built on OLMo 3.1, reached the points of a bronze medal on the 2026 mathematics olympiad, marked by a human expert. Its weights were public before the exam, so it can't have seen the problems. All its stages are open too[^2612.17241].
 
 ### Why it is rare
 Text is often protected by copyright, the files are huge, competitors are watching, and careful documentation is hard work. Publishing the data also invites lawsuits. See [copyright](topic:copyright-consent).

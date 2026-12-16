@@ -23,8 +23,9 @@ T5's paper is worth reading for its method alone. It changed one thing at a time
 
 ### Where the design lives on
 - **Speech:** [Whisper](model:whisper) reads sound and writes text. See [speech to text](topic:speech-to-text).
-- **Translation:** NLLB covers about 200 languages.
-- **Image generation:** the encoder of T5 reads your prompt for several [picture models](topic:image-generation).
+- **Translation:** NLLB covers about 200 languages. Its 2026 successor reads more than 1,600[^2603.16309].
+- **Adapted chat models:** T5Gemma 2 turns the decoder-only Gemma 3 into an encoder-decoder that also reads pictures. It was trained on texts of 16,000 tokens and still improves up to 128,000, which its makers put down to the separate reading half[^2512.14856].
+- **Image generation:** the encoder of T5 reads your prompt for several [picture models](topic:image-generation). Newer ones often use a chat model for this.
 - **Document reading:** picture in, text or tables out.
 - **Long inputs:** recent work returns to a separate reading part, because reading can then use fewer resources than writing. [DeepSeek-V4.1-Flash](model:deepseek-v4.1-flash) is one example.
 

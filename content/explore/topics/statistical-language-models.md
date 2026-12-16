@@ -26,12 +26,13 @@ Kneser-Ney's insight: "Francisco" is frequent, but follows almost only "San". In
 **Perplexity** says how many equally likely options the model is hesitating between, on average. Lower is better. It is only comparable between models with the same vocabulary and the same test text.
 
 ### From counting to learning
+- **1913.** Andrei Markov counted by hand which letters follow which in 20,000 letters of Pushkin's *Eugene Onegin*. The chains are named after him.
 - **1948.** Claude Shannon described text as a chain of probabilities and generated English-looking sentences from letter and word statistics[^10.1002/j.1538-7305.1948.tb01338.x].
 - **1980s to 2000s.** N-grams powered speech recognition, spelling correction and translation.
 - **2003.** A neural model learned a vector for each word together with the prediction[^bengio2003-nplm]. Similar words could now share evidence: having seen "the cat sat", it finds "the dog sat" plausible. See [NPLM](model:nplm).
 
 ### Still in use
-Small n-gram models live on in keyboards, in speech systems as a helper, and in data cleaning, where a page with strangely high perplexity is probably rubbish. Some [inference engines](topic:speculative-decoding) use them to guess ahead for free.
+Small n-gram models live on in keyboards, in speech systems as a helper, and in data cleaning, where a page with strangely high perplexity is probably rubbish. Counting has also grown up: the *infini-gram* engine looks up sequences of any length in 5 trillion tokens within milliseconds[^2401.17377]. That makes it possible to check whether a model's sentence stood word for word in its [training text](topic:fully-open-models). Some [inference engines](topic:speculative-decoding) use them to guess ahead for free.
 # maths
 **The chain rule of probability** is exact:
 

@@ -21,15 +21,15 @@ Present: A change with an explanation, for review.
 | Form | Examples | Good for |
 |---|---|---|
 | **Completing** | [GitHub Copilot](tool:github-copilot), [Tabnine](tool:tabnine) | While typing |
-| **In the editor** | [Grok Build](tool:cursor) (called Cursor until November 2026), [Cline](tool:cline), [Windsurf](tool:windsurf), [Continue](tool:continue) | Working together |
-| **In the terminal** | [Claude Code](tool:claude-code), [Codex](tool:codex), [OpenCode](tool:opencode), [Gemini CLI](tool:gemini-cli), [Aider](tool:aider) | Larger jobs, automation |
+| **In the editor** | [Grok Build](tool:cursor) (called Cursor until November 2026), [Cline](tool:cline), [Devin Desktop](tool:windsurf) (formerly Windsurf), [Antigravity](tool:antigravity), [Continue](tool:continue) | Working together |
+| **In the terminal** | [Claude Code](tool:claude-code), [Codex](tool:codex), [OpenCode](tool:opencode), [Gemini CLI](tool:gemini-cli) (for companies; private users get Antigravity CLI), [Aider](tool:aider) | Larger jobs, automation |
 | **In the cloud** | [Devin](tool:devin), [OpenHands](tool:openhands), and others | Several at once, returns a change |
 | **App from a description** | [Lovable](tool:lovable), [Bolt](tool:bolt), [v0](tool:v0), [Replit](tool:replit) | Prototypes |
 | **Reviewing** | [CodeRabbit](tool:coderabbit), [Greptile](tool:greptile) | A second pair of eyes |
 
 ### What makes them good
 - **Quick tests.** The most important investment of all.
-- **A file with the rules:** `AGENTS.md` with commands, conventions and no-go areas. Short.
+- **A file with the rules:** [AGENTS.md](https://agents.md/) with commands, conventions and no-go areas. Short. Most agents read it.
 - **Small, clear jobs** with a sign of success.
 - **A protected area:** a separate [branch and sandbox](topic:agent-sandboxes).
 - **Searching like a programmer:** text search and reading often beat vector search.
@@ -38,10 +38,20 @@ Present: A change with an explanation, for review.
 Surfaces designed for agents, with suitable search and edit commands, improved results markedly[^2405.15793]. [OpenHands](tool:openhands) is a widely used open platform[^2407.16741]. For bigger undertakings, write the specification first: [spec-driven development](topic:spec-driven-development).
 
 ### What benchmarks show and what they don't
-SWE-bench uses real bug reports from Python projects[^2310.06770]. In 2023 the best systems solved about 2%, today strong ones solve most of them. But these are narrow repairs with existing tests, partly known from training. They say little about design, maintainability or unclear orders.
+SWE-bench uses real bug reports from Python projects[^2310.06770]. In 2023 the best systems solved about 2%. By the end of 2025 it was about 80% of a checked selection, and then the measure itself broke.
+
+- **The answers leaked.** In February 2026 OpenAI [stopped reporting it](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/). All the leading models it tested could repeat some of the solutions from memory, and many tests rejected correct work.
+- **The successor needed repair too.** Of the 731 tasks in *SWE-Bench Pro*, 480 had to be repaired or removed. On the cleaned version the best agents solve up to 99%[^2610.24206].
+- **New tasks are written from scratch,** so nobody can have seen them, as in DeepSWE[^2607.07946].
+- **Passing isn't merging.** When maintainers looked at changes that had passed the tests, they would have turned down [roughly half](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/).
+
+So compare agents on your own project, with jobs you know.
+
+### Do they save time?
+Less certain than it feels. In a controlled trial in early 2025, experienced developers took 19% *longer* with AI, and believed they had been faster. A repeat with later tools [pointed the other way](https://metr.org/blog/2026-02-24-uplift-update/), to about 18% less time, but with a wide margin. Many developers no longer wanted to do tasks without AI, which spoiled the comparison.
 
 ### Dangers
-Tests passed for the wrong reason. Unnecessary code. Security holes. Invented packages whose name an attacker has registered. Secrets in the log. And *you* understanding your own project a little less every week.
+Tests passed for the wrong reason. Unnecessary code. Security holes: in [Veracode's tests](https://www.veracode.com/press-release/veracode-finds-first-meaningful-gain-in-ai-code-security-since-2025-as-average-pass-rate-hits-62) of October 2026, 38% of the generated pieces of code had one. Invented packages whose name an attacker has registered. Secrets in the log. And *you* understanding your own project a little less every week.
 # maths
 **What do passed tests prove?** A change is right with probability $0.6$. The tests let through every right one and also $15\%$ of the wrong ones. After "green":
 

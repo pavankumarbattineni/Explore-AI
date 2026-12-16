@@ -1,5 +1,5 @@
 # plain
-AI did not begin with [ChatGPT](tool:chatgpt). The first mathematical model of a neuron is from 1943, and the name "artificial intelligence" comes from the proposal for a summer workshop held in 1956.
+AI did not begin with [ChatGPT](tool:chatgpt). The first mathematical model of a neuron is from 1943. In 1950 Alan Turing asked whether a machine could pass for a person in a written conversation. And the name "artificial intelligence" comes from the proposal for a summer workshop held in 1956.
 
 The story has a rhythm. Someone shows a striking result. Money and promises pour in. The results stop short of the promises, and the money leaves. Researchers call these cold periods **winters**. There were two, in the 1970s and around 1990.
 
@@ -33,6 +33,7 @@ From 2023 on, models learned to [call tools](topic:tool-calling), to search and 
 | Year | What changed |
 |---|---|
 | 1943, 1958 | Artificial neuron, perceptron |
+| 1950 | Turing proposes the [imitation game](https://doi.org/10.1093/mind/LIX.236.433), later called the Turing test |
 | 1956 | The field gets its name at Dartmouth |
 | 1974, 1987 | Two "winters": promises not kept, money withdrawn |
 | 1986 | [Backpropagation](topic:backpropagation) becomes widely known |
@@ -42,7 +43,8 @@ From 2023 on, models learned to [call tools](topic:tool-calling), to search and 
 | 2020 | GPT-3 and [scaling laws](topic:scaling-laws) |
 | 2022 | ChatGPT, and [pictures from text](topic:image-generation) for everyone |
 | 2024 | [Reasoning models](topic:reasoning-models), two Nobel Prizes for work on AI |
-| since 2025 | Agents that work for hours, strong [open models](topic:open-weight-movement) |
+| 2025 | Language models solve olympiad problems at [gold medal level](https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/), agents work for hours, [open models](topic:open-weight-movement) become strong |
+| 2026 | Assistants that [stay on](topic:personal-agents) and work in the background |
 
 ### The long lesson
 Rich Sutton called it the *bitter lesson*: methods that make use of growing computation have, in the long run, beaten methods that build in human knowledge[^sutton2019-bitter-lesson]. Many disagree about how far it reaches. Few disagree that it describes the last decade.

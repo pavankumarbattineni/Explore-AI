@@ -21,7 +21,19 @@ There is no fixed limit. Today "small" usually means 0.5 to 15 billion parameter
 | **[Task tuning](topic:lora)** | A few thousand examples of the real job |
 
 ### Families to know
-[Gemma](model:gemma-4) from Google, from phones up to workstations[^2607.02770]. **Phi** from Microsoft[^2404.14219]. The small [Qwen](model:qwen4-35b) models. Small versions of Llama, Mistral, OLMo and SmolLM.
+As of December 2026:
+
+| Family | Sizes | Good to know |
+|---|---|---|
+| **[Gemma 4](model:gemma-4)**, Google | Effective 2 and 4 billion for phones, 12, 26 and 31 billion above | Also pictures; the small ones also sound[^2607.02770] |
+| **Qwen**, Alibaba | [0.8](model:qwen3.5-0.8b) to [9 billion](model:qwen3.5-9b), and [35 billion with 3 active](model:qwen4-35b) | The widest choice of sizes |
+| **[Phi-4-mini](model:phi-4-mini)**, Microsoft | 3.8 billion | Trained on well-chosen text[^2404.14219] |
+| **[LFM3](model:lfm3-1.7b)**, Liquid AI | 1.7 billion | [About 1 GB](https://www.liquid.ai/blog/lfm3) at 4 bits; not a plain Transformer |
+| **[SmolLM3](model:smollm3-3b)**, Hugging Face | 3 billion | Data and recipe are public |
+| **[Olmicro](model:olmicro-2.7b)**, Ai2 | 0.275 to 2.7 billion | [Fully open](topic:fully-open-models), made for study |
+
+### Already on your device
+You may be using one without having installed it. Apple builds [a model with 3 billion parameters](https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models) into its systems, and a larger one that wakes only 1 to 4 billion of its 20 billion at a time. Chrome offers websites [Gemini Nano](https://developer.chrome.com/docs/ai/built-in). Apps can use these without a download and without a bill.
 
 ### Where they fit
 - **Good:** classification, extraction, rewriting, short summaries, autocomplete, routing, speech commands, anything private or offline.

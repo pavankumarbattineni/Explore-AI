@@ -15,7 +15,7 @@ Blend: The notes are mixed in those shares.
 Write: The next word is chosen from the blend and the decoder's state.
 ```
 
-**Sequence to sequence** came first[^1409.3215]: an LSTM reads, an LSTM writes, and one vector passes between them. A curious trick helped: reading the source *backwards*, so that its first words were fresh in memory. Attention made that unnecessary[^1409.0473].
+**Sequence to sequence** came first[^1409.3215]: an LSTM reads, an LSTM writes, and one vector passes between them. Another group proposed the same pair in the same year, with a lighter network, the [GRU](topic:lstm-gru). A curious trick helped: reading the source *backwards*, so that its first words were fresh in memory. Attention made that unnecessary[^1409.0473].
 
 ### Kinds of attention
 | Kind | How it scores | Note |
@@ -33,6 +33,7 @@ The weights show which source word was used for which translated one. In French 
 ### The rest of the toolbox
 - **[Teacher forcing](topic:rnn)** in training, and the mismatch it creates when the model must live with its own mistakes.
 - **[Beam search](topic:decoding)** keeps several partial translations and picks the best at the end, with a correction for length.
+- **Coverage** keeps track of which source words have been used, against leaving some out or translating them twice.
 - **BLEU** compares the result with human translations. It is crude but quick.
 
 The same pair of networks soon described pictures, recognised speech and summarised articles. [Encoder-decoder Transformers](topic:encoder-decoder-models) still work this way.
