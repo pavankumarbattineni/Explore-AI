@@ -36,7 +36,7 @@ Record: What was learned goes back into the specification.
 | For | Tools |
 |---|---|
 | **Specification first** | [Spec Kit](tool:spec-kit), [OpenSpec](tool:openspec), [Kiro](tool:kiro), [BMAD](tool:bmad-method) |
-| **Agents that build** | [Claude Code](tool:claude-code), [Codex](tool:codex), [Cursor](tool:cursor), see [coding agents](topic:coding-agents) |
+| **Agents that build** | [Claude Code](tool:claude-code), [Codex](tool:codex), [Grok Build](tool:cursor) (formerly Cursor), see [coding agents](topic:coding-agents) |
 | **Whole app from a description** | [Lovable](tool:lovable), [Bolt](tool:bolt), [v0](tool:v0), [Replit](tool:replit) |
 
 ### Does AI make people faster?

@@ -84,7 +84,7 @@ export const formatMinutes = (minutes: number) =>
   [minutes >= 60 && `${Math.floor(minutes / 60)} h`, minutes % 60 && `${minutes % 60} min`].filter(Boolean).join(" ");
 
 /** What a list of changes calls its kinds. */
-export const UPDATE_KINDS: Record<string, string> = { model: "Models", tool: "Tools and assistants", protocol: "Protocols", policy: "Policy and safety" };
+export const UPDATE_KINDS: Record<string, string> = { model: "Models", tool: "Tools and assistants", protocol: "Protocols", policy: "Policy and safety", research: "Research" };
 
 /** "Pages and Space" -> "pages-and-space", a heading's place on its page. */
 export const anchorOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");

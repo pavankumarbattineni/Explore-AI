@@ -21,19 +21,23 @@ Many live in several districts. And they keep buying each other up, which is why
 ### Who trains models?
 | Group | Names |
 |---|---|
-| **Large closed models** | OpenAI, Anthropic, Google DeepMind, SpaceXAI (formerly xAI) |
-| **Open weights** | DeepSeek, Alibaba (Qwen), Moonshot (Kimi), Z.ai (GLM), Mistral, Meta, NVIDIA |
+| **Large closed models** | OpenAI, Anthropic, Google DeepMind, SpaceXSI (formerly xAI), and Meta's Muse models |
+| **Open weights, China** | DeepSeek, Alibaba (Qwen), Moonshot (Kimi), Z.ai (GLM), MiniMax, Tencent, Xiaomi. Their newest models are no longer always open, see [Chinese labs](topic:chinese-labs) |
+| **Open weights, elsewhere** | Mistral (France), NVIDIA, Amazon, Thinking Machines, Reflection, Cohere (Canada), LG and Upstage (South Korea). Google, OpenAI and Meta publish some open models too |
 | **Open science** | Ai2 (OLMo), EleutherAI, BigScience: including data and code, see [fully open models](topic:fully-open-models) |
-| **Pictures, video, sound** | Black Forest Labs, Midjourney, Runway, ElevenLabs, Suno |
-| **Science and robots** | Isomorphic Labs, Arc Institute, Physical Intelligence |
+| **Own models for own products** | Microsoft (MAI), ByteDance (Seed), Cognition (SWE), Cursor's Composer, now at SpaceXSI |
+| **Pictures, video, sound** | Black Forest Labs, Midjourney, Runway, Kuaishou (Kling), ElevenLabs, Suno |
+| **Science and robots** | Isomorphic Labs, Arc Institute, Physical Intelligence, Periodic Labs |
+| **A different route** | AMI Labs (Yann LeCun's company, [world models](topic:world-models)), Safe Superintelligence (research first, products later), Inception (text by [diffusion](topic:diffusion-language-models)) |
 
-The [model catalogue](/explore/models) shows who published what and when, and the [history](topic:history-of-ai) how it came about.
+The [model catalogue](/explore/models) shows who published what and when, the [comparison of the newest models](topic:frontier-models-2026) who is in front, and the [history](topic:history-of-ai) how it came about.
 
-### What's moving (as of December 2026)
-- **Consolidation.** In September 2026 NVIDIA signed an agreement to buy Hugging Face, the most important meeting place for open models, for around 12.9 billion dollars. It's expected to be completed in the first half of 2027 if the authorities agree. Cursor now belongs to SpaceX, Langfuse to ClickHouse, and Portkey to Palo Alto Networks.
+### What's moving (16 December 2026)
+- **On the stock exchange.** Two of the large model makers are now listed companies. SpaceX, which owns SpaceXSI, has been traded since June 2026, and [Anthropic](https://www.anthropic.com/news) since 19 November. OpenAI is still private. Listed companies have to publish their accounts, so for the first time outsiders can see what the business really earns and costs.
+- **Consolidation.** In September 2026 NVIDIA [signed an agreement](https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/) to buy Hugging Face, the most important meeting place for open models, for around 12.9 billion dollars. It's expected to be completed in the first half of 2027 if the authorities agree, and the US Department of Justice is reported to be examining it. SpaceX bought Cursor in August and [renamed it Grok Build](https://grok.com/news/cursor-is-now-grok-build) in November. Langfuse now belongs to ClickHouse, and Portkey to Palo Alto Networks.
 - **Circular money.** Chip and cloud companies invest in model companies, which buy chips and cloud from them. That's permitted and makes it hard to see the real demand.
-- **Regions.** The USA leads with closed models, China with open ones. Europe is strong in machines, research and [rules](topic:ai-policy).
-- **Bottlenecks.** Electricity, memory chips and finished data centres, more than ideas.
+- **Regions.** The USA leads with closed models, China with open ones, and the gap in ability is small: in March 2026 the [AI Index](https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report) measured 2.7% between the best of each. The USA has far more private money. Europe is strong in machines, research and [rules](topic:ai-policy).
+- **Bottlenecks.** Electricity, memory chips and finished data centres, more than ideas. See [compute, cost and energy](topic:compute-economics).
 
 ### Keeping up without drowning
 ```steps
@@ -49,7 +53,10 @@ Forget: What still matters after a month will come to you again.
 | **Model cards and technical reports** | What was really done |
 | **arXiv** | Papers, not yet reviewed. See [reading papers](topic:reading-ai-research) |
 | **Independent measurements** | Counterweight to advertising |
-| **AI Index** (Stanford) | Yearly overview with data |
+| **[AI Index](https://hai.stanford.edu/ai-index/2026-ai-index-report)** (Stanford) | Yearly overview with data |
+| **[Epoch AI](https://epoch.ai/trends)** | Measured trends: computing, costs, abilities |
+| **Accounts of listed companies** | What's really earned and spent |
+| **[What's new](/explore/new)** | Our own short list, with sources |
 | **Source code and release notes** | What tools can really do |
 
 ### Reading the news
