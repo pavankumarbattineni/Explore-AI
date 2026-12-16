@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { catalogueById } from "@/lib/explore/catalogue";
 import { modelById, toolById, topicById } from "@/lib/explore/content";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
@@ -12,7 +13,8 @@ export function ToolLink({ id, children }: { id: string; children?: React.ReactN
   return <MarkLink href={`/explore/tools/${id}`} logo={tool.logo} name={tool.name}>{children ?? tool.name}</MarkLink>;
 }
 export function ModelLink({ id, children }: { id: string; children?: React.ReactNode }) {
-  const model = modelById.get(id)!;
+  // Without a profile, the catalogue has the name and the page.
+  const model = modelById.get(id) ?? catalogueById.get(id)!;
   return <MarkLink href={`/explore/models/${id}`} logo={model.logo} name={model.name}>{children ?? model.name}</MarkLink>;
 }
 const splitFirstWord = (text: string) => {

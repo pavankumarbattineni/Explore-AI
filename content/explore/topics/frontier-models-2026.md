@@ -10,19 +10,27 @@ This page ages quickly. What stays useful is knowing how to read the next announ
 ### Recent flagships, as of 16 December 2026
 A list of releases, not a ranking.
 
-| Lab | Model | Released | Access |
-|---|---|---|---|
-| OpenAI | [GPT-6.3 Astra](model:gpt-6.3-astra) | 11 December | Closed |
-| Anthropic | [Claude Fable 5.2](model:claude-fable-5.2) | 9 November | Closed |
-| Google DeepMind | [Gemini 4 Carbon](model:gemini-4-carbon) | 10 November | Closed |
-| SpaceXSI, formerly xAI | Grok 4.7 | 21 September | Closed |
-| Amazon | [Ergo](model:amazon-ergo) | 1 December | Open weights, restricted |
-| Meta | [Muse Spark Open](model:muse-spark-open) | 15 October | Open weights, restricted |
-| Mistral | [Mistral Large 4](model:mistral-large-4) | 6 October | Open weights, restricted |
-| Moonshot | Kimi K3.1 Pro, after [K3](model:kimi-k3)[^2607.24653] | 24 October | Open weights, own licence |
-| MiniMax | M4 | 3 December | API; weights promised, held back for safety checks |
-| Z.ai | GLM-5.4 | 23 November | API; GLM-5.3 has open weights |
-| DeepSeek | [V4.1-Flash](model:deepseek-v4.1-flash)[^2609.19969], version 1214 | 14 December, first version 10 September | Open weights, MIT |
+| Lab | Model | Released | Size: total / active | Access |
+|---|---|---|---|---|
+| OpenAI | [GPT-6.3 Astra](model:gpt-6.3-astra) | 11 December | Not disclosed | API |
+| Anthropic | [Claude Fable 5.2](model:claude-fable-5.2) | 9 November | Not disclosed | API |
+| Google DeepMind | [Gemini 4 Carbon](model:gemini-4-carbon) | 10 November | Not disclosed | API |
+| SpaceXSI, formerly xAI | [Grok 4.7](model:grok-4.7) | 21 September | Not disclosed | API |
+| Alibaba | [Qwen4-Max](model:qwen4-max) | 16 November | 2.4T / 71B | API; smaller Qwen4 models are open |
+| MiniMax | [M4](model:minimax-m4) | 3 December | 2.74T / 66B | API; weights promised, held back for safety checks |
+| Z.ai | [GLM-5.4](model:glm-5.4) | 23 November | Not disclosed | API; GLM-5.3 has open weights |
+| Moonshot | [Kimi K3.1 Pro](model:kimi-k3.1-pro), after [K3](model:kimi-k3)[^2607.24653] | 24 October | 2.8T / 104B | Open weights, own licence |
+| Amazon | [Ergo](model:amazon-ergo) | 1 December | 1.1T / 55B | Open weights, own licence |
+| Mistral | [Mistral Large 4](model:mistral-large-4) | 6 October | about 1T / 52B | Open weights, own licence |
+| Meta | [Muse Spark Open](model:muse-spark-open) | 15 October | 816B / 42B | Open weights, own licence |
+| DeepSeek | [V4.1-Flash](model:deepseek-v4.1-flash)[^2609.19969], [version 1214](model:deepseek-v4.1-flash-1214) | 14 December, first version 10 September | 552B / 16B | Open weights, MIT |
+
+### What they disclose
+- **Nearly everyone:** their own test results, the price, the context length and usually a safety report.
+- **Labs with open weights:** also the size and the architecture, often in a technical report.
+- **Hardly anyone:** the training data, what training cost and which attempts failed.
+
+Closed labs rarely give size or architecture. Google goes a step further: its [Gemini 4 Argon card](https://deepmind.google/models/model-cards/gemini-4-argon/) confirms a sparse mixture of experts, without a size. "Open weights" isn't the same as open source: see [the open-weight movement](topic:open-weight-movement) and, for labs that publish everything, [fully open models](topic:fully-open-models).
 
 ### What they have in common
 - **[Mixture of experts](topic:mixture-of-experts)**, wherever the design is published.
@@ -31,6 +39,7 @@ A list of releases, not a ranking.
 - **[Tools](topic:tool-calling)** and long independent work as [agents](topic:agents).
 - **Images as input** in most of them, and increasingly sound and video.
 - **[Cheaper memory](topic:cache-engineering)** through hybrid or sparse attention.
+- **Depth without size**, so far rarely: GLM-5.4 runs 28 of its layers twice ([looped Transformers](topic:looped-transformers)).
 - **Levels of access.** The same model may exist in a version for vetted cyber or biology experts only. Claude Fable and Mythos are one model with different safeguards, and MiniMax limits M4's codebreaking skills to vetted researchers.
 
 ### Reading a launch chart

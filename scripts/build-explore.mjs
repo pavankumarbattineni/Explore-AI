@@ -142,7 +142,9 @@ function compile(id, source, cites) {
         });
     });
     const joined = done.join("");
-    for (const [, kind, target] of joined.matchAll(/\]\((topic|tool|model|paper|term):([^)]+)\)/g)) need(id, kind, [target]);
+    for (const [, kind, target] of joined.matchAll(/\]\((topic|tool|model|paper|term):([^)]+)\)/g))
+      // A model without a profile still has a page, from the catalogue.
+      if (kind !== "model" || !inCatalogue.has(target)) need(id, kind, [target]);
     return joined;
   });
 }
