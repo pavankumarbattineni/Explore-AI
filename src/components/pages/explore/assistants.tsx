@@ -65,7 +65,7 @@ export function AssistantsPage() {
             ))}
           </ul>
         </div>
-        <div tabIndex={0} role="region" aria-labelledby="compare" className="mt-6 overflow-x-auto pb-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+        <div tabIndex={0} role="region" aria-labelledby="compare" className="relative mt-6 overflow-x-auto pb-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
           <table className="w-full min-w-[74rem] table-fixed border-separate border-spacing-0 text-left text-[0.8125rem]">
             <caption className="sr-only">Abilities of each assistant, with the feature that provides it and its status</caption>
             <thead>

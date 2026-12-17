@@ -106,7 +106,7 @@ export function ComparePage({ ids, q, only }: ComparePageProps) {
               ))}
             </nav>
           )}
-          <div tabIndex={0} role="region" aria-label="Comparison table" className="overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+          <div tabIndex={0} role="region" aria-label="Comparison table" className="relative overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
             <table className="w-full table-fixed border-separate border-spacing-0 text-left text-[0.9375rem]" style={{ minWidth: `${8 + chosen.length * 14}rem`, maxWidth: `${12 + chosen.length * 26}rem` }}>
               <caption className="sr-only">Facts about {chosen.map(({ name }) => name).join(", ")}</caption>
               <thead>

@@ -5,7 +5,7 @@ import "./explore.css";
 
 export default function ExploreLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="@container flex h-dvh flex-col overflow-y-auto">
+    <main className="@container relative flex h-dvh flex-col overflow-y-auto">
       <ExploreBar />
       <div className="flex-1">{children}</div>
       <footer className="border-t border-border px-4 py-5 text-[0.8125rem] text-muted-foreground @3xl:px-6">

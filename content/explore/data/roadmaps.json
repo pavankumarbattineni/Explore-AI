@@ -8,6 +8,8 @@
   {"id": "linux", "name": "Linux", "link": "https://www.kernel.org", "logo": "d-linux.webp"},
   {"id": "cpp", "name": "C++", "link": "https://isocpp.org", "logo": "d-cplusplus.svg"},
   {"id": "kubernetes", "name": "Kubernetes", "link": "https://kubernetes.io", "logo": "d-kubernetes.svg"},
+  {"id": "helm-charts", "name": "Helm", "link": "https://helm.sh", "logo": "d-helm.svg"},
+  {"id": "nav2", "name": "Nav2", "link": "https://nav2.org", "logo": "g-ros-navigation.webp"},
   {"id": "terraform", "name": "Terraform", "link": "https://developer.hashicorp.com/terraform", "logo": "d-terraform.svg"},
   {"id": "github-actions", "name": "GitHub Actions", "link": "https://docs.github.com/actions", "logo": "d-githubactions.svg"},
   {"id": "prometheus", "name": "Prometheus", "link": "https://prometheus.io", "logo": "d-prometheus.svg"},
@@ -98,6 +100,7 @@
   {"id": "speech-to-text", "name": "Speech to text", "link": "/explore/topics/speech-to-text"},
   {"id": "text-to-speech", "name": "Text to speech", "link": "/explore/topics/text-to-speech"},
   {"id": "turn-taking", "name": "Turn-taking and interruptions", "link": "/explore/topics/realtime-voice"},
+  {"id": "speech-to-speech", "name": "Speech-to-speech models", "link": "/explore/topics/realtime-voice"},
   {"id": "prompt-versions", "name": "Prompt versioning", "link": "/explore/topics/llmops"},
   {"id": "inference", "name": "How inference works", "link": "/explore/topics/inference"},
   {"id": "kv-cache", "name": "KV cache", "link": "/explore/topics/kv-cache"},
@@ -130,6 +133,7 @@
   {"id": "sip", "name": "SIP telephony"},
   {"id": "latency-budget", "name": "A latency budget"},
   {"id": "kinematics", "name": "Kinematics and control"},
+  {"id": "slam", "name": "Mapping and localisation (SLAM)"},
   {"id": "imitation-learning", "name": "Imitation learning"},
   {"id": "sim-to-real", "name": "Sim-to-real transfer"},
   {"id": "image-processing", "name": "Image processing"},
@@ -173,7 +177,7 @@
     {"id": "agentic-ai-engineer", "title": "Agentic AI Engineer", "aliases": "agent engineer,ai agent engineer,agent developer", "goal": "An agent that finishes a real job", "stages": [
       {"title": "Write code", "steps": [["python"], ["git"], ["postgresql"], ["fastapi"]]},
       {"title": "Call models", "steps": [["openai-platform", "claude-platform", "gemini-api"], ["prompting"], ["structured-outputs"], ["tool-calling"]]},
-      {"title": "Build one agent", "steps": [["agent-loop"], ["langchain"], ["langgraph"], ["context-engineering"]]},
+      {"title": "Build one agent", "steps": [["agent-loop"], ["langchain"], ["langgraph"], ["crewai", "openai-agents-sdk", "google-adk"], ["context-engineering"]]},
       {"title": "Connect it", "steps": [["mcp"], ["pgvector", "qdrant", "pinecone"], ["rag"], ["agent-memory"]]},
       {"title": "Make it safe", "steps": [["approval"], ["guardrails"], ["agent-security"], ["e2b", "modal"], ["agent-evals"]]},
       {"title": "Run it", "steps": [["multi-agent"], ["langsmith", "langfuse"], ["docker"], ["temporal", "inngest"], ["aws", "azure", "google-cloud"]]}
@@ -190,7 +194,7 @@
       {"title": "Write code", "steps": [["python"], ["typescript"], ["git"], ["fastapi"]]},
       {"title": "Listen", "steps": [["speech-to-text"], ["whisper"], ["deepgram", "assemblyai"], ["silero-vad"]]},
       {"title": "Think", "steps": [["openai-platform", "claude-platform", "gemini-api"], ["prompting"], ["tool-calling"], ["structured-outputs"]]},
-      {"title": "Speak", "steps": [["text-to-speech"], ["elevenlabs", "cartesia"], ["turn-taking"]]},
+      {"title": "Speak", "steps": [["text-to-speech"], ["elevenlabs", "cartesia"], ["speech-to-speech"], ["turn-taking"]]},
       {"title": "Take calls", "steps": [["webrtc"], ["livekit-agents", "pipecat"], ["sip"], ["twilio"]]},
       {"title": "Keep it fast", "steps": [["latency-budget"], ["evals"], ["langsmith", "langfuse"], ["docker"], ["aws", "azure", "google-cloud"]]}
     ]}
@@ -200,7 +204,7 @@
       {"title": "Write code", "steps": [["python"], ["sql"], ["git"], ["linux"]]},
       {"title": "Handle data", "steps": [["numpy"], ["pandas"], ["data-prep"], ["spark", "polars"]]},
       {"title": "Classic models", "steps": [["ml-maths"], ["scikit-learn"], ["xgboost", "lightgbm"], ["ml-metrics"]]},
-      {"title": "Go deep", "steps": [["neural-networks"], ["pytorch"], ["transformer"], ["hugging-face"]]},
+      {"title": "Go deep", "steps": [["neural-networks"], ["pytorch", "tensorflow"], ["transformer"], ["hugging-face"]]},
       {"title": "Put it to work", "steps": [["fastapi"], ["docker"], ["mlflow", "weights-and-biases"], ["airflow", "dagster"]]},
       {"title": "Keep it alive", "steps": [["github-actions"], ["kubernetes"], ["feature-drift"], ["evidently"], ["aws", "azure", "google-cloud"]]}
     ]},
@@ -234,7 +238,7 @@
       {"title": "Write code", "steps": [["python"], ["linux"], ["shell"], ["git"]]},
       {"title": "Package", "steps": [["docker"], ["fastapi"], ["github-actions"], ["aws", "azure", "google-cloud"]]},
       {"title": "Track", "steps": [["ml-basics"], ["mlflow", "weights-and-biases"], ["dvc"], ["airflow", "prefect", "dagster"]]},
-      {"title": "Scale", "steps": [["kubernetes"], ["terraform"], ["kubeflow", "sagemaker", "databricks"], ["vllm", "kserve"]]},
+      {"title": "Scale", "steps": [["kubernetes"], ["helm-charts"], ["terraform"], ["kubeflow", "sagemaker", "databricks"], ["vllm", "kserve"]]},
       {"title": "Add LLMs", "steps": [["litellm"], ["prompt-versions"], ["promptfoo"], ["guardrails"], ["langsmith", "langfuse"]]},
       {"title": "Watch", "steps": [["prometheus"], ["grafana"], ["feature-drift"], ["evidently"], ["opentelemetry-genai"]]}
     ]},
@@ -242,9 +246,9 @@
       {"title": "Write code", "steps": [["python"], ["cpp"], ["linux"], ["git"]]},
       {"title": "Know the model", "steps": [["pytorch"], ["transformer"], ["inference"], ["kv-cache"]]},
       {"title": "Know the GPU", "steps": [["ai-hardware"], ["cuda"], ["triton"], ["nsight"]]},
-      {"title": "Serve", "steps": [["vllm", "sglang"], ["tensorrt-llm"], ["triton-server", "nvidia-dynamo"]]},
+      {"title": "Serve", "steps": [["docker"], ["vllm", "sglang"], ["tensorrt-llm"], ["triton-server", "nvidia-dynamo"]]},
       {"title": "Go faster", "steps": [["quantization"], ["speculative"], ["attention-kernels"], ["compute-cost"]]},
-      {"title": "Run the fleet", "steps": [["docker"], ["kubernetes"], ["kserve", "llm-d", "ray"], ["prometheus"], ["grafana"]]}
+      {"title": "Run the fleet", "steps": [["kubernetes"], ["aws", "azure", "google-cloud"], ["kserve", "llm-d", "ray"], ["prometheus"], ["grafana"]]}
     ]}
   ]},
   {"id": "sense", "title": "See and act in the world", "roadmaps": [
@@ -258,9 +262,9 @@
     ]},
     {"id": "robotics-engineer", "title": "Robotics and Physical AI Engineer", "aliases": "robot learning engineer,embodied ai engineer,physical ai engineer", "goal": "A robot that repeats a task", "stages": [
       {"title": "Write code", "steps": [["python"], ["cpp"], ["linux"], ["git"], ["ml-maths"]]},
-      {"title": "Move", "steps": [["kinematics"], ["ros2"], ["moveit"]]},
+      {"title": "Move", "steps": [["kinematics"], ["ros2"], ["slam"], ["moveit", "nav2"]]},
       {"title": "See", "steps": [["opencv"], ["vision-tasks"], ["three-d"]]},
-      {"title": "Simulate", "steps": [["gazebo"], ["mujoco"], ["isaac-lab"]]},
+      {"title": "Simulate", "steps": [["docker"], ["gazebo"], ["mujoco"], ["isaac-lab"]]},
       {"title": "Learn", "steps": [["pytorch"], ["reinforcement-learning"], ["imitation-learning"], ["lerobot"]]},
       {"title": "Meet the world", "steps": [["vla"], ["openpi"], ["world-models"], ["sim-to-real"], ["jetson"]]}
     ]}
