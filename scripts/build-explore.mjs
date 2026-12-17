@@ -101,6 +101,20 @@ if (ids.topic.has("map")) errors.push("topic map: this id is a page of its own")
 for (const l of labs) need(`lab ${l.id}`, "topic", [l.topic]);
 const paths = json("paths.json");
 for (const p of paths) need(`path ${p.id}`, "topic", p.topics);
+const { skills, groups: roadmapGroups } = json("roadmaps.json");
+const skillIds = new Set(skills.map((s) => s.id));
+for (const s of skills) {
+  if (s.tool) need(`skill ${s.id}`, "tool", [s.tool]);
+  if (s.link?.startsWith("/explore/topics/")) need(`skill ${s.id}`, "topic", [s.link.split("/").pop()]);
+  logo(`skill ${s.id}`, s.logo);
+}
+const roadmaps = roadmapGroups.flatMap((g) => g.roadmaps);
+for (const r of roadmaps) {
+  if (r.stages.length !== 6) errors.push(`roadmap ${r.id}: needs six stages`);
+  const on = r.stages.flatMap((s) => s.steps.flat());
+  if (new Set(on).size !== on.length) errors.push(`roadmap ${r.id}: a skill is listed twice`);
+  need(`roadmap ${r.id}`, "tool", on.filter((id) => !skillIds.has(id)));
+}
 const { subjects, papers } = json("papers.json");
 const subjectIds = new Set(subjects.map((s) => s.id));
 for (const p of papers) if (!subjectIds.has(p.subject)) errors.push(`paper ${p.id}: unknown subject "${p.subject}"`);
@@ -214,4 +228,4 @@ if (errors.length) {
   console.error(`Explore content:\n  ${errors.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`Explore: ${written.length} of ${topics.length} topics written, ${tools.length} tools, ${catalogue.rows.length} models (${models.length} with a profile), ${milestones.length} milestones, ${paths.length} paths, ${labs.length} labs, ${papers.length} papers`);
+console.log(`Explore: ${written.length} of ${topics.length} topics written, ${tools.length} tools, ${catalogue.rows.length} models (${models.length} with a profile), ${milestones.length} milestones, ${paths.length} paths, ${roadmaps.length} roadmaps, ${labs.length} labs, ${papers.length} papers`);

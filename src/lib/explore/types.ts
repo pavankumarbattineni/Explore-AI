@@ -125,6 +125,29 @@ export interface LearningPath {
   outcome: string;
   topics: string[];
 }
+/** One thing to learn on a roadmap: a product with a mark, or an idea without one. */
+export interface Skill {
+  id: string;
+  name: string;
+  logo?: string | null;
+  /** A page here, or the product's own site. Some skills have neither. */
+  link?: string;
+}
+export interface Roadmap {
+  id: string;
+  title: string;
+  /** Other names for the job, in lower case, for the search. */
+  aliases: string;
+  /** What to have made by the end. */
+  goal: string;
+  /** Always six. Each step is one skill, or several to choose one from. */
+  stages: { title: string; steps: Skill[][] }[];
+}
+export interface RoadmapGroup {
+  id: string;
+  title: string;
+  roadmaps: Roadmap[];
+}
 export interface Term {
   term: string;
   definition: string;

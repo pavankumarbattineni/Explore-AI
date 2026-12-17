@@ -7,7 +7,7 @@ import { Logo } from "@/components/explore/logo";
 import { TextLink } from "@/components/explore/parts";
 import { pressure, stratum } from "@/components/explore/strata";
 import { TokenDescent } from "@/components/explore/token-descent";
-import { assistants, categoryById, eras, labs, layers, paths, toolById, tools, topicById, updates, writtenTopics } from "@/lib/explore/content";
+import { assistants, categoryById, eras, labs, layers, paths, roadmaps, toolById, tools, topicById, updates, writtenTopics } from "@/lib/explore/content";
 import { formatDay } from "@/lib/explore/format";
 
 /** Topics outside the seven steps of "Follow one token". */
@@ -76,6 +76,20 @@ export function ExploreHomePage() {
                 <span className="block text-[1.0625rem] font-semibold underline-offset-4 group-hover:underline">{path.title}</span>
                 <span className="block text-sm text-muted-foreground">{path.audience}</span>
               </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="roadmaps" className="px-4 pb-20 @3xl:px-6">
+        <h2 id="roadmaps" className={TITLE}>Or from the job you want</h2>
+        <p className="mt-3 max-w-[60ch] text-[0.9375rem] text-muted-foreground">
+          {roadmaps.length} roles and what to learn for each, in order: <TextLink href="/explore/roadmaps">see all the roadmaps</TextLink>.
+        </p>
+        <ul className="mt-7 flex max-w-6xl flex-wrap gap-x-8 gap-y-2">
+          {roadmaps.map(({ id, title }) => (
+            <li key={id}>
+              <Link href={`/explore/roadmaps/${id}`} prefetch={false} className="font-strata block rounded-sm py-1 text-2xl leading-tight decoration-2 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" style={{ fontStretch: "75%" }}>{title}</Link>
             </li>
           ))}
         </ul>

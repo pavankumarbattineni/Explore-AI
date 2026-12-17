@@ -13,6 +13,7 @@ const SECTIONS = [
   { label: "Timeline", href: "/explore/timeline" },
   { label: "Topics", href: "/explore/topics" },
   { label: "Paths", href: "/explore/paths" },
+  { label: "Roadmaps", href: "/explore/roadmaps" },
   { label: "Labs", href: "/explore/labs" },
   { label: "Models", href: "/explore/models" },
   { label: "Assistants", href: "/explore/assistants" },

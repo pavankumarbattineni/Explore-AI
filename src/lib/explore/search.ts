@@ -1,4 +1,4 @@
-export type EntryKind = "Topic" | "Path" | "Lab" | "Assistant" | "Model" | "Tool" | "News" | "Term" | "Paper";
+export type EntryKind = "Topic" | "Path" | "Roadmap" | "Lab" | "Assistant" | "Model" | "Tool" | "News" | "Term" | "Paper";
 
 export interface SearchEntry {
   kind: EntryKind;
@@ -11,7 +11,7 @@ export interface SearchEntry {
   aliases?: string;
 }
 
-export const KIND_ORDER: EntryKind[] = ["Topic", "Path", "Lab", "Assistant", "Model", "Tool", "News", "Term", "Paper"];
+export const KIND_ORDER: EntryKind[] = ["Topic", "Path", "Roadmap", "Lab", "Assistant", "Model", "Tool", "News", "Term", "Paper"];
 
 /** Exact name, then names that start with it, then a word that does, then the description. */
 function score(entry: SearchEntry, query: string, words: string[]): number {

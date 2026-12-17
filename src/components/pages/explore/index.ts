@@ -13,6 +13,7 @@ export * from "./assistant";
 export * from "./new";
 export * from "./papers";
 export * from "./paths";
+export * from "./roadmaps";
 export * from "./labs";
 export * from "./compare";
 export * from "./families";

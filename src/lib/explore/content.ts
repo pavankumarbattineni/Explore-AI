@@ -7,12 +7,13 @@ import milestonesJson from "../../../content/explore/data/milestones.json";
 import modelsJson from "../../../content/explore/data/models.json";
 import papersJson from "../../../content/explore/data/papers.json";
 import pathsJson from "../../../content/explore/data/paths.json";
+import roadmapsJson from "../../../content/explore/data/roadmaps.json";
 import toolsJson from "../../../content/explore/data/tools.json";
 import topicsJson from "../../../content/explore/data/topics.json";
 import updatesJson from "../../../content/explore/data/updates.json";
 import indexJson from "@/generated/explore/index.json";
 import type {
-  Assistant, Capability, Category, Depth, Domain, Era, Lab, LabGroup, Layer, LearningPath, Milestone, Model, Paper, Subject, Term, Tool, Topic, TopicBody, Update,
+  Assistant, Capability, Category, Depth, Domain, Era, Lab, LabGroup, Layer, LearningPath, Milestone, Model, Paper, Roadmap, RoadmapGroup, Skill, Subject, Term, Tool, Topic, TopicBody, Update,
 } from "./types";
 
 /**
@@ -53,6 +54,24 @@ export const categoryById = byId(categories);
 export const domainById = byId(domains);
 export const labById = byId(labs);
 export const pathById = byId(paths);
+
+/** Skills of the roadmaps: their own list first, then the tools, whose mark and page they take. */
+const ownSkills = new Map((roadmapsJson.skills as (Skill & { tool?: string })[]).map((skill) => [skill.id, skill]));
+function skillOf(id: string): Skill {
+  const own = ownSkills.get(id);
+  if (own && !own.tool) return own;
+  const tool = toolById.get(own?.tool ?? id)!;
+  return { id, name: own?.name ?? tool.name, logo: tool.logo ?? null, link: `/explore/tools/${tool.id}` };
+}
+export const roadmapGroups: RoadmapGroup[] = roadmapsJson.groups.map((group) => ({
+  ...group,
+  roadmaps: group.roadmaps.map((roadmap) => ({
+    ...roadmap,
+    stages: roadmap.stages.map(({ title, steps }) => ({ title, steps: steps.map((step) => step.map(skillOf)) })),
+  })),
+}));
+export const roadmaps: Roadmap[] = roadmapGroups.flatMap((group) => group.roadmaps);
+export const roadmapById = byId(roadmaps);
 
 export const writtenTopics = topics.filter((topic) => topic.written);
 

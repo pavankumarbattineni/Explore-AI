@@ -26,6 +26,7 @@ the techniques and tools people use now, and what is coming next. Open to everyo
 - **Topics**: 200, each in plain words, then how it works, then the maths where there is something to derive.
 - **Labs**: 25 small instruments that run in the browser, from a tokenizer to a network you train yourself.
 - **Learning paths**: 15 ordered routes through the topics; progress stays on the reader's own device.
+- **Roadmaps**: 16 AI jobs, from Agentic AI Engineer to AI Product Manager, each as one road of skills and tools in order.
 - **Models**: 3,800 on record, 146 of them with a profile; compare up to four, see what each was built on, or download the list as CSV.
 - **Assistants**: what ChatGPT, Claude, Gemini and five others can do, side by side, with sources.
 - **Tools**: 764, from applications down to chips.
@@ -50,7 +51,7 @@ npm run dev        # http://localhost:3000/explore
 ## Where things are
 
 - `content/explore/topics/*.md`: the topics, each with the parts `# plain`, `# how`, `# maths` and `# wrong`
-- `content/explore/data/*.json`: tools, models, assistants, papers, learning paths, labs, timeline, glossary and news
+- `content/explore/data/*.json`: tools, models, assistants, papers, learning paths, roadmaps, labs, timeline, glossary and news
 - `content/explore/data/catalogue.json`: every model on record, generated from Epoch AI, "Data on AI models" ([epoch.ai/data/ai-models](https://epoch.ai/data/ai-models)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed to merge our profiles
 - `public/explore/logos/`: logos, which belong to their owners and appear only to identify them
 - `src/components/explore/`: the interface, with the interactive labs in `labs/`

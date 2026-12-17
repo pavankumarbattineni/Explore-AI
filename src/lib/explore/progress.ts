@@ -2,13 +2,14 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 
-/** Topics the reader has ticked off. Kept in this browser only, never sent anywhere. */
-const KEY = "explore-read";
+/** What the reader has ticked off. Kept in this browser only, never sent anywhere. */
+const TOPICS = "explore-read";
+const SKILLS = "explore-skills";
 const CHANGED = "explore:read";
 
-const read = () => {
+const read = (key: string) => {
   try {
-    return localStorage.getItem(KEY) ?? "";
+    return localStorage.getItem(key) ?? "";
   } catch {
     // Storage is blocked: nothing is remembered.
     return "";
@@ -24,18 +25,30 @@ const subscribe = (onChange: () => void) => {
   };
 };
 
-export function useReadTopics() {
-  const stored = useSyncExternalStore(subscribe, read, () => "");
-  const topics = useMemo(() => new Set(stored.split(",").filter(Boolean)), [stored]);
+function useTicked(key: string) {
+  const stored = useSyncExternalStore(subscribe, () => read(key), () => "");
+  const ticked = useMemo(() => new Set(stored.split(",").filter(Boolean)), [stored]);
   const toggle = (id: string) => {
-    const next = new Set(topics);
+    // From storage, not from the last render: two quick presses must both count.
+    const next = new Set(read(key).split(",").filter(Boolean));
     if (!next.delete(id)) next.add(id);
     try {
-      localStorage.setItem(KEY, [...next].join(","));
+      localStorage.setItem(key, [...next].join(","));
     } catch {
       return;
     }
     window.dispatchEvent(new Event(CHANGED));
   };
-  return { topics, toggle };
+  return { ticked, toggle };
+}
+
+export function useReadTopics() {
+  const { ticked, toggle } = useTicked(TOPICS);
+  return { topics: ticked, toggle };
+}
+
+/** Skills ticked on any roadmap count on all of them. */
+export function useKnownSkills() {
+  const { ticked, toggle } = useTicked(SKILLS);
+  return { known: ticked, toggle };
 }

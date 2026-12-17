@@ -10,7 +10,7 @@ import { type EntryKind, MANY, searchEntries, type SearchEntry, type SearchGroup
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
-const PLURAL = { Topic: "Topics", Path: "Learning paths", Lab: "Labs", Assistant: "Assistants and their features", Model: "Models", Tool: "Tools", News: "What changed", Term: "Terms", Paper: "Papers" } as const;
+const PLURAL = { Topic: "Topics", Path: "Learning paths", Roadmap: "Roadmaps", Lab: "Labs", Assistant: "Assistants and their features", Model: "Models", Tool: "Tools", News: "What changed", Term: "Terms", Paper: "Papers" } as const;
 const hasMore = (group: SearchGroup) => group.total > group.entries.length && group.entries.length < MANY;
 const OPEN_EVENT = "explore:search";
 

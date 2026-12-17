@@ -1,6 +1,6 @@
 import { authorsOf } from "@/components/explore/parts";
 import { catalogue } from "@/lib/explore/catalogue";
-import { assistants, glossary, labs, modelById, models, papers, paths, toolById, tools, topics, updates } from "@/lib/explore/content";
+import { assistants, glossary, labs, modelById, models, papers, paths, roadmaps, toolById, tools, topics, updates } from "@/lib/explore/content";
 import { anchorOf, formatDay } from "@/lib/explore/format";
 import type { SearchEntry } from "@/lib/explore/search";
 
@@ -32,6 +32,7 @@ export function GET() {
       aliases: ALIASES[topic.id] ?? topic.id.replaceAll("-", " "),
     })),
     ...paths.map((path) => ({ kind: "Path" as const, title: path.title, text: `${path.audience}. ${path.outcome}`, href: `/explore/paths/${path.id}` })),
+    ...roadmaps.map(({ id, title, aliases, stages }) => ({ kind: "Roadmap" as const, title, text: stages.map((stage) => stage.title).join(", "), href: `/explore/roadmaps/${id}`, aliases })),
     ...labs.map((lab) => ({ kind: "Lab" as const, title: lab.question, text: lab.what, href: `/explore/labs/${lab.id}`, aliases: lab.title.toLowerCase() })),
     ...assistants.flatMap(({ id, name, about, tool, features }) => {
       const entry = { kind: "Assistant" as const, href: `/explore/assistants/${id}`, logo: toolById.get(tool)!.logo ?? null };
