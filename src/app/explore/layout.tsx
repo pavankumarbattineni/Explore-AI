@@ -9,7 +9,7 @@ export default function ExploreLayout({ children }: { children: React.ReactNode 
       <ExploreBar />
       <div className="flex-1">{children}</div>
       <footer className="border-t border-border px-4 py-5 text-[0.8125rem] text-muted-foreground @3xl:px-6">
-        Names and logos belong to their owners and appear only to identify them. Tools last checked on {formatDay(toolsCheckedAt)}.
+        Explore AI is an independent project. Names and logos belong to their owners and appear only to identify them, and no affiliation or endorsement is implied. Tools last checked on {formatDay(toolsCheckedAt)}.
       </footer>
     </main>
   );
